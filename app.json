@@ -2,6 +2,7 @@
   "expo": {
     "name": "DCD",
     "slug": "dcd-android-wrapper",
+    "owner": "mohmedballas-team",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -9,6 +10,11 @@
       "package": "com.mohmedballa.dcd",
       "versionCode": 1,
       "permissions": ["INTERNET"]
+    },
+    "extra": {
+      "eas": {
+        "projectId": "0da271cc-4e93-4a3b-b50d-4427f040b34c"
+      }
     }
   }
 }
