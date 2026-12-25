@@ -9,12 +9,19 @@
     "android": {
       "package": "com.mohmedballa.dcd",
       "versionCode": 1,
-      "permissions": ["INTERNET"]
+      "permissions": [
+        "INTERNET"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0A3641"
+      }
     },
     "extra": {
       "eas": {
         "projectId": "0da271cc-4e93-4a3b-b50d-4427f040b34c"
       }
-    }
+    },
+    "icon": "./assets/icon.png"
   }
 }
