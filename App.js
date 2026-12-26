@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { ActivityIndicator, BackHandler, Image, Platform, SafeAreaView, StatusBar, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Alert, BackHandler, Image, Linking, Platform, SafeAreaView, StatusBar, StyleSheet, View } from 'react-native';
 import { WebView } from 'react-native-webview';
+import * as Print from 'expo-print';
 
 const DCD_URL = 'https://mohmedballa777-collab.github.io/DCD/index.html';
 const TECH_BLUE = '#0B3D91';
@@ -9,6 +10,7 @@ export default function App() {
   const webViewRef = useRef(null);
   const [loading, setLoading] = useState(true);
   const [canGoBack, setCanGoBack] = useState(false);
+  const [printing, setPrinting] = useState(false);
 
   useEffect(() => {
     if (Platform.OS !== 'android') return;
@@ -21,6 +23,31 @@ export default function App() {
     });
     return () => subscription.remove();
   }, [canGoBack]);
+
+  const handleMessage = async (event) => {
+    let message;
+    try { message = JSON.parse(event.nativeEvent.data); } catch { return; }
+
+    if (message.type === 'external' && message.url) {
+      try {
+        await Linking.openURL(message.url);
+      } catch {
+        Alert.alert('تعذر الفتح', 'تأكد من تثبيت واتساب على الجهاز.');
+      }
+      return;
+    }
+
+    if (message.type === 'print' && message.html && !printing) {
+      setPrinting(true);
+      try {
+        await Print.printAsync({ html: message.html });
+      } catch (error) {
+        Alert.alert('تعذر فتح الطباعة', 'حدث خطأ أثناء تجهيز مستند PDF. حاول مرة أخرى.');
+      } finally {
+        setPrinting(false);
+      }
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -36,6 +63,7 @@ export default function App() {
         cacheEnabled
         mixedContentMode="never"
         setSupportMultipleWindows={false}
+        onMessage={handleMessage}
         startInLoadingState
         onLoadStart={() => setLoading(true)}
         onLoadEnd={() => setLoading(false)}
@@ -48,7 +76,7 @@ export default function App() {
           </View>
         )}
       />
-      {loading ? (
+      {loading || printing ? (
         <View pointerEvents="none" style={styles.loadingOverlay}>
           <Image source={require('./assets/icon.png')} style={styles.logo} resizeMode="contain" />
           <ActivityIndicator size="large" color="#FFFFFF" />
