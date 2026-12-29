@@ -322,6 +322,37 @@
     .th-opt.active{border-color:var(--b1);box-shadow:0 0 0 2px var(--glow)}
     .th-dot{width:26px;height:26px;border-radius:9px;flex-shrink:0;border:1px solid rgba(255,255,255,.5);box-shadow:0 3px 8px rgba(0,0,0,.22)}
 
+
+    /* ============ v6.3 3-COL GRIDS, REPORTS HUB & FULL-PAGE FORM ============ */
+    .dept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .dept-grid .card{min-height:108px;padding:10px 5px}
+    .rep-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .rep-grid .card{min-height:104px;padding:9px 5px}
+    .rep-grid .card.feat{background:linear-gradient(145deg,var(--p1),var(--p0));border-color:var(--b1);color:#fff;box-shadow:0 8px 20px var(--glow)}
+    .rep-grid .card.feat b{color:#fff}
+    .rep-grid .card.feat small{color:rgba(255,255,255,.82)}
+    .rep-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .rkpi{background:var(--w);border:1.5px solid var(--bd);border-radius:12px;padding:8px 4px;text-align:center}
+    .rkpi b{display:block;font-size:16px;font-weight:900;color:var(--p1)}
+    .rkpi b.ok{color:#059669}.rkpi b.wn{color:#D97706}.rkpi b.er{color:#DC2626}
+    .rkpi span{font-size:9.5px;color:var(--mut);font-weight:700}
+    .prog-bar{height:9px;border-radius:99px;background:var(--bsoft);overflow:hidden;margin-top:6px}
+    .prog-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--g-a),var(--b2));transition:width .35s ease}
+    .donut-wrap{display:flex;align-items:center;gap:12px}
+    .donut-leg{flex:1;display:flex;flex-direction:column;gap:5px;font-size:10.5px}
+    .dleg-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+    .dleg-lbl{display:flex;align-items:center;gap:5px;font-weight:700;color:var(--ink)}
+    .dleg-dot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+    .rep-filters{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+    .rep-filters label{display:block;font-size:9.5px;font-weight:700;color:var(--mut);margin-bottom:2px}
+    .rep-filters select,.rep-filters input{width:100%;padding:7px 8px;border:1.5px solid var(--bd);border-radius:9px;font:inherit;font-size:11.5px;background:var(--bg);color:var(--ink)}
+    .overdue-pill{background:#FEE2E2;color:#991B1B;border-radius:99px;padding:1px 7px;font-size:9px;font-weight:800}
+    .wait-pill{background:#FEF3C7;color:#92400E;border-radius:99px;padding:1px 7px;font-size:9px;font-weight:800}
+    .full-form-wrap{background:var(--w);border:1.5px solid var(--bd);border-radius:16px;padding:12px}
+    .ico.ok3d{background:linear-gradient(155deg,#34D399,#059669);color:#fff;box-shadow:0 8px 16px -4px rgba(16,185,129,.42),inset 0 2px 3px rgba(255,255,255,.45),inset 0 -3px 5px rgba(0,0,0,.2)}
+    .ico.wn3d{background:linear-gradient(155deg,#FBBF24,#D97706);color:#fff;box-shadow:0 8px 16px -4px rgba(245,158,11,.42),inset 0 2px 3px rgba(255,255,255,.45),inset 0 -3px 5px rgba(0,0,0,.2)}
+    .ico.er3d{background:linear-gradient(155deg,#FB7185,#DC2626);color:#fff;box-shadow:0 8px 16px -4px rgba(220,38,38,.4),inset 0 2px 3px rgba(255,255,255,.45),inset 0 -3px 5px rgba(0,0,0,.2)}
+
   </style>
 </head>
 <body>
@@ -443,12 +474,6 @@
     </header>
     <div class="scroll">
       <div class="dept-grid">
-        <button class="card dash" type="button" onclick="openDash()">
-          <small style="color:#BAE6FD" data-i18n="d_rate">Approval Rate</small>
-          <div class="pct" id="d-pct">0%</div>
-          <div class="bars" id="d-bars"></div>
-          <b data-i18n="d_dash">Dashboard</b>
-        </button>
         <button class="card" type="button" onclick="openList('ALL',t('d_reg'))">
           <span class="bdg" id="b-all">0</span>
           <div class="ico bl">📋</div><b data-i18n="d_reg">Register</b><small data-i18n="ds_reg">All Docs</small>
@@ -502,17 +527,127 @@
 
   <!-- ============ REPORTS ============ -->
   <section id="s-reports" class="screen">
-    <header class="subh"><button class="pill" onclick="go('home')" data-i18n="btn_back">← Back</button><h2 data-i18n="h_reports">Reports</h2></header>
+    <header class="subh">
+      <button class="pill" onclick="go('home')" data-i18n="btn_back">← Back</button>
+      <h2 data-i18n="h_reports">Reports</h2>
+    </header>
     <div class="scroll">
-      <div class="panel">
-        <h3 data-i18n="rep_title">Document Status Summary</h3>
-        <p id="rep-summary"></p>
-        <div class="btn-row">
-          <button class="btn pri" type="button" onclick="exportCsv()" data-i18n="btn_csv">Export CSV</button>
-          <button class="btn dk" type="button" onclick="openDash()" data-i18n="btn_view_dash">View Dashboard</button>
+      <div class="rep-grid">
+        <!-- Row 1 -->
+        <button class="card feat" type="button" onclick="openReportView('GENERAL')">
+          <span class="bdg" id="rb-all">0</span>
+          <div class="ico bl">📊</div>
+          <b data-i18n="r_gen">General Report</b>
+          <small data-i18n="rs_gen">Full Summary</small>
+        </button>
+        <button class="card" type="button" onclick="openReportView('APPROVED')">
+          <span class="bdg" id="rb-app">0</span>
+          <div class="ico ok3d">✅</div>
+          <b data-i18n="r_app">Approved</b>
+          <small data-i18n="rs_app">Status Report</small>
+        </button>
+        <button class="card" type="button" onclick="openReportView('REVIEWED')">
+          <span class="bdg" id="rb-rev">0</span>
+          <div class="ico bl">🔎</div>
+          <b data-i18n="r_rev">Reviewed</b>
+          <small data-i18n="rs_rev">In Review</small>
+        </button>
+        <!-- Row 2 -->
+        <button class="card" type="button" onclick="openReportView('COMMENTS')">
+          <span class="bdg" id="rb-com">0</span>
+          <div class="ico wn3d">💬</div>
+          <b data-i18n="r_com">With Comments</b>
+          <small data-i18n="rs_com">Action Needed</small>
+        </button>
+        <button class="card" type="button" onclick="openReportView('REVISE')">
+          <span class="bdg" id="rb-rvs">0</span>
+          <div class="ico wn3d">🔁</div>
+          <b data-i18n="r_rvs">Revise</b>
+          <small data-i18n="rs_rvs">Resubmit</small>
+        </button>
+        <button class="card" type="button" onclick="openReportView('REJECTED')">
+          <span class="bdg" id="rb-rej">0</span>
+          <div class="ico er3d">⛔</div>
+          <b data-i18n="r_rej">Rejected</b>
+          <small data-i18n="rs_rej">Unapproved</small>
+        </button>
+        <!-- Row 3 -->
+        <button class="card" type="button" onclick="openReportView('OVERDUE')">
+          <span class="bdg" id="rb-ovd">0</span>
+          <div class="ico er3d">⏰</div>
+          <b data-i18n="r_ovd">Overdue</b>
+          <small data-i18n="rs_ovd">Pending Days</small>
+        </button>
+        <button class="card" type="button" onclick="openReportView('DISCIPLINE')">
+          <div class="ico dk">🏗️</div>
+          <b data-i18n="r_disc">By Discipline</b>
+          <small data-i18n="rs_disc">Breakdown</small>
+        </button>
+        <button class="card" type="button" onclick="openReportView('CUSTOM')">
+          <div class="ico mx">🎛️</div>
+          <b data-i18n="r_cust">Custom Filter</b>
+          <small data-i18n="rs_cust">Status &amp; Date</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REPORT DETAIL / FILTERED VIEW ============ -->
+  <section id="s-rep-view" class="screen">
+    <header class="subh">
+      <button class="pill" onclick="openReports()" data-i18n="btn_back">← Back</button>
+      <h2 id="rv-title">Report</h2>
+      <button class="pill" onclick="openReportPdf()" data-i18n="btn_pdf_short">PDF</button>
+    </header>
+    <div class="scroll">
+      <div class="panel" id="rv-filter-panel" style="display:none">
+        <div class="rep-filters">
+          <div>
+            <label data-i18n="rf_status">Status</label>
+            <select id="rf-status" onchange="renderReportView()">
+              <option value="ALL">All Statuses</option>
+              <option value="APPROVED">Approved</option>
+              <option value="REVIEWED">Reviewed</option>
+              <option value="COMMENTS">Approved w/ Comments</option>
+              <option value="REVISE">Revise &amp; Resubmit</option>
+              <option value="REJECTED">Rejected / Unapproved</option>
+              <option value="PENDING">All Pending</option>
+            </select>
+          </div>
+          <div>
+            <label data-i18n="rf_disc">Discipline</label>
+            <select id="rf-disc" onchange="renderReportView()">
+              <option value="ALL">All Disciplines</option>
+            </select>
+          </div>
+          <div>
+            <label data-i18n="rf_from">From Date</label>
+            <input type="date" id="rf-from" onchange="renderReportView()">
+          </div>
+          <div>
+            <label data-i18n="rf_to">To Date</label>
+            <input type="date" id="rf-to" onchange="renderReportView()">
+          </div>
         </div>
       </div>
-      <div id="rep-breakdown" style="display:flex;flex-direction:column;gap:8px"></div>
+
+      <div class="rep-kpis" id="rv-kpis"></div>
+
+      <div class="panel" id="rv-charts-panel" style="display:none">
+        <h3 data-i18n="rc_status_dist">Status Distribution</h3>
+        <div id="rv-donut"></div>
+        <div style="height:1px;background:var(--bd);margin:10px 0"></div>
+        <h3 data-i18n="rc_disc_break">By Discipline</h3>
+        <div id="rv-bars" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:0">
+        <button class="btn pri" type="button" onclick="openReportPdf()" data-i18n="btn_pdf">Save / Print PDF</button>
+        <button class="btn dk" type="button" onclick="exportFilteredCsv()" data-i18n="btn_csv">Export CSV</button>
+        <button class="btn wa" type="button" onclick="shareReportWhatsApp()" data-i18n="btn_wa_short">WhatsApp</button>
+      </div>
+
+      <div id="rv-list" style="display:flex;flex-direction:column;gap:8px"></div>
     </div>
   </section>
 
@@ -699,35 +834,37 @@
     <div class="scroll" id="alerts-body"></div>
   </section>
 
-  <!-- ============ ADD / EDIT DOCUMENT MODAL ============ -->
-  <div class="modal" id="modal">
-    <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <b id="m-title" data-i18n="m_add_title">Add New Document</b>
-        <button class="pill" style="background:var(--p1)" type="button" onclick="closeModal()">✕</button>
+  <!-- ============ ADD / EDIT DOCUMENT FULL-PAGE SCREEN ============ -->
+  <section id="s-doc-form" class="screen">
+    <header class="subh">
+      <button class="pill" type="button" onclick="closeModal()" data-i18n="btn_back">← Back</button>
+      <h2 id="m-title" data-i18n="m_add_title">Add New Document</h2>
+      <button class="pill" id="del-btn" style="display:none;background:#DC2626;border-color:#FCA5A5" type="button" onclick="deleteCurrentDoc()" data-i18n="btn_delete">Delete</button>
+    </header>
+    <div class="scroll">
+      <div class="full-form-wrap">
+        <form class="fg" style="margin-top:0" onsubmit="submitDoc(event)">
+          <input type="hidden" id="f-row" />
+          <input type="hidden" id="f-src" />
+          <div><label>Submittal No *</label><input id="f-sub" required placeholder="PNHDP-E-ME-DW-013"></div>
+          <div><label>T. No.</label><input id="f-tno" placeholder="TR-001"></div>
+          <div class="full"><label data-i18n="f_name_lbl">Document Name *</label><input id="f-name" required></div>
+          <div><label>Department</label><select id="f-dept"><option>Engineering department</option><option>Menagment department</option><option>procurement</option><option>construction.commissioning pre commissioning</option><option>inspection department</option></select></div>
+          <div><label>Disciplines</label><select id="f-disc"><option>MECHANICAL</option><option>ELECTRICAL</option><option>PIPING</option><option>INSTRUMENTATION & CONTROL</option><option>CATHODIC PROTECTION</option><option>PLOT PLAN</option><option>PROCESS</option><option>CIVIL</option><option>SAFETY</option><option>GENERAL DOCUMENTS</option></select></div>
+          <div><label>Description</label><select id="f-desc"><option>Drawings.</option><option>Procedure Document.</option><option>Specification.</option><option>Data Sheet.</option><option>Report.</option><option>General document</option></select></div>
+          <div><label>Rev</label><input id="f-rev" value="0"></div>
+          <div><label>Date S</label><input id="f-ds" type="date"></div>
+          <div><label>Date R</label><input id="f-dr" type="date"></div>
+          <div><label>Status</label><select id="f-st"><option>Approved</option><option>Reviwed</option><option>Approved whith comment</option><option>Revise and resier</option><option>un approve</option></select></div>
+          <div><label>Response</label><input id="f-res" data-i18n-ph="ph_res" placeholder="Note / Response"></div>
+          <div class="full"><label data-i18n="f_lnk_lbl">Link (Google Drive URL)</label><input id="f-lnk" type="url" placeholder="https://drive.google.com/..."></div>
+          <div class="full btn-row" style="margin-top:6px">
+            <button class="btn pri" style="padding:12px" type="submit" id="save-btn" data-i18n="btn_save_doc">Save to Google Sheet</button>
+          </div>
+        </form>
       </div>
-      <form class="fg" onsubmit="submitDoc(event)">
-        <input type="hidden" id="f-row" />
-        <input type="hidden" id="f-src" />
-        <div><label>Submittal No *</label><input id="f-sub" required placeholder="PNHDP-E-ME-DW-013"></div>
-        <div><label>T. No.</label><input id="f-tno" placeholder="TR-001"></div>
-        <div class="full"><label data-i18n="f_name_lbl">Document Name *</label><input id="f-name" required></div>
-        <div><label>Department</label><select id="f-dept"><option>Engineering department</option><option>Menagment department</option><option>procurement</option><option>construction.commissioning pre commissioning</option><option>inspection department</option></select></div>
-        <div><label>Disciplines</label><select id="f-disc"><option>MECHANICAL</option><option>ELECTRICAL</option><option>PIPING</option><option>INSTRUMENTATION & CONTROL</option><option>CATHODIC PROTECTION</option><option>PLOT PLAN</option><option>PROCESS</option><option>CIVIL</option><option>SAFETY</option><option>GENERAL DOCUMENTS</option></select></div>
-        <div><label>Description</label><select id="f-desc"><option>Drawings.</option><option>Procedure Document.</option><option>Specification.</option><option>Data Sheet.</option><option>Report.</option><option>General document</option></select></div>
-        <div><label>Rev</label><input id="f-rev" value="0"></div>
-        <div><label>Date S</label><input id="f-ds" type="date"></div>
-        <div><label>Date R</label><input id="f-dr" type="date"></div>
-        <div><label>Status</label><select id="f-st"><option>Approved</option><option>Reviwed</option><option>Approved whith comment</option><option>Revise and resier</option><option>un approve</option></select></div>
-        <div><label>Response</label><input id="f-res" data-i18n-ph="ph_res" placeholder="Note / Response"></div>
-        <div class="full"><label data-i18n="f_lnk_lbl">Link (Google Drive URL)</label><input id="f-lnk" type="url" placeholder="https://drive.google.com/..."></div>
-        <div class="full btn-row" style="margin-top:4px">
-          <button class="btn pri" style="padding:11px;flex:2" type="submit" id="save-btn" data-i18n="btn_save_doc">Save to Google Sheet</button>
-          <button class="btn" id="del-btn" style="display:none;padding:11px;flex:1;background:#FEF2F2;border-color:#FECACA;color:#B91C1C" type="button" onclick="deleteCurrentDoc()" data-i18n="btn_delete">Delete</button>
-        </div>
-      </form>
     </div>
-  </div>
+  </section>
 
   <div class="toast" id="toast"></div>
 </div>
@@ -738,7 +875,7 @@ let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('install-bar').classList.add('show')});
 document.getElementById('btn-install').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('install-bar').classList.remove('show')};
 
-let docs=[], curFilter='ALL', editingDoc=null;
+let docs=[], curFilter='ALL', editingDoc=null, curScreen='home', prevScreen='home';
 const DEFAULT_API_URL='https://script.google.com/macros/s/AKfycbzywztqC7nq6uwDYnuafaQJad0RScX7jFEmQuvBosMopVfmxM7LJ6JkKx5yaWkEQaa8/exec';
 let storedApiUrl=(localStorage.getItem('petronor_api_url')||'').trim();
 let API_URL=(storedApiUrl&&storedApiUrl.startsWith('https://script.google.com/macros/'))?storedApiUrl:DEFAULT_API_URL;
@@ -747,7 +884,7 @@ document.getElementById('api-url').value=API_URL;
 try{const cached=JSON.parse(localStorage.getItem('petronor_docs_cache')||'[]');if(Array.isArray(cached))docs=cached}catch(e){}
 
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2400)}
-function go(s){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('s-'+s).classList.add('active')}
+function go(s){if(s!=='doc-form')prevScreen=curScreen;curScreen=s;document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));const el=document.getElementById('s-'+s);if(el)el.classList.add('active')}
 function stCls(s){s=String(s||'').toLowerCase();if(s==='approved')return'approved';if(s.includes('comment'))return'comment';if(s.includes('revise'))return'revise';if(s.includes('un'))return'unapprove';return'reviwed'}
 function esc(v){return String(v||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 
@@ -790,6 +927,7 @@ async function syncSheet(){
       updateUI();
       if(document.getElementById('s-list').classList.contains('active'))renderList();
       if(document.getElementById('s-forms').classList.contains('active'))renderSubmittedForms();
+      if(document.getElementById('s-rep-view').classList.contains('active'))renderReportView();
       stEl.textContent=t('sync_ok')+' ('+docs.length+' '+t('docs_word')+')';
       toast(t('toast_synced'));
     }
@@ -808,7 +946,7 @@ function updateUI(){
   document.getElementById('k-tot').textContent=tot;
   document.getElementById('k-app').textContent=app;
   document.getElementById('k-pen').textContent=pen;
-  document.getElementById('d-pct').textContent=pct+'%';
+  const dp=document.getElementById('d-pct');if(dp)dp.textContent=pct+'%';
 
   const dot=document.getElementById('bell-dot');
   dot.textContent=pen;
@@ -824,7 +962,8 @@ function updateUI(){
 
   const c={};docs.forEach(d=>{const k=d.discipline||'OTHER';c[k]=(c[k]||0)+1});
   const vals=Object.values(c).sort((a,b)=>b-a).slice(0,6),mx=Math.max(...vals,1);
-  document.getElementById('d-bars').innerHTML=vals.map(v=>`<i style="height:${Math.max(18,Math.round(v/mx*100))}%"></i>`).join('');
+  const dbars=document.getElementById('d-bars');if(dbars)dbars.innerHTML=vals.map(v=>`<i style="height:${Math.max(18,Math.round(v/mx*100))}%"></i>`).join('');
+  if(typeof updateReportBadges==='function')updateReportBadges();
 }
 
 function openList(f,t){curFilter=f;document.getElementById('l-title').textContent=t;document.getElementById('q').value='';renderList();go('list')}
@@ -935,9 +1074,9 @@ function openModal(doc){
   document.getElementById('f-res').value=doc?(doc.response||''):'';
   document.getElementById('f-lnk').value=doc?(doc.link||''):'';
   const db=document.getElementById('del-btn');if(db)db.style.display=(doc?'block':'none');
-  document.getElementById('modal').classList.add('open');
+  prevScreen=curScreen||'home';go('doc-form');
 }
-function closeModal(){document.getElementById('modal').classList.remove('open');editingDoc=null}
+function closeModal(){editingDoc=null;go(prevScreen==='doc-form'?'home':(prevScreen||'home'));}
 
 async function submitDoc(e){
   e.preventDefault();
@@ -1236,6 +1375,14 @@ window.addEventListener('online',()=>{if(!API_URL)API_URL=DEFAULT_API_URL;syncSh
 const I18N = {
   en: {
     install_txt:'Install app on your Home Screen', btn_install:'Install',
+    r_gen:'General Report', rs_gen:'Full Summary', r_app:'Approved', rs_app:'Status Report',
+    r_rev:'Reviewed', rs_rev:'In Review', r_com:'With Comments', rs_com:'Action Needed',
+    r_rvs:'Revise', rs_rvs:'Resubmit', r_rej:'Rejected', rs_rej:'Unapproved',
+    r_ovd:'Overdue', rs_ovd:'Pending Days', r_disc:'By Discipline', rs_disc:'Breakdown',
+    r_cust:'Custom Filter', rs_cust:'Status & Date',
+    rf_status:'Status', rf_disc:'Discipline', rf_from:'From Date', rf_to:'To Date',
+    rc_status_dist:'Status Distribution', rc_disc_break:'By Discipline',
+    btn_pdf_short:'PDF', btn_wa_short:'WhatsApp',
     kpi_total:'Total', kpi_approved:'Approved', kpi_pending:'Pending',
     c_depts:'Departments', cs_depts:'All Sections',
     c_add:'Add Document', cs_add:'New Record',
@@ -1305,6 +1452,14 @@ const I18N = {
   },
   ar: {
     install_txt:'ثبّت التطبيق بأيقونة على الشاشة', btn_install:'تثبيت',
+    r_gen:'التقرير العام', rs_gen:'ملخص شامل', r_app:'المعتمدة', rs_app:'تقرير حالة',
+    r_rev:'قيد المراجعة', rs_rev:'تحت الفحص', r_com:'بملاحظات', rs_com:'تحتاج متابعة',
+    r_rvs:'إعادة تقديم', rs_rvs:'تعديل وإعادة', r_rej:'المرفوضة', rs_rej:'غير معتمدة',
+    r_ovd:'المتأخرة', rs_ovd:'أيام الانتظار', r_disc:'حسب التخصص', rs_disc:'تفصيل كامل',
+    r_cust:'تقرير مخصص', rs_cust:'حالة وتاريخ',
+    rf_status:'الحالة', rf_disc:'التخصص', rf_from:'من تاريخ', rf_to:'إلى تاريخ',
+    rc_status_dist:'توزيع الحالات', rc_disc_break:'حسب التخصص',
+    btn_pdf_short:'PDF', btn_wa_short:'واتساب',
     kpi_total:'الإجمالي', kpi_approved:'معتمدة', kpi_pending:'متابعة',
     c_depts:'الأقسام', cs_depts:'Departments',
     c_add:'إضافة وثيقة', cs_add:'Add Document',
@@ -1455,6 +1610,228 @@ go = function(s){
 };
 
 // Apply saved theme immediately & dismiss splash smoothly
+
+/* ============ v6.3 EXECUTIVE REPORTS HUB ============ */
+let curRepMode = 'GENERAL', curRepDocs = [], pdfMode = 'form';
+
+function docStatusKey(s){
+  const v = String(s||'').toLowerCase();
+  if(v==='approved') return 'APPROVED';
+  if(v.includes('comment')) return 'COMMENTS';
+  if(v.includes('revise')) return 'REVISE';
+  if(v.includes('un') || v.includes('reject')) return 'REJECTED';
+  return 'REVIEWED';
+}
+function daysWaiting(dateStr){
+  if(!dateStr) return 0;
+  const d = new Date(String(dateStr).slice(0,10));
+  if(isNaN(d.getTime())) return 0;
+  return Math.max(0, Math.floor((Date.now() - d.getTime()) / 86400000));
+}
+function updateReportBadges(){
+  const set = (id, v) => { const el=document.getElementById(id); if(el) el.textContent=v; };
+  set('rb-all', docs.length);
+  set('rb-app', docs.filter(d=>docStatusKey(d.status)==='APPROVED').length);
+  set('rb-rev', docs.filter(d=>docStatusKey(d.status)==='REVIEWED').length);
+  set('rb-com', docs.filter(d=>docStatusKey(d.status)==='COMMENTS').length);
+  set('rb-rvs', docs.filter(d=>docStatusKey(d.status)==='REVISE').length);
+  set('rb-rej', docs.filter(d=>docStatusKey(d.status)==='REJECTED').length);
+  set('rb-ovd', docs.filter(d=>docStatusKey(d.status)!=='APPROVED').length);
+}
+function openReports(){
+  updateReportBadges();
+  go('reports');
+}
+function openReportView(mode){
+  curRepMode = mode || 'GENERAL';
+  const discSel = document.getElementById('rf-disc');
+  const discs = [...new Set(docs.map(d=>d.discipline).filter(Boolean))].sort();
+  discSel.innerHTML = `<option value="ALL">${curLang==='ar'?'كل التخصصات':'All Disciplines'}</option>` + discs.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  document.getElementById('rf-status').value = ['APPROVED','REVIEWED','COMMENTS','REVISE','REJECTED'].includes(mode) ? mode : (mode==='OVERDUE'?'PENDING':'ALL');
+  document.getElementById('rf-from').value = '';
+  document.getElementById('rf-to').value = '';
+  const showFilters = (mode==='CUSTOM' || mode==='DISCIPLINE');
+  document.getElementById('rv-filter-panel').style.display = showFilters ? 'block' : 'none';
+  document.getElementById('rv-charts-panel').style.display = (mode==='GENERAL' || mode==='DISCIPLINE' || mode==='CUSTOM') ? 'block' : 'none';
+  const titles = {
+    GENERAL:t('r_gen'), APPROVED:t('r_app'), REVIEWED:t('r_rev'),
+    COMMENTS:t('r_com'), REVISE:t('r_rvs'), REJECTED:t('r_rej'),
+    OVERDUE:t('r_ovd'), DISCIPLINE:t('r_disc'), CUSTOM:t('r_cust')
+  };
+  document.getElementById('rv-title').textContent = titles[mode] || t('h_reports');
+  renderReportView();
+  go('rep-view');
+}
+function renderReportView(){
+  const stF = document.getElementById('rf-status').value;
+  const dsF = document.getElementById('rf-disc').value;
+  const fFrom = document.getElementById('rf-from').value;
+  const fTo = document.getElementById('rf-to').value;
+
+  curRepDocs = docs.filter(d => {
+    const sk = docStatusKey(d.status);
+    if(curRepMode==='OVERDUE' && sk==='APPROVED') return false;
+    else if(stF==='PENDING' && sk==='APPROVED') return false;
+    else if(!['ALL','PENDING'].includes(stF) && sk!==stF) return false;
+    if(dsF!=='ALL' && d.discipline!==dsF) return false;
+    const dDate = String(d.dateS||'').slice(0,10);
+    if(fFrom && dDate && dDate < fFrom) return false;
+    if(fTo && dDate && dDate > fTo) return false;
+    return true;
+  });
+
+  const tot = curRepDocs.length;
+  const app = curRepDocs.filter(d=>docStatusKey(d.status)==='APPROVED').length;
+  const pen = tot - app;
+  const pct = tot ? Math.round(app/tot*100) : 0;
+  document.getElementById('rv-kpis').innerHTML = `
+    <div class="rkpi"><b>${tot}</b><span>${t('kpi_total')}</span></div>
+    <div class="rkpi"><b class="ok">${app}</b><span>${t('kpi_approved')}</span></div>
+    <div class="rkpi"><b class="wn">${pen}</b><span>${t('kpi_pending')}</span></div>
+    <div class="rkpi"><b>${pct}%</b><span>${t('d_rate')}</span></div>
+  `;
+
+  // Donut Chart (SVG)
+  const sc = [
+    { k:'APPROVED', l:t('r_app'), c:'#10B981', v:curRepDocs.filter(d=>docStatusKey(d.status)==='APPROVED').length },
+    { k:'REVIEWED', l:t('r_rev'), c:'#1877F2', v:curRepDocs.filter(d=>docStatusKey(d.status)==='REVIEWED').length },
+    { k:'COMMENTS', l:t('r_com'), c:'#F59E0B', v:curRepDocs.filter(d=>docStatusKey(d.status)==='COMMENTS').length },
+    { k:'REVISE',   l:t('r_rvs'), c:'#F97316', v:curRepDocs.filter(d=>docStatusKey(d.status)==='REVISE').length },
+    { k:'REJECTED', l:t('r_rej'), c:'#DC2626', v:curRepDocs.filter(d=>docStatusKey(d.status)==='REJECTED').length }
+  ];
+  const r=36, circ=2*Math.PI*r; let off=0;
+  const segs = sc.filter(x=>x.v>0).map(x=>{
+    const dash = tot ? (x.v/tot)*circ : 0;
+    const el = `<circle cx="48" cy="48" r="${r}" fill="none" stroke="${x.c}" stroke-width="14" stroke-dasharray="${dash} ${circ-dash}" stroke-dashoffset="${-off}"/>`;
+    off += dash; return el;
+  }).join('');
+  document.getElementById('rv-donut').innerHTML = `
+    <div class="donut-wrap">
+      <svg width="96" height="96" viewBox="0 0 96 96" style="transform:rotate(-90deg);flex-shrink:0">
+        <circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--bsoft)" stroke-width="14"/>
+        ${segs}
+      </svg>
+      <div class="donut-leg">
+        ${sc.map(x=>`<div class="dleg-row"><span class="dleg-lbl"><i class="dleg-dot" style="background:${x.c}"></i>${x.l}</span><b>${x.v}</b></div>`).join('')}
+      </div>
+    </div>
+    <div class="prog-bar"><i style="width:${pct}%"></i></div>
+  `;
+
+  // Bars by Discipline
+  const bc={}; curRepDocs.forEach(d=>{const k=d.discipline||'OTHER';bc[k]=(bc[k]||0)+1;});
+  const bmx=Math.max(...Object.values(bc),1);
+  document.getElementById('rv-bars').innerHTML = Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`
+    <div style="font-size:10.5px">
+      <div style="display:flex;justify-content:space-between;font-weight:700"><span>${esc(k)}</span><span>${v}</span></div>
+      <div class="prog-bar" style="height:7px;margin-top:3px"><i style="width:${Math.round(v/bmx*100)}%"></i></div>
+    </div>
+  `).join('') || `<p style="text-align:center">${t('empty_data')}</p>`;
+
+  // Document List
+  const el = document.getElementById('rv-list');
+  if(!curRepDocs.length){ el.innerHTML=`<div class="panel" style="text-align:center"><p>${t('empty_docs')}</p></div>`; return; }
+  el.innerHTML = curRepDocs.map(d=>{
+    const idx = docs.indexOf(d);
+    const cls = stCls(d.status);
+    const sk = docStatusKey(d.status);
+    const days = sk!=='APPROVED' ? daysWaiting(d.dateS) : 0;
+    const badge = (sk!=='APPROVED' && days>0) ? `<span class="${days>7?'overdue-pill':'wait-pill'}">${days}${curLang==='ar'?' يوم':'d'}</span>` : '';
+    return `<div class="doc ${cls}" onclick="openModal(docs[${idx}])">
+      <div class="c"><span>${esc(d.submittalNo)}</span><span class="st ${cls}">${esc(d.status)}</span></div>
+      <div class="n">${esc(d.name)}</div>
+      <div class="m"><span>${esc(d.discipline)} • Rev ${esc(d.rev||'0')}</span>${badge || `<span>${esc(String(d.dateS||'').slice(0,10))}</span>`}</div>
+    </div>`;
+  }).join('');
+}
+
+function exportFilteredCsv(){
+  const hdr=['Row','Source','T. No.','Submittal No','Name','Department','Disciplines','Description','Rev','Date S','Date R','Response','Link','Status'];
+  const list = curRepDocs.length ? curRepDocs : docs;
+  const rows = list.map(d=>[d.row,d.source,d.tNo,d.submittalNo,d.name,d.department,d.discipline,d.description,d.rev,d.dateS,d.dateR,d.response,d.link,d.status].map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(','));
+  const blob = new Blob(['\uFEFF'+[hdr.join(','),...rows].join('\n')],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`DCS_Report_${curRepMode}.csv`;document.body.appendChild(a);a.click();a.remove();
+  toast(t('toast_csv'));
+}
+
+function shareReportWhatsApp(){
+  const title = document.getElementById('rv-title').textContent;
+  const tot = curRepDocs.length;
+  const app = curRepDocs.filter(d=>docStatusKey(d.status)==='APPROVED').length;
+  const pct = tot ? Math.round(app/tot*100) : 0;
+  const lines = [
+    `*Document Control System — ${title}*`,
+    `Total: ${tot} | Approved: ${app} (${pct}%) | Pending: ${tot-app}`,
+    `Date: ${new Date().toISOString().slice(0,10)}`,
+    '---',
+    ...curRepDocs.slice(0,12).map((d,i)=>`${i+1}. ${d.submittalNo} — ${d.name} [${d.status}]`),
+    curRepDocs.length>12 ? `... +${curRepDocs.length-12} more` : ''
+  ].filter(Boolean);
+  window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank');
+}
+
+function openReportPdf(){
+  pdfMode = 'report';
+  document.getElementById('opt-stamp').checked = false;
+  document.getElementById('opt-sign').checked = false;
+  document.getElementById('pdf-bar-title').textContent = (document.getElementById('rv-title').textContent || 'Report') + ' (PDF)';
+  renderPdfPreview();
+  document.getElementById('pdf-modal').classList.add('open');
+}
+
+// Wrap openPdf so it resets pdfMode='form'
+const _origOpenPdf = openPdf;
+openPdf = function(doc){ pdfMode = 'form'; _origOpenPdf(doc); };
+
+// Wrap renderPdfPreview to also render official 3-logo A4 Reports!
+const _origRenderPdf = renderPdfPreview;
+renderPdfPreview = function(){
+  if(pdfMode !== 'report'){ _origRenderPdf(); return; }
+  const useStamp = document.getElementById('opt-stamp').checked;
+  const useSign = document.getElementById('opt-sign').checked;
+  const stampSrc = useStamp ? localStorage.getItem('dcs_stamp') : '';
+  const signSrc = useSign ? localStorage.getItem('dcs_sign') : '';
+  if(useStamp && !stampSrc){ toast(curLang==='ar'?'ارفع ختمك أولاً من الختم والتوقيع':'Upload your stamp first'); document.getElementById('opt-stamp').checked=false; }
+  if(useSign && !signSrc){ toast(curLang==='ar'?'ارفع توقيعك أولاً من الختم والتوقيع':'Upload your signature first'); document.getElementById('opt-sign').checked=false; }
+  const title = document.getElementById('rv-title').textContent || 'DOCUMENT CONTROL REPORT';
+  const tot = curRepDocs.length;
+  const app = curRepDocs.filter(d=>docStatusKey(d.status)==='APPROVED').length;
+  const pct = tot ? Math.round(app/tot*100) : 0;
+  document.getElementById('a4-sheet').innerHTML = `
+    <table class="a4-hdr">
+      <tr>
+        <td style="width:16%"><img src="${LOGOS.contractor}" alt="Contractor"><div class="ltag">CONTRACTOR</div></td>
+        <td style="width:16%"><img src="${LOGOS.consultant}" alt="Consultant"><div class="ltag">CONSULTANT</div></td>
+        <td style="width:52%;padding:0">
+          <div style="border-bottom:1px solid #111;padding:4px" class="htitle">PETRONOOR FOR ENERGY CO. LTD.</div>
+          <div style="border-bottom:1px solid #111;padding:4px" class="hsub">AL-HUDI DEPOT AND RELATED FACILITIES PROJECT</div>
+          <div style="padding:4px" class="htitle">${esc(title.toUpperCase())}</div>
+        </td>
+        <td style="width:16%"><img src="${LOGOS.client}" alt="Client"><div class="ltag">CLIENT</div></td>
+      </tr>
+    </table>
+    <div class="a4-sec">Executive Summary (${new Date().toISOString().slice(0,10)})</div>
+    <table class="a4-tbl">
+      <tr><th>Total Documents</th><td><b>${tot}</b></td><th>Approved</th><td><b>${app} (${pct}%)</b></td></tr>
+      <tr><th>Pending</th><td><b>${tot-app}</b></td><th>Report Type</th><td>${esc(curRepMode)}</td></tr>
+    </table>
+    <div class="a4-sec">Document Register Listing (${tot})</div>
+    <table class="a4-tbl" style="font-size:8.5px">
+      <tr><th style="width:5%">#</th><th style="width:24%">Submittal No</th><th style="width:33%">Name</th><th style="width:16%">Discipline</th><th style="width:6%">Rev</th><th style="width:16%">Status</th></tr>
+      ${curRepDocs.map((d,i)=>`<tr><td>${i+1}</td><td><b>${esc(d.submittalNo)}</b></td><td>${esc(d.name)}</td><td>${esc(d.discipline)}</td><td>${esc(d.rev||'0')}</td><td>${esc(d.status)}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">No records</td></tr>'}
+    </table>
+    <div class="a4-sec">Confirmation &amp; Authorization</div>
+    <table class="a4-sign">
+      <tr><th style="width:50%">Document Stamp (Optional)</th><th style="width:50%">Signature (Optional)</th></tr>
+      <tr>
+        <td>${stampSrc?`<img src="${stampSrc}" alt="Stamp">`:'<span style="color:#94A3B8">—</span>'}</td>
+        <td>${signSrc?`<img src="${signSrc}" alt="Signature">`:'<span style="color:#94A3B8">—</span>'}</td>
+      </tr>
+    </table>
+    <table class="a4-ftr"><tr><td style="width:12%">TITLE:</td><td style="width:68%">${esc(title.toUpperCase())}</td><td style="width:20%;text-align:center">Page 1 of 1</td></tr></table>
+  `;
+};
+
 applyLang(localStorage.getItem('dcs_lang') || 'en');
 applyTheme(localStorage.getItem('dcs_theme') || 'fb');
 window.addEventListener('DOMContentLoaded', () => {
