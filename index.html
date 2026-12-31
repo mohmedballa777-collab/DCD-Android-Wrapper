@@ -303,13 +303,13 @@
     .acc-hdr{
       width:100%;border:0;background:transparent;padding:13px 14px;
       display:flex;align-items:center;justify-content:space-between;gap:10px;
-      font:800 12.5px inherit;color:var(--ink);cursor:pointer;text-align:right;
+      font:800 12.5px inherit;color:var(--ink);cursor:pointer;text-align:start;
     }
     .acc-hdr .acc-t{display:flex;align-items:center;gap:8px}
     .acc-chev{font-size:12px;color:var(--b2);transition:transform .22s ease;display:inline-block}
     .acc.open .acc-chev{transform:rotate(180deg)}
     .acc-body{display:none;padding:0 14px 14px;border-top:1px dashed var(--bd)}
-    .acc.open .acc-body{display:block;padding-top:11px}
+    .acc.open .acc-body{display:flex;flex-direction:column;gap:8px;padding-top:11px}
     .acc-body p{font-size:11.5px;color:var(--mut);line-height:1.6;margin-bottom:6px}
 
     /* ============ THEME SWATCHES ============ */
@@ -476,6 +476,10 @@
     .ro-pill.locked{background:#FEF3C7;border-color:#FCD34D;color:#92400E}
     .ro-pill.unlocked{background:#DCFCE7;border-color:#86EFAC;color:#166534}
     #pin-inp{text-align:center;font-size:20px;letter-spacing:6px;font-weight:900;padding:10px;direction:ltr}
+
+    /* Settings accordions clean vertical stack */
+    #s-settings .scroll{display:flex;flex-direction:column;gap:10px}
+    #s-settings .acc{flex-shrink:0}
 </style>
 </head>
 <body>
@@ -842,7 +846,7 @@
           <span class="acc-t">👥 <span data-i18n="acc_perm">Sharing &amp; Permissions</span></span>
           <span class="acc-chev">▼</span>
         </button>
-        <div class="acc-body" style="display:flex;flex-direction:column;gap:10px">
+        <div class="acc-body">
           <div class="toggle-row">
             <div>
               <b data-i18n="ro_title">Read-Only Mode (This Device)</b>
