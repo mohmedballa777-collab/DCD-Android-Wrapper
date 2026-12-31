@@ -622,6 +622,40 @@ body.readonly-mode #s-doc-form input:not([type="hidden"]),
 body.readonly-mode #s-doc-form select,
 body.readonly-mode #s-doc-form textarea{background:#F8FAFC!important;color:#334155!important;opacity:1!important}
 
+
+/* v8.1 POST-UPDATE LAYOUT STABILITY (Fixes disappearing footer & stretched cards) */
+:root{--app-h:100vh}
+html,body{height:100%!important;width:100%!important;margin:0!important;padding:0!important;overflow:hidden!important}
+.app{
+  position:fixed!important;
+  inset:0!important;
+  height:100%!important;
+  height:var(--app-h,100dvh)!important;
+  max-height:100%!important;
+  margin:0 auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+}
+.screen{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:100%!important;
+  max-height:100%!important;
+  overflow:hidden!important;
+}
+.screen.active{display:flex!important;flex-direction:column!important}
+.screen > header.hdr,.screen > header.subh,.screen > footer.ftr{flex:0 0 auto!important}
+.screen > main,.screen > .scroll{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch;
+}
+.grid,.hub-grid,.depts-grid{align-content:start!important;grid-auto-rows:max-content!important}
+.card{height:auto!important;min-height:0!important;align-self:start!important;flex:0 0 auto!important}
+
 </style>
 </head>
 <body>
@@ -1018,9 +1052,9 @@ body.readonly-mode #s-doc-form textarea{background:#F8FAFC!important;color:#3341
         </div>
       </div>
 
-      <div class="acc" id="acc-owner">
-        <button class="acc-hdr" type="button" onclick="toggleAcc('acc-owner')">
-          <span class="acc-t">👥 <span data-i18n="acc_perm">Sharing &amp; Permissions</span></span>
+      <div class="acc" id="acc-owner-mode">
+        <button class="acc-hdr" type="button" onclick="toggleAcc('acc-owner-mode')">
+          <span class="acc-t">🛡️ <span data-i18n="acc_owner_mode">Owner Mode (This Device)</span></span>
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
@@ -1031,8 +1065,16 @@ body.readonly-mode #s-doc-form textarea{background:#F8FAFC!important;color:#3341
             </div>
             <label class="switch"><input type="checkbox" id="ro-switch" onchange="onToggleReadOnlySimple(this)"><i></i></label>
           </div>
+        </div>
+      </div>
 
-          <div style="border-top:1px dashed var(--bd);padding-top:10px;display:flex;flex-direction:column;gap:7px">
+      <div class="acc" id="acc-owner">
+        <button class="acc-hdr" type="button" onclick="toggleAcc('acc-owner')">
+          <span class="acc-t">👥 <span data-i18n="acc_perm">Users &amp; Permissions</span></span>
+          <span class="acc-chev">▼</span>
+        </button>
+        <div class="acc-body">
+          <div style="display:flex;flex-direction:column;gap:7px">
             <small style="color:var(--p1);font-weight:800" data-i18n="sh_role_h">Send App Link with Permission</small>
             <input id="sh-user-name" placeholder="User name (e.g. Ahmed)" style="width:100%" oninput="buildRoleShareLink()" />
             <select id="sh-role-sel" style="width:100%" onchange="buildRoleShareLink()">
@@ -1129,7 +1171,7 @@ body.readonly-mode #s-doc-form textarea{background:#F8FAFC!important;color:#3341
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <input id="gd-folder" type="text" placeholder="Drive folder (default: DCS_Documents)" style="direction:ltr;width:100%" value="DCS_Documents" />
+          <input id="gd-folder" type="text" placeholder="Drive folder (default: DCS - Al-Hudi Depot Project)" style="direction:ltr;width:100%" value="DCS - Al-Hudi Depot Project" />
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:12px;font-weight:700">
             <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="r2-opt-img" checked style="width:auto"> <span data-i18n="r2_opt_img">Compress images</span></label>
             <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="r2-opt-zip" style="width:auto"> <span data-i18n="r2_opt_zip">Default ZIP</span></label>
@@ -1147,7 +1189,7 @@ body.readonly-mode #s-doc-form textarea{background:#F8FAFC!important;color:#3341
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v7.9</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v8.1</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
           <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button><button class="btn" type="button" onclick="go('dev')" data-i18n="c_dev">Developer</button></div>
         </div>
@@ -1563,7 +1605,7 @@ body.readonly-mode #s-doc-form textarea{background:#F8FAFC!important;color:#3341
 </div>
 
 <script>
-const APP_VERSION = '7.9';
+const APP_VERSION = '8.1';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -1609,7 +1651,7 @@ if ('serviceWorker' in navigator) {
     _swReloading = true;
     sessionStorage.setItem(lastKey, APP_VERSION);
     try { toast(curLang==='ar'?'تم تنزيل تحديث جديد — جاري التحديث تلقائياً...':'New update installed — reloading...'); } catch(e){}
-    setTimeout(() => window.location.reload(), 700);
+    setTimeout(() => { try { lockAppViewport(); } catch(e){} window.location.replace(window.location.href.split('#')[0]); }, 900);
   });
 }
 let deferredPrompt=null;
@@ -2202,6 +2244,7 @@ const I18N = {
     btn_upload_r2: '📤 Upload to Drive',
     btn_download: '⬇ Download',
     r2_zip_short: 'ZIP',
+    acc_owner_mode: 'Owner Mode (This Device)',
     acc_r2: 'Google Drive Upload',
     ph_r2_url: 'https://your-worker.workers.dev',
     ph_r2_key: 'Editor Upload Key',
@@ -2234,7 +2277,7 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v7.9',
+    about_ver:'Document Control System — v8.1',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
     c_host: "Hostinger", cs_host: "Work Mail", h_host: "Hostinger",
@@ -2376,6 +2419,7 @@ const I18N = {
     btn_upload_r2: '📤 رفع إلى Drive',
     btn_download: '⬇ تحميل',
     r2_zip_short: 'ضغط ZIP',
+    acc_owner_mode: 'وضع المالك (هذا الجهاز)',
     acc_r2: 'رفع الملفات (Google Drive)',
     ph_r2_url: 'https://your-worker.workers.dev',
     ph_r2_key: 'مفتاح الرفع للمحرر',
@@ -3458,13 +3502,16 @@ applyRoleFromUrl = function(){
     const sp = new URLSearchParams(window.location.search);
     const u = (sp.get('u') || '').trim();
     const role = (sp.get('role') || '').toLowerCase();
-    if (u) localStorage.setItem('dcs_user_id', u);
-    if (role === 'viewer'){
-      localStorage.setItem('dcs_role', 'viewer');
-      localStorage.setItem('dcs_ro_locked', '1');
-    } else if (role === 'editor'){
-      localStorage.setItem('dcs_role', 'editor');
-      localStorage.setItem('dcs_ro_locked', '0');
+    const prevU = localStorage.getItem('dcs_user_id') || '';
+    if (u && u !== prevU){
+      localStorage.setItem('dcs_user_id', u);
+      if (role === 'viewer' || role === 'editor'){
+        localStorage.setItem('dcs_role', role);
+        localStorage.setItem('dcs_ro_locked', role === 'viewer' ? '1' : '0');
+      }
+    } else if (u && !localStorage.getItem('dcs_role') && (role === 'viewer' || role === 'editor')){
+      localStorage.setItem('dcs_role', role);
+      localStorage.setItem('dcs_ro_locked', role === 'viewer' ? '1' : '0');
     }
   } catch(e){}
 };
@@ -4244,7 +4291,7 @@ function updateUploadedFileBadge(){
 
 // --- Drive Folder & Compression Settings ---
 function getDriveFolderName(){
-  return (localStorage.getItem('dcs_gd_folder') || 'DCS_Documents').trim() || 'DCS_Documents';
+  return (localStorage.getItem('dcs_gd_folder') || 'DCS - Al-Hudi Depot Project').trim() || 'DCS - Al-Hudi Depot Project';
 }
 function loadDriveSettingsUI(){
   const fIn = document.getElementById('gd-folder');
@@ -4257,7 +4304,7 @@ function loadDriveSettingsUI(){
   if (fz) fz.checked = localStorage.getItem('dcs_r2_zip') === '1';
 }
 function saveDriveUploadSettings(){
-  const fn = (document.getElementById('gd-folder')?.value || 'DCS_Documents').trim() || 'DCS_Documents';
+  const fn = (document.getElementById('gd-folder')?.value || 'DCS - Al-Hudi Depot Project').trim() || 'DCS - Al-Hudi Depot Project';
   const ci = !!document.getElementById('r2-opt-img')?.checked;
   const cz = !!document.getElementById('r2-opt-zip')?.checked;
   localStorage.setItem('dcs_gd_folder', fn);
@@ -4611,6 +4658,67 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.classList.toggle('readonly-mode', isReadOnly());
   renderSharedUsers();
 });
+
+
+// ============================================================
+// v8.0 RELIABLE DRIVE DOWNLOAD + LIVE PERMISSION BOOT SYNC
+// ============================================================
+window.downloadDocUrl = function(url, fallbackName){
+  if (!url){
+    toast(curLang==='ar' ? 'لا يوجد ملف مرفوع لهذه الوثيقة' : 'No file attached to this document');
+    return;
+  }
+  let dlUrl = String(url).trim();
+  // Extract Google Drive file ID from ANY known format
+  const m1 = dlUrl.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  const m2 = dlUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (m1){
+    dlUrl = 'https://drive.google.com/uc?export=download&id=' + m1[1];
+  } else if (m2 && dlUrl.includes('drive.google.com')){
+    dlUrl = 'https://drive.google.com/uc?export=download&id=' + m2[1];
+  }
+  // Open directly in a new tab/browser handler (avoids cross-origin a.download issues on Android PWA)
+  const w = window.open(dlUrl, '_blank', 'noopener');
+  if (!w){
+    window.location.href = dlUrl;
+  }
+};
+
+// Always check live permission from Google Sheet immediately on app open!
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    if (typeof syncPermissionsFromSheet === 'function'){
+      syncPermissionsFromSheet(false);
+    }
+  }, 500);
+});
+
+
+// ============================================================
+// v8.1 VIEWPORT HEIGHT LOCK & CLEAN POST-UPDATE REFLOW
+// ============================================================
+function lockAppViewport(){
+  const h = (window.visualViewport && window.visualViewport.height)
+    ? Math.round(window.visualViewport.height)
+    : window.innerHeight;
+  if (h > 200){
+    document.documentElement.style.setProperty('--app-h', h + 'px');
+  }
+}
+lockAppViewport();
+window.addEventListener('resize', lockAppViewport, { passive: true });
+window.addEventListener('orientationchange', () => setTimeout(lockAppViewport, 120), { passive: true });
+window.addEventListener('pageshow', () => {
+  lockAppViewport();
+  setTimeout(lockAppViewport, 150);
+});
+window.addEventListener('load', () => {
+  lockAppViewport();
+  setTimeout(lockAppViewport, 200);
+});
+if (window.visualViewport){
+  window.visualViewport.addEventListener('resize', lockAppViewport, { passive: true });
+}
 
 </script>
 
