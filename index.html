@@ -594,6 +594,17 @@
     /* Remove remaining explanatory lines inside Email screens */
     .empty-state { font-size: 11.5px !important; padding: 16px 12px !important; }
     #ms-status { font-size: 11px; }
+
+/* v7.6 CLOUDFLARE R2 UPLOAD & DOWNLOAD */
+.r2-box{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.r2-zip-lbl{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--sub);cursor:pointer;padding:6px 8px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.r2-zip-lbl input{width:auto;margin:0}
+.r2-prog-wrap{width:100%;height:7px;background:#E2E8F0;border-radius:99px;overflow:hidden;margin-top:4px;display:none}
+.r2-prog-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--p1),#2563EB);transition:width .15s}
+.r2-prog-txt{font-size:11px;color:var(--sub);font-weight:700;width:100%;display:none}
+.r2-dl-ico{border:1px solid var(--bd);background:var(--card);color:var(--p1);border-radius:8px;padding:4px 7px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:3px}
+body.readonly-mode .r2-editor-only{display:none!important}
+
 </style>
 </head>
 <body>
@@ -704,7 +715,7 @@
 
     <!-- NEW FOOTER SAME COLOR AS HEADER -->
     <footer class="ftr">
-      <span class="ftr-en">Document Control System</span>
+      <span class="ftr-en" data-i18n="ftr_en">Document Control System</span>
       <span class="ftr-ar" data-i18n="ftr_sys">Future System</span>
     </footer>
   </section>
@@ -749,16 +760,16 @@
         <button class="card" type="button" onclick="openList('CIVIL',t('d_cv'))"><span class="bdg" id="b-cv">0</span><div class="ico mx">🏗️</div><b data-i18n="d_cv">Civil</b></button>
         <!-- Row 2 -->
         <button class="card" type="button" onclick="openList('ELECTRICAL',t('d_el'))"><span class="bdg" id="b-el">0</span><div class="ico bl">⚡</div><b data-i18n="d_el">Electrical</b></button>
-        <button class="card" type="button" onclick="openList('PIPING','PIPING')"><span class="bdg" id="bd-PIPING">0</span><div class="ico dk">🔧</div><b>Piping</b></button>
-        <button class="card" type="button" onclick="openList('INSTRUMENTATION & CONTROL','INSTRUMENTATION & CONTROL')"><span class="bdg" id="bd-IC">0</span><div class="ico mx">🎛️</div><b>I&amp;C</b></button>
+        <button class="card" type="button" onclick="openList('PIPING','PIPING')"><span class="bdg" id="bd-PIPING">0</span><div class="ico dk">🔧</div><b data-i18n="disc_piping">Piping</b></button>
+        <button class="card" type="button" onclick="openList('INSTRUMENTATION & CONTROL','INSTRUMENTATION & CONTROL')"><span class="bdg" id="bd-IC">0</span><div class="ico mx">🎛️</div><b data-i18n="disc_ic">I&amp;C</b></button>
         <!-- Row 3 -->
-        <button class="card" type="button" onclick="openList('CATHODIC PROTECTION','CATHODIC PROTECTION')"><span class="bdg" id="bd-CP">0</span><div class="ico bl">🔋</div><b>Cathodic</b></button>
-        <button class="card" type="button" onclick="openList('PLOT PLAN','PLOT PLAN')"><span class="bdg" id="bd-PP">0</span><div class="ico dk">🗺️</div><b>Plot Plan</b></button>
-        <button class="card" type="button" onclick="openList('PROCESS','PROCESS')"><span class="bdg" id="bd-PR">0</span><div class="ico mx">⚗️</div><b>Process</b></button>
+        <button class="card" type="button" onclick="openList('CATHODIC PROTECTION','CATHODIC PROTECTION')"><span class="bdg" id="bd-CP">0</span><div class="ico bl">🔋</div><b data-i18n="disc_cp">Cathodic</b></button>
+        <button class="card" type="button" onclick="openList('PLOT PLAN','PLOT PLAN')"><span class="bdg" id="bd-PP">0</span><div class="ico dk">🗺️</div><b data-i18n="disc_pp">Plot Plan</b></button>
+        <button class="card" type="button" onclick="openList('PROCESS','PROCESS')"><span class="bdg" id="bd-PR">0</span><div class="ico mx">⚗️</div><b data-i18n="disc_pr">Process</b></button>
         <!-- Row 4 -->
         <button class="card" type="button" onclick="openList('SAFETY',t('d_hs'))"><span class="bdg" id="b-hs">0</span><div class="ico dk">🛡️</div><b data-i18n="d_hs">Safety HSE</b></button>
         <button class="card" type="button" onclick="openList('QCQA',t('d_qc'))"><span class="bdg" id="b-qc">0</span><div class="ico bl">🏅</div><b data-i18n="d_qc">QC / QA</b></button>
-        <button class="card" type="button" onclick="openList('GENERAL DOCUMENTS','GENERAL DOCUMENTS')"><span class="bdg" id="bd-GE">0</span><div class="ico mx">📁</div><b>General Docs</b></button>
+        <button class="card" type="button" onclick="openList('GENERAL DOCUMENTS','GENERAL DOCUMENTS')"><span class="bdg" id="bd-GE">0</span><div class="ico mx">📁</div><b data-i18n="disc_gen">General Docs</b></button>
       </div>
     </div>
   </section>
@@ -1095,13 +1106,33 @@
         </div>
       </div>
 
+            <div class="acc" id="acc-r2">
+        <button class="acc-hdr" type="button" onclick="toggleAcc('acc-r2')">
+          <span class="acc-t">☁️ <span data-i18n="acc_r2">Cloudflare R2 Storage</span></span>
+          <span class="acc-chev">▼</span>
+        </button>
+        <div class="acc-body">
+          <input id="r2-url" type="url" placeholder="https://your-worker.workers.dev" style="direction:ltr;width:100%" data-i18n-ph="ph_r2_url" />
+          <input id="r2-key" type="password" placeholder="Editor Upload Key" style="direction:ltr;width:100%;margin-top:6px" data-i18n-ph="ph_r2_key" />
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:12px;font-weight:700">
+            <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="r2-opt-img" checked style="width:auto"> <span data-i18n="r2_opt_img">Compress images</span></label>
+            <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="r2-opt-zip" style="width:auto"> <span data-i18n="r2_opt_zip">Default ZIP</span></label>
+          </div>
+          <div class="btn-row" style="margin-top:8px">
+            <button class="btn pri" type="button" onclick="saveR2Settings()" data-i18n="btn_save">Save</button>
+            <button class="btn" type="button" onclick="testR2Connection()" data-i18n="btn_r2_test">Test</button>
+          </div>
+          <div id="r2-set-status" style="font-size:11px;font-weight:700;color:var(--sub);margin-top:6px"></div>
+        </div>
+      </div>
+
       <div class="acc" id="acc-about">
         <button class="acc-hdr" type="button" onclick="toggleAcc('acc-about')">
           <span class="acc-t">ℹ️ <span data-i18n="acc_about">System &amp; Version Info</span></span>
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v7.5</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v7.6</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
           <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button><button class="btn" type="button" onclick="go('dev')" data-i18n="c_dev">Developer</button></div>
         </div>
@@ -1167,7 +1198,7 @@
   <div class="url-modal" id="add-email-modal" onclick="if(event.target===this)closeAddEmailModal()">
     <div class="url-box">
       <h3 data-i18n="ae_h">Add Email Account</h3>
-      <input id="ae-name" placeholder="Account name (e.g. Outlook / Work)" style="width:100%" />
+      <input id="ae-name" data-i18n-ph="ph_ae_name" placeholder="Account name (e.g. Outlook / Work)" style="width:100%" />
       <input id="ae-url" type="url" placeholder="https://mail.example.com" style="direction:ltr;width:100%" />
       <div class="btn-row">
         <button class="btn" type="button" onclick="closeAddEmailModal()" data-i18n="btn_close">✕ Close</button>
@@ -1388,18 +1419,18 @@
   <section id="s-requests" class="screen">
     <header class="subh">
       <button class="pill" onclick="go('home')" data-i18n="btn_back">← Back</button>
-      <h2 id="req-scr-title">Requests</h2>
+      <h2 id="req-scr-title" data-i18n="c_req_editor">Requests</h2>
       <button class="pill" type="button" onclick="syncRequests()" data-i18n="btn_sync_short">↻ Sync</button>
     </header>
     <div class="scroll" style="display:flex;flex-direction:column;gap:10px">
       <div class="panel" id="req-form-panel">
         <form onsubmit="submitDocRequest(event)" style="display:flex;flex-direction:column;gap:8px">
-          <input id="rq-who" required placeholder="Your Name" style="width:100%" />
-          <input id="rq-doc" required list="rq-docs-dl" placeholder="Document No. or Name" style="width:100%" />
+          <input id="rq-who" required data-i18n-ph="ph_rq_who" placeholder="Your Name" style="width:100%" />
+          <input id="rq-doc" required list="rq-docs-dl" data-i18n-ph="ph_rq_doc" placeholder="Document No. or Name" style="width:100%" />
           <datalist id="rq-docs-dl"></datalist>
-          <input id="rq-wa" type="tel" placeholder="WhatsApp Number (optional)" style="direction:ltr;width:100%" />
-          <input id="rq-note" placeholder="Note (optional)" style="width:100%" />
-          <button class="btn pri" type="submit" style="padding:11px" id="rq-submit-btn">Send Request</button>
+          <input id="rq-wa" type="tel" data-i18n-ph="ph_rq_wa" placeholder="WhatsApp Number (optional)" style="direction:ltr;width:100%" />
+          <input id="rq-note" data-i18n-ph="ph_rq_note" placeholder="Note (optional)" style="width:100%" />
+          <button class="btn pri" type="submit" style="padding:11px" id="rq-submit-btn" data-i18n="btn_send_req">Send Request</button>
         </form>
       </div>
       <div id="req-list" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -1412,7 +1443,7 @@
       <button class="pill" onclick="openDirHub()" data-i18n="btn_back">← Back</button>
       <h2 id="dir-acct-title">Contacts</h2>
       <div style="display:flex;gap:5px">
-        <button class="pill" type="button" onclick="document.getElementById('dir-csv-imp').click()">CSV</button>
+        <button class="pill" type="button" onclick="document.getElementById('dir-csv-imp').click()" data-i18n="btn_csv">CSV</button>
         <button class="pill" type="button" onclick="openContactForm(null)" data-i18n="btn_new">+ New</button>
       </div>
       <input type="file" id="dir-csv-imp" accept=".csv,.vcf" style="display:none" onchange="importContactsFile(event)" />
@@ -1481,18 +1512,29 @@
         <form class="fg" style="margin-top:0" onsubmit="submitDoc(event)">
           <input type="hidden" id="f-row" />
           <input type="hidden" id="f-src" />
-          <div><label style="display:flex;justify-content:space-between;align-items:center"><span>Submittal No *</span><button type="button" onclick="autoUpdateSubmittalCode(true)" style="border:0;background:none;color:var(--p1);font-size:11px;font-weight:800;cursor:pointer;padding:0" title="Auto Generate">↻ Auto</button></label><input id="f-sub" required placeholder="PNHDP-FPE-PMC-DRF-CL-DEC-001" oninput="subManuallyEdited=true"></div>
-          <div><label>T. No.</label><input id="f-tno" placeholder="TR-001"></div>
+          <div><label style="display:flex;justify-content:space-between;align-items:center"><span data-i18n="f_sub_lbl">Submittal No *</span><button type="button" onclick="autoUpdateSubmittalCode(true)" style="border:0;background:none;color:var(--p1);font-size:11px;font-weight:800;cursor:pointer;padding:0" title="Auto Generate" data-i18n="btn_auto">↻ Auto</button></label><input id="f-sub" required placeholder="PNHDP-FPE-PMC-DRF-CL-DEC-001" oninput="subManuallyEdited=true"></div>
+          <div><label data-i18n="f_tno_lbl">T. No.</label><input id="f-tno" placeholder="TR-001"></div>
           <div class="full"><label data-i18n="f_name_lbl">Document Name (Optional)</label><input id="f-name"></div>
-          <div><label>Department</label><select id="f-dept"><option>Engineering department</option><option>Menagment department</option><option>procurement</option><option>construction.commissioning pre commissioning</option><option>inspection department</option></select></div>
-          <div><label>Disciplines</label><select id="f-disc" onchange="autoUpdateSubmittalCode()"><option>MECHANICAL</option><option>ELECTRICAL</option><option>PIPING</option><option>INSTRUMENTATION & CONTROL</option><option>CATHODIC PROTECTION</option><option>PLOT PLAN</option><option>PROCESS</option><option>CIVIL</option><option>SAFETY</option><option>GENERAL DOCUMENTS</option></select></div>
-          <div><label>Description</label><select id="f-desc" onchange="autoUpdateSubmittalCode()"><option>DRF – Drawing Submittal Form</option><option>SAR – Start Activity Request</option><option>WIF – Work Inspection Form</option><option>SIF – Site Instruction Form</option><option>MAR – Material Approval Request</option><option>MSR – Material / Design Substitution &amp; Deviation</option><option>FAT – FAT / Site Receiving Inspection Report</option><option>DSF – Document Submittal Form</option><option>Drawings.</option><option>Procedure Document.</option><option>Specification.</option><option>Data Sheet.</option><option>Report.</option><option>General document</option></select></div>
-          <div><label>Rev</label><input id="f-rev" value="0"></div>
-          <div><label>Date S</label><input id="f-ds" type="date" onchange="autoUpdateSubmittalCode()"></div>
-          <div><label>Date R</label><input id="f-dr" type="date"></div>
-          <div><label>Status</label><select id="f-st"><option>Approved</option><option>Reviwed</option><option>Approved whith comment</option><option>Revise and resier</option><option>un approve</option></select></div>
-          <div><label>Response</label><input id="f-res" data-i18n-ph="ph_res" placeholder="Note / Response"></div>
-          <div class="full"><label data-i18n="f_lnk_lbl">Link (Google Drive URL)</label><input id="f-lnk" type="url" placeholder="https://drive.google.com/..."></div>
+          <div><label data-i18n="f_dept_lbl">Department</label><select id="f-dept"><option>Engineering department</option><option>Menagment department</option><option>procurement</option><option>construction.commissioning pre commissioning</option><option>inspection department</option></select></div>
+          <div><label data-i18n="f_disc_lbl">Disciplines</label><select id="f-disc" onchange="autoUpdateSubmittalCode()"><option>MECHANICAL</option><option>ELECTRICAL</option><option>PIPING</option><option>INSTRUMENTATION & CONTROL</option><option>CATHODIC PROTECTION</option><option>PLOT PLAN</option><option>PROCESS</option><option>CIVIL</option><option>SAFETY</option><option>GENERAL DOCUMENTS</option></select></div>
+          <div><label data-i18n="f_desc_lbl">Description</label><select id="f-desc" onchange="autoUpdateSubmittalCode()"><option>DRF – Drawing Submittal Form</option><option>SAR – Start Activity Request</option><option>WIF – Work Inspection Form</option><option>SIF – Site Instruction Form</option><option>MAR – Material Approval Request</option><option>MSR – Material / Design Substitution &amp; Deviation</option><option>FAT – FAT / Site Receiving Inspection Report</option><option>DSF – Document Submittal Form</option><option>Drawings.</option><option>Procedure Document.</option><option>Specification.</option><option>Data Sheet.</option><option>Report.</option><option>General document</option></select></div>
+          <div><label data-i18n="f_rev_lbl">Rev</label><input id="f-rev" value="0"></div>
+          <div><label data-i18n="f_ds_lbl">Date S</label><input id="f-ds" type="date" onchange="autoUpdateSubmittalCode()"></div>
+          <div><label data-i18n="f_dr_lbl">Date R</label><input id="f-dr" type="date"></div>
+          <div><label data-i18n="f_st_lbl">Status</label><select id="f-st"><option>Approved</option><option>Reviwed</option><option>Approved whith comment</option><option>Revise and resier</option><option>un approve</option></select></div>
+          <div><label data-i18n="f_res_lbl">Response</label><input id="f-res" data-i18n-ph="ph_res" placeholder="Note / Response"></div>
+          <div class="full">
+            <label data-i18n="f_lnk_lbl">Document Link (R2 / Google Drive)</label>
+            <input id="f-lnk" type="url" placeholder="https://..." style="direction:ltr">
+            <div class="r2-box">
+              <input id="r2-file-in" type="file" multiple style="display:none" onchange="r2HandleFiles(this.files)" />
+              <button type="button" class="btn r2-editor-only" id="btn-r2-upload" onclick="r2PickFiles()" style="flex:1;padding:9px;font-size:12px" data-i18n="btn_upload_r2">📤 Upload to R2</button>
+              <label class="r2-zip-lbl r2-editor-only"><input type="checkbox" id="f-r2-zip-chk"> <span data-i18n="r2_zip_short">ZIP</span></label>
+              <button type="button" class="btn" id="btn-r2-dl-form" onclick="downloadCurrentFormFile()" style="padding:9px 12px;font-size:12px" data-i18n="btn_download">⬇ Download</button>
+              <div class="r2-prog-wrap" id="r2-prog-wrap"><div class="r2-prog-bar" id="r2-prog-bar"></div></div>
+              <div class="r2-prog-txt" id="r2-prog-txt"></div>
+            </div>
+          </div>
           <div class="full btn-row" style="margin-top:6px">
             <button class="btn pri" style="padding:12px" type="submit" id="save-btn" data-i18n="btn_save_doc">Save to Google Sheet</button>
           </div>
@@ -1505,7 +1547,7 @@
 </div>
 
 <script>
-const APP_VERSION = '7.5';
+const APP_VERSION = '7.6';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -2111,6 +2153,44 @@ window.addEventListener('online',()=>{if(!API_URL)API_URL=DEFAULT_API_URL;syncSh
 /* ============ i18n (ENGLISH DEFAULT + ARABIC) ============ */
 const I18N = {
   en: {
+    ftr_en: 'Document Control System',
+    disc_piping: 'Piping',
+    disc_ic: 'I&C',
+    disc_cp: 'Cathodic',
+    disc_pp: 'Plot Plan',
+    disc_pr: 'Process',
+    disc_gen: 'General Docs',
+    c_req_editor: 'Requests',
+    c_req_viewer: 'Request Doc',
+    ph_ae_name: 'Account name (e.g. Outlook / Work)',
+    ph_rq_who: 'Your Name',
+    ph_rq_doc: 'Document No. or Name',
+    ph_rq_wa: 'WhatsApp Number (optional)',
+    ph_rq_note: 'Note (optional)',
+    btn_send_req: 'Send Request',
+    btn_csv: 'CSV',
+    btn_auto: '↻ Auto',
+    f_sub_lbl: 'Submittal No *',
+    f_tno_lbl: 'T. No.',
+    f_dept_lbl: 'Department',
+    f_disc_lbl: 'Disciplines',
+    f_desc_lbl: 'Description',
+    f_rev_lbl: 'Rev',
+    f_ds_lbl: 'Date S',
+    f_dr_lbl: 'Date R',
+    f_st_lbl: 'Status',
+    f_res_lbl: 'Response',
+    f_lnk_lbl: 'Document Link (R2 / Google Drive)',
+    btn_upload_r2: '📤 Upload to R2',
+    btn_download: '⬇ Download',
+    r2_zip_short: 'ZIP',
+    acc_r2: 'Cloudflare R2 Storage',
+    ph_r2_url: 'https://your-worker.workers.dev',
+    ph_r2_key: 'Editor Upload Key',
+    r2_opt_img: 'Compress images',
+    r2_opt_zip: 'Default ZIP',
+    btn_r2_test: 'Test',
+
     install_txt:'Install app on your Home Screen', btn_install:'Install',
     r_gen:'General Report', rs_gen:'Full Summary', r_app:'Approved', rs_app:'Status Report',
     r_rev:'Reviewed', rs_rev:'In Review', r_com:'With Comments', rs_com:'Action Needed',
@@ -2136,7 +2216,7 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v7.5',
+    about_ver:'Document Control System — v7.6',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
     c_host: "Hostinger", cs_host: "Work Mail", h_host: "Hostinger",
@@ -2245,6 +2325,44 @@ const I18N = {
     sp_sub:'Future System • v6'
   },
   ar: {
+    ftr_en: 'نظام ضبط الوثائق',
+    disc_piping: 'المواسير',
+    disc_ic: 'الأجهزة والتحكم',
+    disc_cp: 'الحماية الكاثودية',
+    disc_pp: 'المخطط العام',
+    disc_pr: 'العمليات',
+    disc_gen: 'وثائق عامة',
+    c_req_editor: 'الطلبات',
+    c_req_viewer: 'طلب وثيقة',
+    ph_ae_name: 'اسم الحساب (مثال: عمل / Outlook)',
+    ph_rq_who: 'اسمك',
+    ph_rq_doc: 'رقم أو اسم الوثيقة',
+    ph_rq_wa: 'رقم الواتساب (اختياري)',
+    ph_rq_note: 'ملاحظة (اختياري)',
+    btn_send_req: 'إرسال الطلب',
+    btn_csv: 'استيراد CSV',
+    btn_auto: '↻ تلقائي',
+    f_sub_lbl: 'رقم التسليم *',
+    f_tno_lbl: 'رقم Transmittal',
+    f_dept_lbl: 'القسم',
+    f_disc_lbl: 'التخصص',
+    f_desc_lbl: 'الوصف / النموذج',
+    f_rev_lbl: 'الإصدار Rev',
+    f_ds_lbl: 'تاريخ الإرسال',
+    f_dr_lbl: 'تاريخ الاستلام',
+    f_st_lbl: 'الحالة',
+    f_res_lbl: 'الرد / الملاحظات',
+    f_lnk_lbl: 'رابط المستند (R2 / Google Drive)',
+    btn_upload_r2: '📤 رفع إلى R2',
+    btn_download: '⬇ تحميل',
+    r2_zip_short: 'ضغط ZIP',
+    acc_r2: 'تخزين Cloudflare R2',
+    ph_r2_url: 'https://your-worker.workers.dev',
+    ph_r2_key: 'مفتاح الرفع للمحرر',
+    r2_opt_img: 'ضغط الصور تلقائياً',
+    r2_opt_zip: 'ضغط ZIP افتراضياً',
+    btn_r2_test: 'اختبار الاتصال',
+
     install_txt:'ثبّت التطبيق بأيقونة على الشاشة', btn_install:'تثبيت',
     r_gen:'التقرير العام', rs_gen:'ملخص شامل', r_app:'المعتمدة', rs_app:'تقرير حالة',
     r_rev:'قيد المراجعة', rs_rev:'تحت الفحص', r_com:'بملاحظات', rs_com:'تحتاج متابعة',
@@ -2408,6 +2526,12 @@ function applyLang(lang){
   if(typeof renderSubmittedForms==='function') renderSubmittedForms();
   if(typeof renderList==='function') renderList();
   if(typeof renderMedia==='function') renderMedia();
+  if(typeof updateRequestsCardUI==='function') updateRequestsCardUI();
+  if(typeof renderRequestsList==='function') renderRequestsList();
+  if(typeof renderEmailHub==='function') renderEmailHub();
+  if(typeof renderDirHub==='function') renderDirHub();
+  if(typeof renderDirectory==='function') renderDirectory();
+  if(typeof syncDynamicTitles==='function') syncDynamicTitles();
 }
 
 /* ============ v6 THEMES, ACCORDIONS & SPLASH ============ */
