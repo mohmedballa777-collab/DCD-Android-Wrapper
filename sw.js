@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dcs-pwa-v7-7';
+const CACHE_NAME = 'dcs-pwa-v7-8';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {

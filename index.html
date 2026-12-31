@@ -1130,7 +1130,7 @@ body.readonly-mode .r2-editor-only{display:none!important}
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v7.7</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v7.8</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
           <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button><button class="btn" type="button" onclick="go('dev')" data-i18n="c_dev">Developer</button></div>
         </div>
@@ -1522,13 +1522,14 @@ body.readonly-mode .r2-editor-only{display:none!important}
           <div><label data-i18n="f_st_lbl">Status</label><select id="f-st"><option>Approved</option><option>Reviwed</option><option>Approved whith comment</option><option>Revise and resier</option><option>un approve</option></select></div>
           <div><label data-i18n="f_res_lbl">Response</label><input id="f-res" data-i18n-ph="ph_res" placeholder="Note / Response"></div>
           <div class="full">
-            <label data-i18n="f_lnk_lbl">Document Link (R2 / Google Drive)</label>
-            <input id="f-lnk" type="url" placeholder="https://..." style="direction:ltr">
+            <label data-i18n="f_file_lbl">Document File</label>
+            <input id="f-lnk" type="hidden" />
             <div class="r2-box">
-              <input id="r2-file-in" type="file" multiple style="display:none" onchange="r2HandleFiles(this.files)" />
-              <button type="button" class="btn r2-editor-only" id="btn-r2-upload" onclick="r2PickFiles()" style="flex:1;padding:9px;font-size:12px" data-i18n="btn_upload_r2">📤 Upload to Drive</button>
+              <input id="r2-file-in" type="file" multiple accept="*/*" style="display:none" onchange="r2HandleFiles(this.files)" />
+              <label for="r2-file-in" class="btn r2-editor-only" id="btn-r2-upload" style="flex:1;padding:10px;font-size:12px;text-align:center;cursor:pointer;margin:0" data-i18n="btn_upload_file">📎 Upload File</label>
               <label class="r2-zip-lbl r2-editor-only"><input type="checkbox" id="f-r2-zip-chk"> <span data-i18n="r2_zip_short">ZIP</span></label>
-              <button type="button" class="btn" id="btn-r2-dl-form" onclick="downloadCurrentFormFile()" style="padding:9px 12px;font-size:12px" data-i18n="btn_download">⬇ Download</button>
+              <button type="button" class="btn" id="btn-r2-dl-form" onclick="downloadCurrentFormFile()" style="padding:10px 12px;font-size:12px" data-i18n="btn_download">⬇ Download</button>
+              <div id="r2-file-badge" style="width:100%;font-size:11px;font-weight:700;color:var(--p1);display:none"></div>
               <div class="r2-prog-wrap" id="r2-prog-wrap"><div class="r2-prog-bar" id="r2-prog-bar"></div></div>
               <div class="r2-prog-txt" id="r2-prog-txt"></div>
             </div>
@@ -1545,7 +1546,7 @@ body.readonly-mode .r2-editor-only{display:none!important}
 </div>
 
 <script>
-const APP_VERSION = '7.7';
+const APP_VERSION = '7.8';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -2179,6 +2180,8 @@ const I18N = {
     f_st_lbl: 'Status',
     f_res_lbl: 'Response',
     f_lnk_lbl: 'Document Link (Google Drive)',
+    f_file_lbl: 'Document File',
+    btn_upload_file: '📎 Upload File',
     btn_upload_r2: '📤 Upload to Drive',
     btn_download: '⬇ Download',
     r2_zip_short: 'ZIP',
@@ -2214,7 +2217,7 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v7.7',
+    about_ver:'Document Control System — v7.8',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
     c_host: "Hostinger", cs_host: "Work Mail", h_host: "Hostinger",
@@ -2351,6 +2354,8 @@ const I18N = {
     f_st_lbl: 'الحالة',
     f_res_lbl: 'الرد / الملاحظات',
     f_lnk_lbl: 'رابط المستند (Google Drive)',
+    f_file_lbl: 'ملف المستند',
+    btn_upload_file: '📎 رفع مستند',
     btn_upload_r2: '📤 رفع إلى Drive',
     btn_download: '⬇ تحميل',
     r2_zip_short: 'ضغط ZIP',
@@ -4142,6 +4147,334 @@ setTimeout(() => {
 
 loadImages();
 syncSheet();
+
+// ============================================================
+// v7.8 VERIFIED BILINGUAL SYNC + GOOGLE DRIVE FILE UPLOAD/DOWNLOAD
+// (Native file manager picker + image compress + offline ZIP)
+// ============================================================
+function getEmailDisplayName(a){
+  if (!a) return curLang==='ar' ? 'الإيميل' : 'Email';
+  if (a.id === 'hostinger') return curLang==='ar' ? 'هوستنجر' : 'Hostinger';
+  if (a.id === 'gmail') return curLang==='ar' ? 'جيميل' : 'Gmail';
+  return a.name || a.id;
+}
+
+function syncDynamicTitles(){
+  const ro = (typeof isReadOnly === 'function') ? isReadOnly() : false;
+  const reqTitle = document.getElementById('req-scr-title');
+  if (reqTitle) reqTitle.textContent = ro ? (curLang==='ar'?'طلب وثيقة':'Request Doc') : (curLang==='ar'?'الطلبات':'Requests');
+  const reqLbl = document.getElementById('c-req-lbl');
+  if (reqLbl) reqLbl.textContent = ro ? (curLang==='ar'?'طلب وثيقة':'Request Doc') : (curLang==='ar'?'الطلبات':'Requests');
+  const hTitle = document.getElementById('host-acct-title');
+  if (hTitle && typeof activeEmailAcct !== 'undefined' && activeEmailAcct){
+    hTitle.textContent = getEmailDisplayName(activeEmailAcct);
+  }
+  const dTitle = document.getElementById('dir-acct-title');
+  if (dTitle && typeof activeDirAcctId !== 'undefined'){
+    const accts = (typeof getAllEmailAccounts==='function') ? getAllEmailAccounts() : [];
+    const found = accts.find(x => x.id === activeDirAcctId);
+    dTitle.textContent = found ? getEmailDisplayName(found) : (curLang==='ar'?'جهات الاتصال':'Contacts');
+  }
+  const btnUp = document.getElementById('btn-r2-upload');
+  if (btnUp) btnUp.textContent = curLang==='ar' ? '📎 رفع مستند' : '📎 Upload File';
+  updateUploadedFileBadge();
+}
+
+function updateUploadedFileBadge(){
+  const badge = document.getElementById('r2-file-badge');
+  const lnk = (document.getElementById('f-lnk')?.value || '').trim();
+  if (!badge) return;
+  if (lnk){
+    badge.style.display = 'block';
+    badge.textContent = curLang==='ar' ? '✓ يوجد ملف مرفق جاهز للتحميل' : '✓ File attached and ready to download';
+  } else {
+    badge.style.display = 'none';
+    badge.textContent = '';
+  }
+}
+
+// Ensure Email Hub & Dir Hub translate built-in account names immediately
+(function(){
+  const _origEH = (typeof renderEmailHub === 'function') ? renderEmailHub : null;
+  if (_origEH){
+    window.renderEmailHub = function(){
+      _origEH();
+      const grid = document.getElementById('email-hub-grid');
+      if (!grid) return;
+      grid.querySelectorAll('b').forEach(el => {
+        const tx = el.textContent.trim();
+        if (tx === 'Hostinger' || tx === 'هوستنجر') el.textContent = curLang==='ar' ? 'هوستنجر' : 'Hostinger';
+        if (tx === 'Gmail' || tx === 'جيميل') el.textContent = curLang==='ar' ? 'جيميل' : 'Gmail';
+        if (tx === 'Add Email' || tx === 'إضافة إيميل') el.textContent = curLang==='ar' ? 'إضافة إيميل' : 'Add Email';
+        if (tx === 'Directory' || tx === 'دليل الاتصال') el.textContent = curLang==='ar' ? 'دليل الاتصال' : 'Directory';
+      });
+    };
+  }
+  const _origDH = (typeof renderDirHub === 'function') ? renderDirHub : null;
+  if (_origDH){
+    window.renderDirHub = function(){
+      _origDH();
+      const grid = document.getElementById('dir-hub-grid');
+      if (!grid) return;
+      grid.querySelectorAll('b').forEach(el => {
+        const tx = el.textContent.trim();
+        if (tx === 'Hostinger' || tx === 'هوستنجر') el.textContent = curLang==='ar' ? 'هوستنجر' : 'Hostinger';
+        if (tx === 'Gmail' || tx === 'جيميل') el.textContent = curLang==='ar' ? 'جيميل' : 'Gmail';
+      });
+    };
+  }
+})();
+
+// --- Drive Folder & Compression Settings ---
+function getDriveFolderName(){
+  return (localStorage.getItem('dcs_gd_folder') || 'DCS_Documents').trim() || 'DCS_Documents';
+}
+function loadDriveSettingsUI(){
+  const fIn = document.getElementById('gd-folder');
+  if (fIn) fIn.value = getDriveFolderName();
+  const ci = document.getElementById('r2-opt-img');
+  if (ci) ci.checked = localStorage.getItem('dcs_r2_compress') !== '0';
+  const cz = document.getElementById('r2-opt-zip');
+  if (cz) cz.checked = localStorage.getItem('dcs_r2_zip') === '1';
+  const fz = document.getElementById('f-r2-zip-chk');
+  if (fz) fz.checked = localStorage.getItem('dcs_r2_zip') === '1';
+}
+function saveDriveUploadSettings(){
+  const fn = (document.getElementById('gd-folder')?.value || 'DCS_Documents').trim() || 'DCS_Documents';
+  const ci = !!document.getElementById('r2-opt-img')?.checked;
+  const cz = !!document.getElementById('r2-opt-zip')?.checked;
+  localStorage.setItem('dcs_gd_folder', fn);
+  localStorage.setItem('dcs_r2_compress', ci ? '1' : '0');
+  localStorage.setItem('dcs_r2_zip', cz ? '1' : '0');
+  const fz = document.getElementById('f-r2-zip-chk'); if (fz) fz.checked = cz;
+  const st = document.getElementById('r2-set-status');
+  if (st) st.textContent = curLang==='ar' ? ('✓ تم الحفظ — المجلد: ' + fn) : ('✓ Saved — Folder: ' + fn);
+  toast(curLang==='ar' ? 'تم حفظ إعدادات الرفع' : 'Upload settings saved');
+}
+
+// --- Pure-JS Image Compression (Canvas -> JPEG) ---
+function compressImageFile(file, maxSide = 1600, quality = 0.78){
+  return new Promise((resolve) => {
+    if (!file || !file.type || !file.type.startsWith('image/')){ resolve(file); return; }
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let w = img.naturalWidth, h = img.naturalHeight;
+      if (w > maxSide || h > maxSide){
+        const r = Math.min(maxSide / w, maxSide / h);
+        w = Math.round(w * r); h = Math.round(h * r);
+      }
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      cv.toBlob((blob) => {
+        if (!blob || blob.size >= file.size){ resolve(file); return; }
+        const base = file.name.replace(/\.[^.]+$/, '') || 'image';
+        resolve(new File([blob], base + '.jpg', { type: 'image/jpeg' }));
+      }, 'image/jpeg', quality);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+}
+
+// --- Pure-JS ZIP Builder (offline, zero external deps) ---
+const _crcTable = (function(){
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++){
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+function _crc32(u8){
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < u8.length; i++) c = _crcTable[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+async function buildZipBlob(files){
+  const enc = new TextEncoder();
+  const parts = [];
+  const central = [];
+  let offset = 0;
+  for (const f of files){
+    const nameBytes = enc.encode(f.name);
+    const data = new Uint8Array(await f.arrayBuffer());
+    const crc = _crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true);
+    lh.setUint16(4, 20, true);
+    lh.setUint16(6, 0x0800, true);
+    lh.setUint32(14, crc, true);
+    lh.setUint32(18, data.length, true);
+    lh.setUint32(22, data.length, true);
+    lh.setUint16(26, nameBytes.length, true);
+    parts.push(new Uint8Array(lh.buffer), nameBytes, data);
+
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true);
+    ch.setUint16(4, 20, true);
+    ch.setUint16(6, 20, true);
+    ch.setUint16(8, 0x0800, true);
+    ch.setUint32(16, crc, true);
+    ch.setUint32(20, data.length, true);
+    ch.setUint32(24, data.length, true);
+    ch.setUint16(28, nameBytes.length, true);
+    ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), nameBytes);
+
+    offset += 30 + nameBytes.length + data.length;
+  }
+  const cdSize = central.reduce((s, a) => s + a.length, 0);
+  const eocd = new DataView(new ArrayBuffer(22));
+  eocd.setUint32(0, 0x06054b50, true);
+  eocd.setUint16(8, files.length, true);
+  eocd.setUint16(10, files.length, true);
+  eocd.setUint32(12, cdSize, true);
+  eocd.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, new Uint8Array(eocd.buffer)], { type: 'application/zip' });
+}
+
+function blobToBase64Pure(blob){
+  return new Promise((resolve, reject) => {
+    const rd = new FileReader();
+    rd.onload = () => {
+      const s = String(rd.result || '');
+      const idx = s.indexOf(',');
+      resolve(idx >= 0 ? s.slice(idx + 1) : s);
+    };
+    rd.onerror = () => reject(new Error('Read error'));
+    rd.readAsDataURL(blob);
+  });
+}
+
+function r2PickFiles(){
+  const inp = document.getElementById('r2-file-in');
+  if (inp) inp.click();
+}
+
+async function r2HandleFiles(fileList){
+  if (!fileList || !fileList.length) return;
+  const pw = document.getElementById('r2-prog-wrap');
+  const pb = document.getElementById('r2-prog-bar');
+  const pt = document.getElementById('r2-prog-txt');
+  const show = (pct, msg) => {
+    if (pw) pw.style.display = 'block';
+    if (pb) pb.style.width = pct + '%';
+    if (pt){ pt.style.display = 'block'; pt.textContent = msg; }
+  };
+
+  try {
+    const api = (localStorage.getItem('petronor_api_url') || (typeof DEFAULT_API_URL !== 'undefined' ? DEFAULT_API_URL : '')).trim();
+    if (!api) throw new Error(curLang==='ar' ? 'رابط Google Sheet غير مضبوط' : 'Missing Apps Script URL');
+
+    show(10, curLang==='ar' ? 'جاري تجهيز وضغط الملف...' : 'Preparing & compressing...');
+    const compressImg = localStorage.getItem('dcs_r2_compress') !== '0';
+    const arr = Array.from(fileList);
+    const processed = [];
+    for (const f of arr){
+      processed.push(compressImg ? await compressImageFile(f) : f);
+    }
+
+    const wantZip = !!(document.getElementById('f-r2-zip-chk')?.checked || processed.length > 1);
+    const subNo = (document.getElementById('f-sub')?.value || 'document').trim().replace(/[^a-zA-Z0-9._-]+/g, '_');
+    let payloadBlob, finalName;
+    if (wantZip){
+      show(25, curLang==='ar' ? 'جاري الضغط في ملف ZIP...' : 'Bundling into ZIP...');
+      payloadBlob = await buildZipBlob(processed);
+      finalName = subNo + '.zip';
+    } else {
+      payloadBlob = processed[0];
+      const extMatch = processed[0].name.match(/(\.[a-zA-Z0-9]+)$/);
+      finalName = subNo + (extMatch ? extMatch[1] : '');
+    }
+
+    const mb = payloadBlob.size / (1024 * 1024);
+    if (mb > 22){
+      throw new Error(curLang==='ar'
+        ? ('حجم الملف كبير (' + mb.toFixed(1) + ' MB) — الحد الأقصى 20 MB')
+        : ('File too large (' + mb.toFixed(1) + ' MB) — max 20 MB'));
+    }
+
+    const kb = Math.max(1, Math.round(payloadBlob.size / 1024));
+    show(45, (curLang==='ar' ? 'جاري الرفع: ' : 'Uploading: ') + finalName + ' (' + kb + ' KB)');
+    const b64 = await blobToBase64Pure(payloadBlob);
+
+    show(70, (curLang==='ar' ? 'جاري الحفظ في مجلد Drive: ' : 'Saving to Drive folder: ') + getDriveFolderName() + '...');
+    const resp = await fetch(api, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'uploadFile',
+        name: finalName,
+        mimeType: payloadBlob.type || 'application/octet-stream',
+        dataBase64: b64,
+        folderName: getDriveFolderName()
+      })
+    });
+    const j = await resp.json();
+    if (!j || !j.ok){
+      throw new Error((j && j.error) || 'Upload failed');
+    }
+
+    const lnk = document.getElementById('f-lnk');
+    if (lnk) lnk.value = j.url;
+    updateUploadedFileBadge();
+    show(100, (curLang==='ar' ? '✓ تم رفع الملف بنجاح: ' : '✓ Uploaded: ') + finalName + ' (' + kb + ' KB)');
+    toast(curLang==='ar' ? 'تم رفع الملف وحفظه — اضغط حفظ لتثبيت الوثيقة!' : 'File uploaded — tap Save to record!');
+  } catch(err){
+    show(0, (curLang==='ar' ? '✕ فشل الرفع: ' : '✕ Upload failed: ') + (err.message || err));
+    toast(curLang==='ar' ? 'فشل رفع الملف — تأكد من نشر Code_v7_7.gs' : 'Upload failed — check Code_v7_7.gs deployment');
+  } finally {
+    const inp = document.getElementById('r2-file-in');
+    if (inp) inp.value = '';
+  }
+}
+
+function downloadDocUrl(url, fallbackName){
+  if (!url){
+    toast(curLang==='ar' ? 'لا يوجد ملف مرفوع لهذه الوثيقة' : 'No file attached to this document');
+    return;
+  }
+  let dlUrl = String(url).trim();
+  const gd = dlUrl.match(/drive\.google\.com\/file\/d\/([^/?]+)/);
+  if (gd) dlUrl = 'https://drive.google.com/uc?export=download&id=' + gd[1];
+  const a = document.createElement('a');
+  a.href = dlUrl;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  if (fallbackName) a.download = fallbackName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function downloadCurrentFormFile(){
+  const u = (document.getElementById('f-lnk')?.value || '').trim();
+  const n = (document.getElementById('f-sub')?.value || 'document').trim();
+  downloadDocUrl(u, n);
+}
+
+// Refresh file badge whenever form opens/closes
+const _origOpenForm = (typeof openForm === 'function') ? openForm : null;
+if (_origOpenForm){
+  window.openForm = function(){
+    const r = _origOpenForm.apply(this, arguments);
+    setTimeout(updateUploadedFileBadge, 40);
+    return r;
+  };
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadDriveSettingsUI();
+  syncDynamicTitles();
+});
+
 </script>
 
   <!-- ============ OFFICIAL PDF PREVIEW MODAL ============ -->
