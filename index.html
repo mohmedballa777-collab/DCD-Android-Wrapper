@@ -1108,19 +1108,17 @@ body.readonly-mode .r2-editor-only{display:none!important}
 
             <div class="acc" id="acc-r2">
         <button class="acc-hdr" type="button" onclick="toggleAcc('acc-r2')">
-          <span class="acc-t">☁️ <span data-i18n="acc_r2">Cloudflare R2 Storage</span></span>
+          <span class="acc-t">📁 <span data-i18n="acc_r2">Google Drive Upload</span></span>
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <input id="r2-url" type="url" placeholder="https://your-worker.workers.dev" style="direction:ltr;width:100%" data-i18n-ph="ph_r2_url" />
-          <input id="r2-key" type="password" placeholder="Editor Upload Key" style="direction:ltr;width:100%;margin-top:6px" data-i18n-ph="ph_r2_key" />
+          <input id="gd-folder" type="text" placeholder="Drive folder (default: DCS_Documents)" style="direction:ltr;width:100%" value="DCS_Documents" />
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:12px;font-weight:700">
             <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="r2-opt-img" checked style="width:auto"> <span data-i18n="r2_opt_img">Compress images</span></label>
             <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="r2-opt-zip" style="width:auto"> <span data-i18n="r2_opt_zip">Default ZIP</span></label>
           </div>
           <div class="btn-row" style="margin-top:8px">
-            <button class="btn pri" type="button" onclick="saveR2Settings()" data-i18n="btn_save">Save</button>
-            <button class="btn" type="button" onclick="testR2Connection()" data-i18n="btn_r2_test">Test</button>
+            <button class="btn pri" type="button" onclick="saveDriveUploadSettings()" data-i18n="btn_save">Save</button>
           </div>
           <div id="r2-set-status" style="font-size:11px;font-weight:700;color:var(--sub);margin-top:6px"></div>
         </div>
@@ -1132,7 +1130,7 @@ body.readonly-mode .r2-editor-only{display:none!important}
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v7.6</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v7.7</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
           <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button><button class="btn" type="button" onclick="go('dev')" data-i18n="c_dev">Developer</button></div>
         </div>
@@ -1528,7 +1526,7 @@ body.readonly-mode .r2-editor-only{display:none!important}
             <input id="f-lnk" type="url" placeholder="https://..." style="direction:ltr">
             <div class="r2-box">
               <input id="r2-file-in" type="file" multiple style="display:none" onchange="r2HandleFiles(this.files)" />
-              <button type="button" class="btn r2-editor-only" id="btn-r2-upload" onclick="r2PickFiles()" style="flex:1;padding:9px;font-size:12px" data-i18n="btn_upload_r2">📤 Upload to R2</button>
+              <button type="button" class="btn r2-editor-only" id="btn-r2-upload" onclick="r2PickFiles()" style="flex:1;padding:9px;font-size:12px" data-i18n="btn_upload_r2">📤 Upload to Drive</button>
               <label class="r2-zip-lbl r2-editor-only"><input type="checkbox" id="f-r2-zip-chk"> <span data-i18n="r2_zip_short">ZIP</span></label>
               <button type="button" class="btn" id="btn-r2-dl-form" onclick="downloadCurrentFormFile()" style="padding:9px 12px;font-size:12px" data-i18n="btn_download">⬇ Download</button>
               <div class="r2-prog-wrap" id="r2-prog-wrap"><div class="r2-prog-bar" id="r2-prog-bar"></div></div>
@@ -1547,7 +1545,7 @@ body.readonly-mode .r2-editor-only{display:none!important}
 </div>
 
 <script>
-const APP_VERSION = '7.6';
+const APP_VERSION = '7.7';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -2180,11 +2178,11 @@ const I18N = {
     f_dr_lbl: 'Date R',
     f_st_lbl: 'Status',
     f_res_lbl: 'Response',
-    f_lnk_lbl: 'Document Link (R2 / Google Drive)',
-    btn_upload_r2: '📤 Upload to R2',
+    f_lnk_lbl: 'Document Link (Google Drive)',
+    btn_upload_r2: '📤 Upload to Drive',
     btn_download: '⬇ Download',
     r2_zip_short: 'ZIP',
-    acc_r2: 'Cloudflare R2 Storage',
+    acc_r2: 'Google Drive Upload',
     ph_r2_url: 'https://your-worker.workers.dev',
     ph_r2_key: 'Editor Upload Key',
     r2_opt_img: 'Compress images',
@@ -2216,7 +2214,7 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v7.6',
+    about_ver:'Document Control System — v7.7',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
     c_host: "Hostinger", cs_host: "Work Mail", h_host: "Hostinger",
@@ -2352,11 +2350,11 @@ const I18N = {
     f_dr_lbl: 'تاريخ الاستلام',
     f_st_lbl: 'الحالة',
     f_res_lbl: 'الرد / الملاحظات',
-    f_lnk_lbl: 'رابط المستند (R2 / Google Drive)',
-    btn_upload_r2: '📤 رفع إلى R2',
+    f_lnk_lbl: 'رابط المستند (Google Drive)',
+    btn_upload_r2: '📤 رفع إلى Drive',
     btn_download: '⬇ تحميل',
     r2_zip_short: 'ضغط ZIP',
-    acc_r2: 'تخزين Cloudflare R2',
+    acc_r2: 'رفع الملفات (Google Drive)',
     ph_r2_url: 'https://your-worker.workers.dev',
     ph_r2_key: 'مفتاح الرفع للمحرر',
     r2_opt_img: 'ضغط الصور تلقائياً',
