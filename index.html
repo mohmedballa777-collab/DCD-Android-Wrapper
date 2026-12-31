@@ -1189,7 +1189,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v8.2</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v8.3</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
           <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button><button class="btn" type="button" onclick="go('dev')" data-i18n="c_dev">Developer</button></div>
         </div>
@@ -1605,7 +1605,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
 </div>
 
 <script>
-const APP_VERSION = '8.2';
+const APP_VERSION = '8.3';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -2277,7 +2277,7 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v8.2',
+    about_ver:'Document Control System — v8.3',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
     c_host: "Hostinger", cs_host: "Work Mail", h_host: "Hostinger",
@@ -4248,7 +4248,7 @@ function updateUploadedFileBadge(){
   const badge = document.getElementById('r2-file-badge');
   const lnk = (document.getElementById('f-lnk')?.value || '').trim();
   if (!badge) return;
-  if (lnk){
+  if (lnk && /^https?:\/\//i.test(lnk)){
     badge.style.display = 'block';
     badge.textContent = curLang==='ar' ? '✓ يوجد ملف مرفق جاهز للتحميل' : '✓ File attached and ready to download';
   } else {
@@ -4484,6 +4484,11 @@ async function r2HandleFiles(fileList){
     const j = await resp.json();
     if (!j || !j.ok){
       throw new Error((j && j.error) || 'Upload failed');
+    }
+    if (!j.url || !/^https?:\/\//i.test(String(j.url))){
+      throw new Error(curLang==='ar'
+        ? 'سكربت Apps Script المنشور قديم — الصق Code_v8_0.gs واعمل Deploy → New version'
+        : 'Deployed Apps Script is outdated — paste Code_v8_0.gs and Deploy → New version');
     }
 
     const lnk = document.getElementById('f-lnk');
