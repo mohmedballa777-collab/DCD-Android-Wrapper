@@ -605,6 +605,23 @@
 .r2-dl-ico{border:1px solid var(--bd);background:var(--card);color:var(--p1);border-radius:8px;padding:4px 7px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:3px}
 body.readonly-mode .r2-editor-only{display:none!important}
 
+
+/* v7.9 CLEAN PERMISSIONS LAYOUT & READ-ONLY RULES */
+#acc-owner .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+#acc-owner .toggle-row > div{min-width:0;flex:1}
+#acc-owner .toggle-row b,#acc-owner .toggle-row small{display:block;line-height:1.4;word-break:break-word}
+#acc-owner .toggle-row .switch{flex-shrink:0}
+.perm-user-card{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}
+.perm-user-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.perm-user-name{font-size:13px;font-weight:800;color:var(--txt);min-width:0;word-break:break-word;flex:1}
+.perm-role-pill{font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;flex-shrink:0;white-space:nowrap}
+.perm-role-pill.ed{background:#DBEAFE;color:#1D4ED8}
+.perm-role-pill.vw{background:#F1F5F9;color:#475569}
+.perm-user-card .btn{width:100%;padding:8px 10px;font-size:12px;font-weight:800}
+body.readonly-mode #s-doc-form input:not([type="hidden"]),
+body.readonly-mode #s-doc-form select,
+body.readonly-mode #s-doc-form textarea{background:#F8FAFC!important;color:#334155!important;opacity:1!important}
+
 </style>
 </head>
 <body>
@@ -1032,7 +1049,7 @@ body.readonly-mode .r2-editor-only{display:none!important}
           <div style="border-top:1px dashed var(--bd);padding-top:10px;display:flex;flex-direction:column;gap:6px">
             <small style="color:var(--p1);font-weight:800" data-i18n="perm_live_h">Manage Shared Users (Live Change)</small>
             <div id="perm-users-list" style="display:flex;flex-direction:column;gap:6px"></div>
-            <button class="btn" type="button" onclick="syncPermissionsFromSheet()" data-i18n="btn_sync_perm">↻ Refresh Permissions</button>
+            <button class="btn" type="button" id="btn-sync-perm" onclick="syncPermissionsFromSheet(true)" data-i18n="btn_sync_perm">↻ Refresh Permissions</button>
           </div>
         </div>
       </div>
@@ -1130,7 +1147,7 @@ body.readonly-mode .r2-editor-only{display:none!important}
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v7.8</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v7.9</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
           <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button><button class="btn" type="button" onclick="go('dev')" data-i18n="c_dev">Developer</button></div>
         </div>
@@ -1546,7 +1563,7 @@ body.readonly-mode .r2-editor-only{display:none!important}
 </div>
 
 <script>
-const APP_VERSION = '7.8';
+const APP_VERSION = '7.9';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -1825,7 +1842,7 @@ function renderMedia(){
 
 /* Modal Add / Edit */
 function openModal(doc){
-  if(!requireEditor()) return;
+  if(!doc && !requireEditor()) return;
   editingDoc=doc||null;
   document.getElementById('m-title').textContent=doc?t('m_edit_title'):t('m_add_title');
   document.getElementById('save-btn').textContent=doc?t('btn_save_edit'):t('btn_save_doc');
@@ -2217,7 +2234,7 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v7.8',
+    about_ver:'Document Control System — v7.9',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
     c_host: "Hostinger", cs_host: "Work Mail", h_host: "Hostinger",
@@ -4473,6 +4490,126 @@ if (_origOpenForm){
 document.addEventListener('DOMContentLoaded', () => {
   loadDriveSettingsUI();
   syncDynamicTitles();
+});
+
+
+// ============================================================
+// v7.9 PERMISSIONS REFRESH FEEDBACK + CLEAN LAYOUT + READ-ONLY VIEW
+// ============================================================
+function applyReadOnlyFormState(isViewOnly){
+  const form = document.querySelector('#s-doc-form form');
+  if (form){
+    form.querySelectorAll('input, select, textarea').forEach(el => {
+      if (el.type === 'hidden') return;
+      el.disabled = !!isViewOnly;
+    });
+  }
+  const saveBtn = document.getElementById('save-btn');
+  if (saveBtn) saveBtn.style.display = isViewOnly ? 'none' : '';
+  const delBtn = document.getElementById('del-btn');
+  if (delBtn && isViewOnly) delBtn.style.display = 'none';
+  const autoBtn = document.querySelector('#s-doc-form button[onclick*="autoUpdateSubmittalCode"]');
+  if (autoBtn) autoBtn.style.display = isViewOnly ? 'none' : '';
+  const titleEl = document.getElementById('m-title');
+  if (titleEl && isViewOnly){
+    titleEl.textContent = (curLang==='ar') ? 'عرض الوثيقة (قراءة فقط)' : 'View Document (Read-Only)';
+  }
+  // Always keep Download button active even in Read-Only!
+  const dlBtn = document.getElementById('btn-r2-dl-form');
+  if (dlBtn) dlBtn.disabled = false;
+}
+
+const _v79_origOpenModal = openModal;
+window.openModal = function(doc){
+  const r = _v79_origOpenModal(doc);
+  if (doc){
+    const ro = isReadOnly();
+    document.body.classList.toggle('readonly-mode', ro);
+    applyReadOnlyFormState(ro);
+    if (typeof updateUploadedFileBadge === 'function') setTimeout(updateUploadedFileBadge, 20);
+  } else {
+    applyReadOnlyFormState(false);
+    if (typeof updateUploadedFileBadge === 'function') setTimeout(updateUploadedFileBadge, 20);
+  }
+  return r;
+};
+
+const _v79_origUpdateRO = updateReadOnlyUI;
+window.updateReadOnlyUI = function(){
+  _v79_origUpdateRO();
+  document.body.classList.toggle('readonly-mode', isReadOnly());
+  if (typeof syncDynamicTitles === 'function') syncDynamicTitles();
+};
+
+window.renderSharedUsers = function(){
+  const box = document.getElementById('perm-users-list');
+  if (!box) return;
+  const list = getSharedUsers();
+  if (!list.length){
+    box.innerHTML = `<div class="perm-user-card" style="text-align:center"><small style="color:var(--mut);font-weight:700">${curLang==='ar'?'لا يوجد مستخدمون مسجلون بعد — عند إرسال أي رابط سيظهر الاسم هنا لتغيير صلاحيته فوراً.':'No shared users yet — sent links appear here to manage permissions.'}</small></div>`;
+    return;
+  }
+  box.innerHTML = list.map(u => {
+    const isEd = (u.role === 'editor');
+    const roleTxt = isEd ? (curLang==='ar'?'تعديل وإضافة':'Editor') : (curLang==='ar'?'قراءة فقط':'Viewer');
+    const actTxt = isEd ? (curLang==='ar'?'تحويل إلى قراءة فقط':'Set Read-Only') : (curLang==='ar'?'السماح بالتعديل والإضافة':'Allow Edit & Add');
+    return `<div class="perm-user-card">
+      <div class="perm-user-top">
+        <span class="perm-user-name">${esc(u.name)}</span>
+        <span class="perm-role-pill ${isEd?'ed':'vw'}">${roleTxt}</span>
+      </div>
+      <button class="btn ${isEd?'':'pri'}" type="button" onclick="toggleSharedUserRole('${esc(u.id)}')">${actTxt}</button>
+    </div>`;
+  }).join('');
+};
+
+window.syncPermissionsFromSheet = async function(manual){
+  const btn = document.getElementById('btn-sync-perm');
+  const origTxt = btn ? btn.textContent : '';
+  if (manual && btn){
+    btn.disabled = true;
+    btn.textContent = (curLang==='ar') ? '↻ جاري التحديث...' : '↻ Refreshing...';
+  }
+  const myId = localStorage.getItem('dcs_user_id') || '';
+  try {
+    const baseApi = (localStorage.getItem('petronor_api_url') || API_URL || '').trim();
+    if (!baseApi) throw new Error('Missing API URL');
+    const q = baseApi + (baseApi.includes('?')?'&':'?') + 'action=getPermissions&u=' + encodeURIComponent(myId) + '&t=' + Date.now();
+    const res = await fetch(q);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (Array.isArray(data.users)){
+      saveSharedUsers(data.users);
+      renderSharedUsers();
+    }
+    if (myId && data.role && (data.role === 'viewer' || data.role === 'editor')){
+      const changed = (localStorage.getItem('dcs_role') !== data.role);
+      localStorage.setItem('dcs_role', data.role);
+      localStorage.setItem('dcs_ro_locked', data.role === 'viewer' ? '1' : '0');
+      updateReadOnlyUI();
+      if (changed) toast(data.role==='viewer' ? t('toast_ro_locked') : t('toast_ro_unlocked'));
+    }
+    if (manual){
+      const n = Array.isArray(data.users) ? data.users.length : 0;
+      toast(n
+        ? (curLang==='ar' ? ('✓ تم تحديث الصلاحيات (' + n + ' مستخدم)') : ('✓ Permissions refreshed (' + n + ' users)'))
+        : (curLang==='ar' ? '✓ تم الاتصال — لا يوجد مستخدمون في تبويب Permissions بعد' : '✓ Connected — no users in Permissions tab yet'));
+    }
+  } catch(e){
+    if (manual){
+      toast(curLang==='ar' ? ('✕ فشل تحديث الصلاحيات: ' + (e.message||'تحقق من الاتصال')) : ('✕ Refresh failed: ' + (e.message||'check connection')));
+    }
+  } finally {
+    if (manual && btn){
+      btn.disabled = false;
+      btn.textContent = origTxt || (curLang==='ar'?'↻ تحديث الصلاحيات':'↻ Refresh Permissions');
+    }
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.body.classList.toggle('readonly-mode', isReadOnly());
+  renderSharedUsers();
 });
 
 </script>
