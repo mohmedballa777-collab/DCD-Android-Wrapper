@@ -602,6 +602,31 @@
       <button class="pill" onclick="openList('ALL',t('list_search_t'))" data-i18n="btn_search">🔍 Search</button>
     </header>
     <div class="scroll">
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px">
+        <button class="card" type="button" style="min-height:142px" onclick="go('disciplines')">
+          <span class="bdg">7</span>
+          <div class="ico bl">🏗️</div>
+          <b data-i18n="dp_disc_t">Disciplines</b>
+          <small data-i18n="dp_disc_s">By Section</small>
+        </button>
+        <button class="card" type="button" style="min-height:142px" onclick="openDeptForms()">
+          <span class="bdg">8</span>
+          <div class="ico mx">🗂️</div>
+          <b data-i18n="dp_form_t">Forms</b>
+          <small data-i18n="dp_form_s">By Form Type</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DISCIPLINES (7 CARDS, 3 PER ROW) ============ -->
+  <section id="s-disciplines" class="screen">
+    <header class="subh">
+      <button class="pill" onclick="go('depts')" data-i18n="btn_back">← Back</button>
+      <h2 data-i18n="dp_disc_t">Disciplines</h2>
+      <button class="pill" onclick="openList('ALL',t('list_search_t'))" data-i18n="btn_search">🔍 Search</button>
+    </header>
+    <div class="scroll">
       <div class="dept-grid">
         <button class="card" type="button" onclick="openList('ALL',t('d_reg'))">
           <span class="bdg" id="b-all">0</span>
@@ -631,6 +656,27 @@
           <span class="bdg" id="b-qc">0</span>
           <div class="ico bl">🏅</div><b data-i18n="d_qc">QC / QA</b><small data-i18n="ds_qc">Quality</small>
         </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FORMS BY TYPE (8 CARDS, 3 PER ROW) ============ -->
+  <section id="s-dept-forms" class="screen">
+    <header class="subh">
+      <button class="pill" onclick="go('depts')" data-i18n="btn_back">← Back</button>
+      <h2 data-i18n="dp_form_t">Forms</h2>
+      <button class="pill" onclick="openList('ALL',t('list_search_t'))" data-i18n="btn_search">🔍 Search</button>
+    </header>
+    <div class="scroll">
+      <div class="dept-grid" id="dept-forms-grid">
+        <button class="card" type="button" onclick="openList('FORM:SAR','SAR')"><span class="bdg" id="bf-SAR">0</span><div class="ico bl">📄</div><b>SAR</b><small>Start Activity</small></button>
+        <button class="card" type="button" onclick="openList('FORM:WIF','WIF')"><span class="bdg" id="bf-WIF">0</span><div class="ico dk">🔍</div><b>WIF</b><small>Inspection</small></button>
+        <button class="card" type="button" onclick="openList('FORM:SIF','SIF')"><span class="bdg" id="bf-SIF">0</span><div class="ico mx">📋</div><b>SIF</b><small>Site Instruction</small></button>
+        <button class="card" type="button" onclick="openList('FORM:MAR','MAR')"><span class="bdg" id="bf-MAR">0</span><div class="ico bl">📦</div><b>MAR</b><small>Material Approval</small></button>
+        <button class="card" type="button" onclick="openList('FORM:MSR','MSR')"><span class="bdg" id="bf-MSR">0</span><div class="ico dk">🔄</div><b>MSR</b><small>Substitution</small></button>
+        <button class="card" type="button" onclick="openList('FORM:DRF','DRF')"><span class="bdg" id="bf-DRF">0</span><div class="ico mx">📐</div><b>DRF</b><small>Drawing Submittal</small></button>
+        <button class="card" type="button" onclick="openList('FORM:FAT','FAT')"><span class="bdg" id="bf-FAT">0</span><div class="ico bl">🏭</div><b>FAT</b><small>FAT / Receiving</small></button>
+        <button class="card" type="button" onclick="openList('FORM:DSF','DSF')"><span class="bdg" id="bf-DSF">0</span><div class="ico dk">🗂️</div><b>DSF</b><small>Document Submittal</small></button>
       </div>
     </div>
   </section>
@@ -952,7 +998,7 @@
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v7.0</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v7.1</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
           <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button></div>
         </div>
@@ -997,7 +1043,7 @@
 
   <!-- ============ ALERTS ============ -->
   <section id="s-alerts" class="screen">
-    <header class="subh"><button class="pill" onclick="go('home')" data-i18n="btn_back">← Back</button><h2 data-i18n="h_alerts">Alerts</h2></header>
+    <header class="subh"><button class="pill" onclick="go('home')" data-i18n="btn_back">← Back</button><h2 data-i18n="h_alerts">Alerts</h2><button class="pill" style="background:#DC2626;border-color:#FCA5A5" type="button" onclick="clearAllAlerts()" data-i18n="btn_clear_alerts">Clear All</button></header>
     <div class="scroll" id="alerts-body"></div>
   </section>
 
@@ -1294,7 +1340,7 @@
 </div>
 
 <script>
-const APP_VERSION = '7.0';
+const APP_VERSION = '7.1';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -1324,7 +1370,7 @@ async function checkForAppUpdate(manual){
   }
 }
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=7.0', { updateViaCache: 'none' })
+  navigator.serviceWorker.register('./sw.js?v=7.1', { updateViaCache: 'none' })
     .then(reg => {
       reg.update().catch(()=>{});
       setInterval(() => reg.update().catch(()=>{}), 15 * 60 * 1000);
@@ -1483,7 +1529,11 @@ function renderList(){
   const list=docs.filter(d=>{
     if(curFilter==='DRAW'&&!String(d.description).toLowerCase().includes('drawing'))return false;
     if(curFilter==='QCQA'&&d.department!=='inspection department')return false;
-    if(!['ALL','DRAW','QCQA'].includes(curFilter)&&d.discipline!==curFilter)return false;
+    if(String(curFilter).startsWith('FORM:')){
+      const fc=curFilter.slice(5).toUpperCase();
+      const hay=(String(d.submittalNo||'')+' '+String(d.description||'')).toUpperCase();
+      if(!hay.includes(fc)) return false;
+    } else if(!['ALL','DRAW','QCQA'].includes(curFilter)&&d.discipline!==curFilter)return false;
     return !q||[d.submittalNo,d.name,d.discipline,d.status].some(x=>String(x||'').toLowerCase().includes(q));
   });
   const el=document.getElementById('list');
@@ -1519,9 +1569,9 @@ function exportCsv(){
 }
 
 function openAlerts(){
-  const pending=docs.filter(d=>String(d.status).toLowerCase()!=='approved');
+  const pending=getActiveAlerts();
   const el=document.getElementById('alerts-body');
-  if(!pending.length){el.innerHTML=`<div class="panel" style="text-align:center">${t('empty_alerts')}</div>`;}
+  if(!pending.length){const hasDis=getDismissedAlerts().size>0;el.innerHTML=`<div class="panel" style="text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center"><span>${t('empty_alerts')}</span>${hasDis?`<button class="btn" type="button" onclick="restoreAllAlerts()">${curLang==='ar'?'استعادة الإشعارات':'Restore Alerts'}</button>`:''}</div>`;}
   else{
     el.innerHTML=pending.map(d=>{
       const idx=docs.indexOf(d);const cls=stCls(d.status);
@@ -1919,7 +1969,7 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v7.0',
+    about_ver:'Document Control System — v7.1',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
     c_host: "Hostinger Hub", cs_host: "Work Mail", h_host: "Hostinger Hub",
@@ -3272,7 +3322,60 @@ function autoUpdateSubmittalCode(force, typeOverride){
   if (force) subManuallyEdited = false;
 }
 
+
+// ============================================================
+// v7.1: DEPARTMENTS -> DISCIPLINES & 8 FORMS + CLEAR ALL ALERTS
+// ============================================================
+const FORM_CODES_8 = ['SAR','WIF','SIF','MAR','MSR','DRF','FAT','DSF'];
+
+function updateDeptFormBadges(){
+  FORM_CODES_8.forEach(fc => {
+    const cnt = (docs || []).filter(d => {
+      const hay = (String(d.submittalNo||'') + ' ' + String(d.description||'')).toUpperCase();
+      return hay.includes(fc);
+    }).length;
+    const el = document.getElementById('bf-' + fc);
+    if (el) el.textContent = cnt;
+  });
+}
+
+function openDeptForms(){
+  updateDeptFormBadges();
+  go('dept-forms');
+}
+
+function getDismissedAlerts(){
+  try { return new Set(JSON.parse(localStorage.getItem('dcs_dismissed_alerts') || '[]')); }
+  catch(e){ return new Set(); }
+}
+function alertDocKey(d){ return String(d.source || 'R') + ':' + String(d.row || '') + ':' + String(d.submittalNo || ''); }
+function getActiveAlerts(){
+  const dis = getDismissedAlerts();
+  return (docs || []).filter(d => String(d.status).toLowerCase() !== 'approved' && !dis.has(alertDocKey(d)));
+}
+function updateBellBadge(){
+  const n = getActiveAlerts().length;
+  const bd = document.getElementById('bell-dot');
+  if (bd) { bd.textContent = n; bd.style.display = n > 0 ? 'flex' : 'none'; }
+}
+function clearAllAlerts(){
+  const pending = (docs || []).filter(d => String(d.status).toLowerCase() !== 'approved');
+  const keys = pending.map(alertDocKey);
+  localStorage.setItem('dcs_dismissed_alerts', JSON.stringify(keys));
+  updateBellBadge();
+  openAlerts();
+  toast(curLang==='ar' ? 'تم حذف جميع الإشعارات' : 'All alerts cleared');
+}
+function restoreAllAlerts(){
+  localStorage.removeItem('dcs_dismissed_alerts');
+  updateBellBadge();
+  openAlerts();
+  toast(curLang==='ar' ? 'تمت استعادة الإشعارات' : 'Alerts restored');
+}
+
 applyLang(localStorage.getItem('dcs_lang') || 'en');
+updateBellBadge();
+updateDeptFormBadges();
 renderSharedUsers();
 syncPermissionsFromSheet();
 buildRoleShareLink();
