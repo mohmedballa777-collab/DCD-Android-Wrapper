@@ -560,6 +560,40 @@
       font-size: 12.5px !important;
       letter-spacing: 0.1px;
     }
+
+    /* ============ v7.5 COMPACT .doc STRIPS (NO COLORED SIDE BORDERS) ============ */
+    .doc {
+      border: 1px solid var(--bd) !important;
+      border-inline-start: 1px solid var(--bd) !important;
+      border-inline-end: 1px solid var(--bd) !important;
+      border-left: 1px solid var(--bd) !important;
+      border-right: 1px solid var(--bd) !important;
+      border-radius: 11px !important;
+      padding: 7px 10px !important;
+      gap: 3px !important;
+      box-shadow: 0 2px 6px rgba(15,23,42,.04) !important;
+    }
+    .doc .c { font-size: 10.5px !important; gap: 6px !important; }
+    .doc .n { font-size: 12px !important; line-height: 1.3 !important; }
+    .doc .m { font-size: 10px !important; }
+    .doc .st { font-size: 9.5px !important; padding: 2px 7px !important; }
+    #list, #alerts-body, #rv-list { gap: 6px !important; }
+    .req-card {
+      background: var(--w);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .req-card .r-top { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11px; color:var(--mut); }
+    .req-card .r-doc { font-size:13px; font-weight:800; color:var(--txt); }
+    .req-st { font-size:10px; font-weight:800; padding:2px 8px; border-radius:99px; background:#FEF3C7; color:#92400E; }
+    .req-st.done { background:#DCFCE7; color:#166534; }
+    /* Remove remaining explanatory lines inside Email screens */
+    .empty-state { font-size: 11.5px !important; padding: 16px 12px !important; }
+    #ms-status { font-size: 11px; }
 </style>
 </head>
 <body>
@@ -660,9 +694,10 @@
           <b data-i18n="c_media">Media Center</b><small data-i18n="cs_media">المركز الإعلامي</small>
         </button>
 
-        <button class="card" type="button" onclick="go('dev')">
-          <div class="ico mx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-          <b data-i18n="c_dev">Developer</b><small data-i18n="cs_dev">المطور</small>
+        <button class="card" type="button" onclick="openRequests()">
+          <span class="bdg" id="b-req" style="display:none">0</span>
+          <div class="ico mx"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="13" y2="13"/></svg></div>
+          <b id="c-req-lbl">Requests</b>
         </button>
       </div>
     </main>
@@ -1066,9 +1101,9 @@
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v7.4</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v7.5</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
-          <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button></div>
+          <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button><button class="btn" type="button" onclick="go('dev')" data-i18n="c_dev">Developer</button></div>
         </div>
       </div>
 
@@ -1318,7 +1353,7 @@
     </header>
     <div class="scroll">
       <div class="panel" style="display:flex;flex-direction:column;gap:8px">
-        <h3 data-i18n="ms_url_h">Saved Hostinger Email Link</h3>
+        <h3 data-i18n="ms_url_h">Saved Email Link</h3>
         <input id="ms-url-inp" placeholder="https://mail.hostinger.com" style="direction:ltr;width:100%" />
         <div class="btn-row">
           <button class="btn pri" type="button" onclick="saveEmailUrlFromSetup()" data-i18n="btn_save">Save Link</button>
@@ -1338,12 +1373,49 @@
     </div>
   </section>
 
-  <!-- ============ PROJECT DIRECTORY (REPLACES STAMP ON HOME) ============ -->
-  <section id="s-directory" class="screen">
+    <!-- ============ DIRECTORY BY EMAIL ACCOUNT ============ -->
+  <section id="s-dir-hub" class="screen">
     <header class="subh">
       <button class="pill" onclick="openEmailHub()" data-i18n="btn_back">← Back</button>
       <h2 data-i18n="h_dir">Project Directory</h2>
-      <button class="pill" onclick="openContactForm(null)" data-i18n="btn_new">+ New</button>
+    </header>
+    <div class="scroll">
+      <div class="hub-grid" id="dir-hub-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ REQUEST DOC / REQUESTS SCREEN ============ -->
+  <section id="s-requests" class="screen">
+    <header class="subh">
+      <button class="pill" onclick="go('home')" data-i18n="btn_back">← Back</button>
+      <h2 id="req-scr-title">Requests</h2>
+      <button class="pill" type="button" onclick="syncRequests()" data-i18n="btn_sync_short">↻ Sync</button>
+    </header>
+    <div class="scroll" style="display:flex;flex-direction:column;gap:10px">
+      <div class="panel" id="req-form-panel">
+        <form onsubmit="submitDocRequest(event)" style="display:flex;flex-direction:column;gap:8px">
+          <input id="rq-who" required placeholder="Your Name" style="width:100%" />
+          <input id="rq-doc" required list="rq-docs-dl" placeholder="Document No. or Name" style="width:100%" />
+          <datalist id="rq-docs-dl"></datalist>
+          <input id="rq-wa" type="tel" placeholder="WhatsApp Number (optional)" style="direction:ltr;width:100%" />
+          <input id="rq-note" placeholder="Note (optional)" style="width:100%" />
+          <button class="btn pri" type="submit" style="padding:11px" id="rq-submit-btn">Send Request</button>
+        </form>
+      </div>
+      <div id="req-list" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECT DIRECTORY (REPLACES STAMP ON HOME) ============ -->
+  <section id="s-directory" class="screen">
+    <header class="subh">
+      <button class="pill" onclick="openDirHub()" data-i18n="btn_back">← Back</button>
+      <h2 id="dir-acct-title">Contacts</h2>
+      <div style="display:flex;gap:5px">
+        <button class="pill" type="button" onclick="document.getElementById('dir-csv-imp').click()">CSV</button>
+        <button class="pill" type="button" onclick="openContactForm(null)" data-i18n="btn_new">+ New</button>
+      </div>
+      <input type="file" id="dir-csv-imp" accept=".csv,.vcf" style="display:none" onchange="importContactsFile(event)" />
     </header>
     <div class="scroll">
       <input class="search" id="dir-q" placeholder="Search contacts..." oninput="renderDirectory()" />
@@ -1387,7 +1459,7 @@
   <!-- ============ ONE-TIME HOSTINGER URL MODAL ============ -->
   <div class="url-modal" id="email-url-modal" onclick="if(event.target===this)closeEmailUrlModal()">
     <div class="url-box">
-      <h3 data-i18n="eum_h">Hostinger Email Link</h3>
+      <h3 data-i18n="eum_h">Email Link</h3>
       <p data-i18n="eum_p">Enter your Hostinger webmail URL once. Next time you tap Email Link it will open directly.</p>
       <input id="eum-inp" type="url" placeholder="https://mail.hostinger.com" style="direction:ltr;width:100%" />
       <div class="btn-row">
@@ -1433,7 +1505,7 @@
 </div>
 
 <script>
-const APP_VERSION = '7.4';
+const APP_VERSION = '7.5';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -1463,7 +1535,7 @@ async function checkForAppUpdate(manual){
   }
 }
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=7.4', { updateViaCache: 'none' })
+  navigator.serviceWorker.register('./sw.js?v=7.5', { updateViaCache: 'none' })
     .then(reg => {
       reg.update().catch(()=>{});
       setInterval(() => reg.update().catch(()=>{}), 15 * 60 * 1000);
@@ -2064,7 +2136,7 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v7.4',
+    about_ver:'Document Control System — v7.5',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
     c_host: "Hostinger", cs_host: "Work Mail", h_host: "Hostinger",
@@ -2087,15 +2159,15 @@ const I18N = {
     ma_tg_tok: "Telegram Bot Token (optional)", ma_tg_chat: "Telegram Chat ID (optional)",
     mr_by_lbl: "Distribution by Auto-Label", mr_senders: "Top Senders",
     ml_desc: "Emails matching these keywords are automatically tagged:",
-    ms_url_h: "Saved Hostinger Email Link", ms_guide_h: "How Automatic Sync Works",
+    ms_url_h: "Saved Email Link", ms_guide_h: "How Automatic Sync Works",
     ms_s1: "1. In Hostinger Email settings, enable Forwarding of incoming mail to your Gmail account (keep a copy in Hostinger).",
     ms_s2: "2. Apps Script reads forwarded emails every 5–10 minutes and logs them in a separate Emails tab in your Google Sheet.",
     ms_s3: "3. Tap Sync below to pull your latest sorted emails into this app.",
     btn_sync_mail: "↻ Sync Emails Now",
-    eum_h: "Hostinger Email Link", eum_p: "Enter your Hostinger webmail URL once. Next time you tap Email Link it will open directly.",
+    eum_h: "Email Link", eum_p: "Enter your Hostinger webmail URL once. Next time you tap Email Link it will open directly.",
     cf_add: "Add Contact", cf_edit: "Edit Contact", cf_name: "Full Name *", cf_role: "Role / Title", cf_org: "Company / Entity", cf_cat: "Category", cf_phone: "Phone / WhatsApp", cf_email: "Work Email", cf_notes: "Notes",
     ct_call: "Call", ct_wa: "WhatsApp", ct_mail: "Email", ct_copy: "Copy",
-    mail_empty_t: "No synced emails yet", mail_empty_p: "Enable Forwarding in Hostinger → Gmail and add the Emails tab to Apps Script, or open Hostinger directly.",
+    mail_empty_t: "No synced emails yet", mail_empty_p: "",
     toast_copied: "Email copied", toast_saved: "Saved successfully",
     acc_owner: "Read-Only Mode (Owner Lock)",
     ro_title: "Read-Only Mode",
@@ -2221,15 +2293,15 @@ const I18N = {
     ma_tg_tok: "توكن بوت تليجرام (اختياري)", ma_tg_chat: "معرّف المحادثة Chat ID (اختياري)",
     mr_by_lbl: "توزيع الرسائل حسب التصنيف", mr_senders: "أكثر المرسلين",
     ml_desc: "يتم تصنيف الرسائل تلقائياً عند تطابق الكلمات المفتاحية التالية:",
-    ms_url_h: "رابط بريد هوستنجر المحفوظ", ms_guide_h: "كيف تعمل المزامنة التلقائية",
+    ms_url_h: "رابط البريد المحفوظ", ms_guide_h: "كيف تعمل المزامنة التلقائية",
     ms_s1: "1. من إعدادات بريد هوستنجر فعّل التوجيه التلقائي (Forwarding) إلى حساب Gmail مع الاحتفاظ بنسخة في هوستنجر.",
     ms_s2: "2. يقرأ Apps Script الرسائل المحوّلة كل 5–10 دقائق ويسجلها في تبويب منفصل باسم Emails داخل الشيت.",
     ms_s3: "3. اضغط زر المزامنة بالأسفل لجلب أحدث الرسائل المصنفة إلى التطبيق.",
     btn_sync_mail: "↻ مزامنة الإيميلات الآن",
-    eum_h: "رابط إيميل هوستنجر", eum_p: "أدخل رابط بريدك في هوستنجر لمرة واحدة فقط، وبعدها سيفتح الإيميل مباشرة عند الضغط.",
+    eum_h: "رابط الإيميل", eum_p: "أدخل رابط بريدك في هوستنجر لمرة واحدة فقط، وبعدها سيفتح الإيميل مباشرة عند الضغط.",
     cf_add: "إضافة جهة اتصال", cf_edit: "تعديل جهة اتصال", cf_name: "الاسم الكامل *", cf_role: "الوظيفة / الدور", cf_org: "الشركة / الجهة", cf_cat: "التصنيف", cf_phone: "الهاتف / واتساب", cf_email: "البريد الإلكتروني", cf_notes: "ملاحظات",
     ct_call: "اتصال", ct_wa: "واتساب", ct_mail: "إيميل", ct_copy: "نسخ",
-    mail_empty_t: "لا توجد إيميلات مزامنة بعد", mail_empty_p: "فعّل التوجيه التلقائي من هوستنجر إلى Gmail وأضف تبويب Emails في Apps Script، أو افتح البريد مباشرة.",
+    mail_empty_t: "لا توجد إيميلات مزامنة بعد", mail_empty_p: "",
     toast_copied: "تم نسخ البريد", toast_saved: "تم الحفظ بنجاح",
     acc_owner: "وضع القراءة فقط (قفل المالك)",
     ro_title: "وضع القراءة فقط",
@@ -2768,7 +2840,7 @@ async function syncEmails(){
 
 function openMailList(mode){
   curMailFilter = mode;
-  const titles = { inbox:t('hm_inbox'), sent:t('hm_sent'), followup:t('hm_fup'), attach:t('hm_att') };
+  const titles = { inbox:activeEmailAcct.name+' • '+t('hm_inbox'), sent:activeEmailAcct.name+' • '+t('hm_sent'), followup:activeEmailAcct.name+' • '+t('hm_fup'), attach:activeEmailAcct.name+' • '+t('hm_att') };
   document.getElementById('ml-title').textContent = titles[mode] || t('hm_inbox');
   document.getElementById('ml-q').value = '';
   renderMailList();
@@ -2816,7 +2888,7 @@ function openMailView(id){
       <div class="mail-tags">${lbls.map(l=>`<span class="mtag">${esc(l)}</span>`).join('')}</div>
       <div class="mail-view-body">${esc(m.body||m.snippet||'')}</div>
       <div class="btn-row">
-        <button class="btn pri" type="button" onclick="openEmailLink()">${esc(t('btn_reply'))} Hostinger</button>
+        <button class="btn pri" type="button" onclick="openEmailLink()">${esc(t('btn_reply'))} ${esc(activeEmailAcct.name)}</button>
         <button class="btn" type="button" onclick="toggleMailFollowup('${esc(m.id||id)}')">${m.followup?(curLang==='ar'?'إزالة المتابعة':'Unflag'):(curLang==='ar'?'تمييز للمتابعة':'Flag Follow-Up')}</button>
       </div>
     </div>`;
@@ -3647,7 +3719,283 @@ function updateExtraDiscBadges(){
   });
 }
 
+
+// ============================================================
+// v7.5: EMAIL-GROUPED DIRECTORY + CSV IMPORT + DOC REQUESTS
+// ============================================================
+let activeDirAcctId = 'hostinger';
+
+function openDirHub(){
+  const grid = document.getElementById('dir-hub-grid');
+  if (!grid) return;
+  const accts = getAllEmailAccounts();
+  const contacts = getContacts();
+  grid.innerHTML = accts.map(a => {
+    const cnt = contacts.filter(c => (c.acctId || 'hostinger') === a.id).length;
+    return `<button class="card" type="button" onclick="openDirectoryFor('${esc(a.id)}')">
+      <span class="bdg">${cnt}</span>
+      <div class="ico ${a.cls}">${a.ico}</div>
+      <b>${esc(a.name)}</b>
+    </button>`;
+  }).join('');
+  go('dir-hub');
+}
+
+function openDirectoryFor(acctId){
+  activeDirAcctId = acctId || 'hostinger';
+  const a = getAllEmailAccounts().find(x => x.id === activeDirAcctId);
+  const tEl = document.getElementById('dir-acct-title');
+  if (tEl) tEl.textContent = a ? a.name : 'Contacts';
+  renderDirectory();
+  go('directory');
+}
+
+// Redirect Email Hub's Directory card to the account-grouped Dir Hub
+openDirectory = function(){ openDirHub(); };
+
+// Scope renderDirectory & saveContact to activeDirAcctId
+const _origRenderDir = renderDirectory;
+renderDirectory = function(){
+  _origRenderDir();
+  const q = (document.getElementById('dir-q').value || '').toLowerCase();
+  let list = getContacts().filter(c => (c.acctId || 'hostinger') === activeDirAcctId);
+  if (curDirCat !== 'All') list = list.filter(c => c.cat === curDirCat);
+  if (q) list = list.filter(c => ((c.name||'')+' '+(c.org||'')+' '+(c.role||'')+' '+(c.email||'')+' '+(c.phone||'')).toLowerCase().includes(q));
+  const box = document.getElementById('dir-list');
+  if (!box) return;
+  if (!list.length){
+    box.innerHTML = `<div class="empty-state"><b>${curLang==='ar'?'لا توجد جهات اتصال':'No contacts'}</b></div>`;
+    return;
+  }
+  box.innerHTML = list.map(c => {
+    const init = (c.name||'C').trim().charAt(0).toUpperCase();
+    const waNum = String(c.phone||'').replace(/[^\d]/g,'');
+    return `<div class="ct-card">
+      <div class="ct-hdr">
+        <div class="ct-av">${esc(init)}</div>
+        <div class="ct-meta"><b>${esc(c.name)}</b><small>${esc(c.role||'')}${c.org?' • '+esc(c.org):''}</small></div>
+        <span class="mtag">${esc(c.cat||'Internal')}</span>
+      </div>
+      <div style="font-size:11px;color:var(--mut);direction:ltr;text-align:start">${c.phone?'📞 '+esc(c.phone)+'  ':''}${c.email?'✉️ '+esc(c.email):''}</div>
+      <div class="ct-acts">
+        ${c.phone?`<a href="tel:${esc(c.phone)}">${esc(t('ct_call'))}</a>`:''}
+        ${waNum?`<a class="wa" target="_blank" href="https://wa.me/${esc(waNum)}">${esc(t('ct_wa'))}</a>`:''}
+        ${c.email?`<a href="mailto:${esc(c.email)}">${esc(t('ct_mail'))}</a>`:''}
+        <button type="button" onclick="openContactForm('${esc(c.id)}')">✎</button>
+        <button type="button" class="del" onclick="deleteContact('${esc(c.id)}')">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+};
+
+const _origSaveContact = saveContact;
+saveContact = function(e){
+  e.preventDefault();
+  const list = getContacts().slice();
+  const item = {
+    id: editingContactId || ('c_' + Date.now()),
+    acctId: activeDirAcctId,
+    name: document.getElementById('cf-name').value.trim(),
+    role: document.getElementById('cf-role').value.trim(),
+    org: document.getElementById('cf-org').value.trim(),
+    cat: document.getElementById('cf-cat').value,
+    phone: document.getElementById('cf-phone').value.trim(),
+    email: document.getElementById('cf-email').value.trim(),
+    notes: document.getElementById('cf-notes').value.trim()
+  };
+  if (editingContactId){
+    const idx = list.findIndex(x=>x.id===editingContactId);
+    if (idx>=0) list[idx] = item; else list.push(item);
+  } else {
+    list.push(item);
+  }
+  localStorage.setItem('dcs_contacts', JSON.stringify(list));
+  editingContactId = null;
+  renderDirectory();
+  go('directory');
+  toast(t('toast_saved'));
+};
+
+function importContactsFile(ev){
+  const file = ev.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const text = String(r.result || '');
+    const list = getContacts().slice();
+    let added = 0;
+    if (file.name.toLowerCase().endsWith('.vcf')){
+      text.split(/END:VCARD/i).forEach(blk => {
+        const nm = (blk.match(/^FN[^:]*:(.+)$/im)||[])[1];
+        const tel = (blk.match(/^TEL[^:]*:(.+)$/im)||[])[1];
+        const em = (blk.match(/^EMAIL[^:]*:(.+)$/im)||[])[1];
+        if (nm && nm.trim()){
+          list.push({ id:'c_'+Date.now()+'_'+added, acctId:activeDirAcctId, name:nm.trim(), role:'', org:'', cat:'Internal', phone:(tel||'').trim(), email:(em||'').trim(), notes:'' });
+          added++;
+        }
+      });
+    } else {
+      text.split(/\r?\n/).slice(1).forEach(line => {
+        const cols = line.split(',').map(s=>s.replace(/^"|"$/g,'').trim());
+        if (cols[0]){
+          list.push({ id:'c_'+Date.now()+'_'+added, acctId:activeDirAcctId, name:cols[0], role:cols[1]||'', org:cols[2]||'', cat:'Internal', phone:cols[3]||'', email:cols[4]||'', notes:'' });
+          added++;
+        }
+      });
+    }
+    localStorage.setItem('dcs_contacts', JSON.stringify(list));
+    renderDirectory();
+    toast((curLang==='ar'?'تم استيراد: ':'Imported: ') + added);
+  };
+  r.readAsText(file);
+  ev.target.value = '';
+}
+
+// ============================================================
+// DOCUMENT REQUESTS (طلب وثيقة للمشاهد / الطلبات للمحرر)
+// ============================================================
+let reqCache = (()=>{ try { return JSON.parse(localStorage.getItem('dcs_requests_cache')||'[]'); } catch(e){ return []; } })();
+
+function updateRequestsCardUI(){
+  const ro = isReadOnly();
+  const lbl = document.getElementById('c-req-lbl');
+  if (lbl) lbl.textContent = ro ? (curLang==='ar'?'طلب وثيقة':'Request Doc') : (curLang==='ar'?'الطلبات':'Requests');
+  const pending = reqCache.filter(r => String(r.status||'').toLowerCase() !== 'received').length;
+  const bd = document.getElementById('b-req');
+  if (bd){ bd.textContent = pending; bd.style.display = (!ro && pending > 0) ? 'flex' : 'none'; }
+}
+
+function populateReqDatalist(){
+  const dl = document.getElementById('rq-docs-dl');
+  if (!dl) return;
+  dl.innerHTML = (docs || []).slice(0, 200).map(d =>
+    `<option value="${esc(d.submittalNo || '')} — ${esc(d.name || '')}"></option>`
+  ).join('');
+}
+
+function openRequests(){
+  const ro = isReadOnly();
+  const titleEl = document.getElementById('req-scr-title');
+  if (titleEl) titleEl.textContent = ro ? (curLang==='ar'?'طلب وثيقة':'Request Doc') : (curLang==='ar'?'الطلبات':'Requests');
+  document.getElementById('rq-who').placeholder = curLang==='ar'?'الاسم':'Your Name';
+  document.getElementById('rq-doc').placeholder = curLang==='ar'?'رقم أو اسم الوثيقة':'Document No. or Name';
+  document.getElementById('rq-wa').placeholder = curLang==='ar'?'رقم واتساب (اختياري)':'WhatsApp Number (optional)';
+  document.getElementById('rq-note').placeholder = curLang==='ar'?'ملاحظة (اختياري)':'Note (optional)';
+  document.getElementById('rq-submit-btn').textContent = curLang==='ar'?'إرسال الطلب':'Send Request';
+  populateReqDatalist();
+  renderRequestsList();
+  go('requests');
+  syncRequests();
+}
+
+async function syncRequests(){
+  try {
+    const url = API_URL + (API_URL.includes('?')?'&':'?') + 'action=getRequests&t=' + Date.now();
+    const res = await fetch(url);
+    const data = await res.json();
+    if (Array.isArray(data.requests)){
+      reqCache = data.requests;
+      localStorage.setItem('dcs_requests_cache', JSON.stringify(reqCache));
+      updateRequestsCardUI();
+      if (curScreen === 'requests') renderRequestsList();
+    }
+  } catch(e){}
+}
+
+async function submitDocRequest(e){
+  e.preventDefault();
+  const item = {
+    id: 'REQ-' + Date.now().toString(36).toUpperCase(),
+    date: new Date().toISOString().slice(0,16).replace('T',' '),
+    requester: document.getElementById('rq-who').value.trim(),
+    docQuery: document.getElementById('rq-doc').value.trim(),
+    phone: document.getElementById('rq-wa').value.trim(),
+    note: document.getElementById('rq-note').value.trim(),
+    status: 'Pending'
+  };
+  reqCache.unshift(item);
+  localStorage.setItem('dcs_requests_cache', JSON.stringify(reqCache));
+  document.getElementById('rq-doc').value = '';
+  document.getElementById('rq-note').value = '';
+  renderRequestsList();
+  updateRequestsCardUI();
+  toast(curLang==='ar'?'تم إرسال الطلب':'Request sent');
+  try {
+    const q = API_URL + (API_URL.includes('?')?'&':'?') +
+      'action=addRequest&id=' + encodeURIComponent(item.id) +
+      '&requester=' + encodeURIComponent(item.requester) +
+      '&docQuery=' + encodeURIComponent(item.docQuery) +
+      '&phone=' + encodeURIComponent(item.phone) +
+      '&note=' + encodeURIComponent(item.note);
+    await fetch(q);
+  } catch(err){}
+}
+
+async function markReqReceived(id){
+  const item = reqCache.find(r => r.id === id);
+  if (item) item.status = 'Received';
+  localStorage.setItem('dcs_requests_cache', JSON.stringify(reqCache));
+  renderRequestsList();
+  updateRequestsCardUI();
+  toast(curLang==='ar'?'تم تأكيد الاستلام':'Marked as Received');
+  try {
+    const q = API_URL + (API_URL.includes('?')?'&':'?') + 'action=markRequestReceived&id=' + encodeURIComponent(id);
+    await fetch(q);
+  } catch(err){}
+}
+
+function searchReqDoc(q){
+  const clean = String(q || '').split('—')[0].trim();
+  openList('ALL', clean || 'Search');
+  document.getElementById('q').value = clean;
+  renderList();
+}
+
+function sendReqWhatsApp(id){
+  const r = reqCache.find(x => x.id === id);
+  if (!r) return;
+  const term = String(r.docQuery || '').split('—')[0].trim().toLowerCase();
+  const match = (docs || []).find(d => String(d.submittalNo||'').toLowerCase().includes(term) || String(d.name||'').toLowerCase().includes(term));
+  let msg = (curLang==='ar' ? 'الوثيقة المطلوبة: ' : 'Requested Document: ') + (r.docQuery || '');
+  if (match){
+    msg += '\n' + (match.submittalNo || '') + (match.name ? ' — ' + match.name : '');
+    if (match.link) msg += '\n' + match.link;
+  }
+  const waNum = String(r.phone || '').replace(/[^\d]/g, '');
+  const base = waNum ? ('https://wa.me/' + waNum + '?text=') : 'https://wa.me/?text=';
+  window.open(base + encodeURIComponent(msg), '_blank');
+}
+
+function renderRequestsList(){
+  const box = document.getElementById('req-list');
+  if (!box) return;
+  const isEditor = !isReadOnly();
+  if (!reqCache.length){
+    box.innerHTML = `<div class="empty-state"><b>${curLang==='ar'?'لا توجد طلبات حالياً':'No requests yet'}</b></div>`;
+    return;
+  }
+  box.innerHTML = reqCache.map(r => {
+    const done = String(r.status||'').toLowerCase() === 'received';
+    const stTxt = done ? (curLang==='ar'?'تم الاستلام':'Received') : (curLang==='ar'?'قيد الانتظار':'Pending');
+    return `<div class="req-card">
+      <div class="r-top"><b>${esc(r.requester||'—')}</b><span class="req-st ${done?'done':''}">${esc(stTxt)}</span></div>
+      <div class="r-doc">${esc(r.docQuery||'')}</div>
+      <div style="font-size:10.5px;color:var(--mut)">${esc(r.date||'')}${r.note?' • '+esc(r.note):''}</div>
+      ${isEditor ? `<div class="ct-acts">
+        ${!done ? `<button type="button" onclick="markReqReceived('${esc(r.id)}')">${curLang==='ar'?'استلام':'Received'}</button>` : ''}
+        <button type="button" onclick="searchReqDoc('${esc(r.docQuery||'')}')">${curLang==='ar'?'بحث':'Search'}</button>
+        <button type="button" class="wa" onclick="sendReqWhatsApp('${esc(r.id)}')">${curLang==='ar'?'واتساب':'WhatsApp'}</button>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// Keep Request card label synced when role or language changes
+const _origUpdateRoUI = updateReadOnlyUI;
+updateReadOnlyUI = function(){ _origUpdateRoUI(); updateRequestsCardUI(); };
+
 applyLang(localStorage.getItem('dcs_lang') || 'en');
+updateRequestsCardUI();
 updateExtraDiscBadges();
 renderEmailHub();
 updateBellBadge();
