@@ -952,8 +952,9 @@
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v6.9</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v7.0</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
+          <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button></div>
         </div>
       </div>
 
@@ -1293,7 +1294,55 @@
 </div>
 
 <script>
-if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+const APP_VERSION = '7.0';
+let _swReloading = false;
+async function checkForAppUpdate(manual){
+  try {
+    if ('serviceWorker' in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) {
+        await reg.update();
+        if (reg.waiting) {
+          toast(curLang==='ar'?'تحديث جديد جاهز — جاري التحديث...':'New update ready — refreshing...');
+          setTimeout(()=>window.location.reload(), 600);
+          return;
+        }
+      }
+    }
+    if (manual) {
+      if ('caches' in window) {
+        const ks = await caches.keys();
+        await Promise.all(ks.map(k => caches.delete(k)));
+      }
+      toast(curLang==='ar'?'جاري جلب أحدث نسخة...':'Checking for latest version...');
+      const u = new URL(window.location.href);
+      u.searchParams.set('v', Date.now().toString(36));
+      setTimeout(()=>window.location.replace(u.toString()), 500);
+    }
+  } catch(e) {
+    if (manual) toast(curLang==='ar'?'تعذّر التحقق من التحديث':'Could not check updates');
+  }
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js?v=7.0', { updateViaCache: 'none' })
+    .then(reg => {
+      reg.update().catch(()=>{});
+      setInterval(() => reg.update().catch(()=>{}), 15 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') reg.update().catch(()=>{});
+      });
+    })
+    .catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (_swReloading) return;
+    const lastKey = 'dcs_reloaded_v';
+    if (sessionStorage.getItem(lastKey) === APP_VERSION) return;
+    _swReloading = true;
+    sessionStorage.setItem(lastKey, APP_VERSION);
+    try { toast(curLang==='ar'?'تم تنزيل تحديث جديد — جاري التحديث تلقائياً...':'New update installed — reloading...'); } catch(e){}
+    setTimeout(() => window.location.reload(), 700);
+  });
+}
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('install-bar').classList.add('show')});
 document.getElementById('btn-install').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('install-bar').classList.remove('show')};
@@ -1870,7 +1919,7 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v6.9',
+    about_ver:'Document Control System — v7.0',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
     c_host: "Hostinger Hub", cs_host: "Work Mail", h_host: "Hostinger Hub",
