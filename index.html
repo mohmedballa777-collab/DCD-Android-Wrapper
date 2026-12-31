@@ -632,10 +632,10 @@
         </button>
 
         <!-- Row 2 -->
-        <button class="card" type="button" onclick="openDirectory()">
-          <span class="bdg" id="b-dir">1</span>
-          <div class="ico bl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-          <b data-i18n="c_dir">Directory</b><small data-i18n="cs_dir">Contacts</small>
+        <button class="card" type="button" onclick="openList('ALL',t('d_reg'))">
+          <span class="bdg" id="b-all">0</span>
+          <div class="ico bl"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="16" y2="11"/></svg></div>
+          <b data-i18n="d_reg">Register</b><small data-i18n="ds_reg">All Docs</small>
         </button>
 
         <button class="card" type="button" onclick="openReports()">
@@ -643,10 +643,10 @@
           <b data-i18n="c_reports">Reports</b><small data-i18n="cs_reports">التقارير</small>
         </button>
 
-        <button class="card" type="button" onclick="openHostinger()">
+        <button class="card" type="button" onclick="openEmailHub()">
           <span class="bdg" id="b-mail" style="display:none">0</span>
-          <div class="ico mx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></div>
-          <b data-i18n="c_host">Hostinger Hub</b><small data-i18n="cs_host">Work Mail</small>
+          <div class="ico mx"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <b data-i18n="c_email_hub">Email Hub</b><small data-i18n="cs_email_hub">Mail Accounts</small>
         </button>
 
         <!-- Row 3 -->
@@ -708,34 +708,22 @@
     </header>
     <div class="scroll">
       <div class="dept-grid">
-        <button class="card" type="button" onclick="openList('ALL',t('d_reg'))">
-          <span class="bdg" id="b-all">0</span>
-          <div class="ico bl">📋</div><b data-i18n="d_reg">Register</b><small data-i18n="ds_reg">All Docs</small>
-        </button>
-        <button class="card" type="button" onclick="openList('DRAW',t('d_draw'))">
-          <span class="bdg" id="b-draw">0</span>
-          <div class="ico dk">📐</div><b data-i18n="d_draw">Drawings</b><small data-i18n="ds_draw">Plans</small>
-        </button>
-        <button class="card" type="button" onclick="openList('MECHANICAL',t('d_me'))">
-          <span class="bdg" id="b-me">0</span>
-          <div class="ico bl">⚙️</div><b data-i18n="d_me">Mechanical</b><small data-i18n="ds_me">Mech</small>
-        </button>
-        <button class="card" type="button" onclick="openList('CIVIL',t('d_cv'))">
-          <span class="bdg" id="b-cv">0</span>
-          <div class="ico mx">🏗️</div><b data-i18n="d_cv">Civil</b><small data-i18n="ds_cv">Civil</small>
-        </button>
-        <button class="card" type="button" onclick="openList('ELECTRICAL',t('d_el'))">
-          <span class="bdg" id="b-el">0</span>
-          <div class="ico bl">⚡</div><b data-i18n="d_el">Electrical</b><small data-i18n="ds_el">Elec</small>
-        </button>
-        <button class="card" type="button" onclick="openList('SAFETY',t('d_hs'))">
-          <span class="bdg" id="b-hs">0</span>
-          <div class="ico dk">🛡️</div><b data-i18n="d_hs">Safety HSE</b><small data-i18n="ds_hs">HSE</small>
-        </button>
-        <button class="card" type="button" onclick="openList('QCQA',t('d_qc'))">
-          <span class="bdg" id="b-qc">0</span>
-          <div class="ico bl">🏅</div><b data-i18n="d_qc">QC / QA</b><small data-i18n="ds_qc">Quality</small>
-        </button>
+        <!-- Row 1 -->
+        <button class="card" type="button" onclick="openList('DRAW',t('d_draw'))"><span class="bdg" id="b-draw">0</span><div class="ico dk">📐</div><b data-i18n="d_draw">Drawings</b></button>
+        <button class="card" type="button" onclick="openList('MECHANICAL',t('d_me'))"><span class="bdg" id="b-me">0</span><div class="ico bl">⚙️</div><b data-i18n="d_me">Mechanical</b></button>
+        <button class="card" type="button" onclick="openList('CIVIL',t('d_cv'))"><span class="bdg" id="b-cv">0</span><div class="ico mx">🏗️</div><b data-i18n="d_cv">Civil</b></button>
+        <!-- Row 2 -->
+        <button class="card" type="button" onclick="openList('ELECTRICAL',t('d_el'))"><span class="bdg" id="b-el">0</span><div class="ico bl">⚡</div><b data-i18n="d_el">Electrical</b></button>
+        <button class="card" type="button" onclick="openList('PIPING','PIPING')"><span class="bdg" id="bd-PIPING">0</span><div class="ico dk">🔧</div><b>Piping</b></button>
+        <button class="card" type="button" onclick="openList('INSTRUMENTATION & CONTROL','INSTRUMENTATION & CONTROL')"><span class="bdg" id="bd-IC">0</span><div class="ico mx">🎛️</div><b>I&amp;C</b></button>
+        <!-- Row 3 -->
+        <button class="card" type="button" onclick="openList('CATHODIC PROTECTION','CATHODIC PROTECTION')"><span class="bdg" id="bd-CP">0</span><div class="ico bl">🔋</div><b>Cathodic</b></button>
+        <button class="card" type="button" onclick="openList('PLOT PLAN','PLOT PLAN')"><span class="bdg" id="bd-PP">0</span><div class="ico dk">🗺️</div><b>Plot Plan</b></button>
+        <button class="card" type="button" onclick="openList('PROCESS','PROCESS')"><span class="bdg" id="bd-PR">0</span><div class="ico mx">⚗️</div><b>Process</b></button>
+        <!-- Row 4 -->
+        <button class="card" type="button" onclick="openList('SAFETY',t('d_hs'))"><span class="bdg" id="b-hs">0</span><div class="ico dk">🛡️</div><b data-i18n="d_hs">Safety HSE</b></button>
+        <button class="card" type="button" onclick="openList('QCQA',t('d_qc'))"><span class="bdg" id="b-qc">0</span><div class="ico bl">🏅</div><b data-i18n="d_qc">QC / QA</b></button>
+        <button class="card" type="button" onclick="openList('GENERAL DOCUMENTS','GENERAL DOCUMENTS')"><span class="bdg" id="bd-GE">0</span><div class="ico mx">📁</div><b>General Docs</b></button>
       </div>
     </div>
   </section>
@@ -1078,7 +1066,7 @@
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v7.3</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v7.4</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
           <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button></div>
         </div>
@@ -1128,11 +1116,36 @@
   </section>
 
   
+    <!-- ============ EMAIL HUB (ACCOUNTS + DIRECTORY, 3 PER ROW) ============ -->
+  <section id="s-email-hub" class="screen">
+    <header class="subh">
+      <button class="pill" onclick="go('home')" data-i18n="btn_back">← Back</button>
+      <h2 data-i18n="h_email_hub">Email Hub</h2>
+      <button class="pill" type="button" onclick="openAddEmailModal()" data-i18n="btn_new">+ New</button>
+    </header>
+    <div class="scroll">
+      <div class="hub-grid" id="email-hub-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ ADD EMAIL ACCOUNT MODAL ============ -->
+  <div class="url-modal" id="add-email-modal" onclick="if(event.target===this)closeAddEmailModal()">
+    <div class="url-box">
+      <h3 data-i18n="ae_h">Add Email Account</h3>
+      <input id="ae-name" placeholder="Account name (e.g. Outlook / Work)" style="width:100%" />
+      <input id="ae-url" type="url" placeholder="https://mail.example.com" style="direction:ltr;width:100%" />
+      <div class="btn-row">
+        <button class="btn" type="button" onclick="closeAddEmailModal()" data-i18n="btn_close">✕ Close</button>
+        <button class="btn pri" type="button" onclick="saveNewEmailAccount()" data-i18n="btn_save">Save</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ============ HOSTINGER HUB (3x3 GRID) ============ -->
   <section id="s-hostinger" class="screen">
     <header class="subh">
-      <button class="pill" onclick="go('home')" data-i18n="btn_back">← Back</button>
-      <h2 data-i18n="h_host">Hostinger Hub</h2>
+      <button class="pill" onclick="openEmailHub()" data-i18n="btn_back">← Back</button>
+      <h2 id="host-acct-title">Hostinger</h2>
       <button class="pill" onclick="syncEmails()" data-i18n="btn_sync_short">↻ Sync</button>
     </header>
     <div class="scroll">
@@ -1328,7 +1341,7 @@
   <!-- ============ PROJECT DIRECTORY (REPLACES STAMP ON HOME) ============ -->
   <section id="s-directory" class="screen">
     <header class="subh">
-      <button class="pill" onclick="go('home')" data-i18n="btn_back">← Back</button>
+      <button class="pill" onclick="openEmailHub()" data-i18n="btn_back">← Back</button>
       <h2 data-i18n="h_dir">Project Directory</h2>
       <button class="pill" onclick="openContactForm(null)" data-i18n="btn_new">+ New</button>
     </header>
@@ -1420,7 +1433,7 @@
 </div>
 
 <script>
-const APP_VERSION = '7.3';
+const APP_VERSION = '7.4';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -1450,7 +1463,7 @@ async function checkForAppUpdate(manual){
   }
 }
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=7.3', { updateViaCache: 'none' })
+  navigator.serviceWorker.register('./sw.js?v=7.4', { updateViaCache: 'none' })
     .then(reg => {
       reg.update().catch(()=>{});
       setInterval(() => reg.update().catch(()=>{}), 15 * 60 * 1000);
@@ -1509,6 +1522,8 @@ window.addEventListener('popstate', (ev) => {
   }
   const pinM = document.getElementById('pin-modal');
   if (pinM && pinM.classList.contains('open')) { pinM.classList.remove('open'); updateReadOnlyUI(); return; }
+  const aeM = document.getElementById('add-email-modal');
+  if (aeM && aeM.classList.contains('open')) { aeM.classList.remove('open'); return; }
   const urlM = document.getElementById('email-url-modal');
   if (urlM && urlM.classList.contains('open')) {
     urlM.classList.remove('open');
@@ -2049,10 +2064,12 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v7.3',
+    about_ver:'Document Control System — v7.4',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
-    c_host: "Hostinger Hub", cs_host: "Work Mail", h_host: "Hostinger Hub",
+    c_host: "Hostinger", cs_host: "Work Mail", h_host: "Hostinger",
+    c_email_hub: "Email Hub", cs_email_hub: "Mail Accounts", h_email_hub: "Email Hub",
+    ae_h: "Add Email Account",
     acc_sheet: "Sheet Link", acc_stamp: "Stamp & Sign",
     btn_sync_short: "↻ Sync", btn_open_mail: "↗ Open", btn_reply: "↗ Reply", btn_save: "Save", btn_save_open: "Save & Open",
     hm_link: "Email Link", hms_link: "Set URL Once", hms_link_ok: "Open Direct",
@@ -2184,7 +2201,9 @@ const I18N = {
     about_ver:'Document Control System — الإصدار السادس (v6)',
     about_owner: "جزء من منظومة المستقبل • تصميم مهندس / محمد مصطفى بله",
     c_dir: "دليل الاتصال", cs_dir: "جهات المشروع", h_dir: "دليل جهات الاتصال",
-    c_host: "ضبط هوستنجر", cs_host: "بريد العمل", h_host: "ضبط هوستنجر",
+    c_host: "هوستنجر", cs_host: "بريد العمل", h_host: "هوستنجر",
+    c_email_hub: "ضبط الإيميل", cs_email_hub: "حسابات البريد", h_email_hub: "ضبط الإيميل",
+    ae_h: "إضافة إيميل جديد",
     acc_sheet: "ربط الشيت", acc_stamp: "الختم والتوقيع",
     btn_sync_short: "↻ مزامنة", btn_open_mail: "↗ فتح", btn_reply: "↗ رد", btn_save: "حفظ", btn_save_open: "حفظ وفتح",
     hm_link: "رابط الإيميل", hms_link: "يُضبط مرة واحدة", hms_link_ok: "فتح مباشر",
@@ -3474,7 +3493,163 @@ function restoreAllAlerts(){
   toast(curLang==='ar' ? 'تمت استعادة الإشعارات' : 'Alerts restored');
 }
 
+
+// ============================================================
+// v7.4: EMAIL HUB (HOSTINGER / GMAIL / ADD EMAIL / DIRECTORY)
+// + 12 DISCIPLINE BADGES
+// ============================================================
+let activeEmailAcct = { id: 'hostinger', name: 'Hostinger', defaultUrl: 'https://mail.hostinger.com' };
+
+function getCustomEmailAccounts(){
+  try { const a = JSON.parse(localStorage.getItem('dcs_email_accounts') || '[]'); return Array.isArray(a) ? a : []; }
+  catch(e){ return []; }
+}
+function saveCustomEmailAccounts(list){
+  localStorage.setItem('dcs_email_accounts', JSON.stringify(list));
+}
+
+function getAllEmailAccounts(){
+  return [
+    { id: 'hostinger', name: curLang==='ar' ? 'هوستنجر' : 'Hostinger', ico: '✉️', cls: 'mx', defaultUrl: 'https://mail.hostinger.com', builtin: true },
+    { id: 'gmail', name: curLang==='ar' ? 'جيميل' : 'Gmail', ico: '📧', cls: 'bl', defaultUrl: 'https://mail.google.com', builtin: true },
+    ...getCustomEmailAccounts().map(x => ({ ...x, ico: '📨', cls: 'dk', builtin: false }))
+  ];
+}
+
+function renderEmailHub(){
+  const grid = document.getElementById('email-hub-grid');
+  if (!grid) return;
+  const accts = getAllEmailAccounts();
+  const addLbl = curLang==='ar' ? 'إضافة إيميل' : 'Add Email';
+  const dirLbl = curLang==='ar' ? 'دليل الاتصال' : 'Directory';
+  const dirCnt = (typeof getContacts === 'function') ? getContacts().length : 0;
+
+  let out = '';
+  // Builtin Hostinger & Gmail first
+  accts.slice(0,2).forEach(a => {
+    out += `<button class="card" type="button" onclick="openEmailAccount('${esc(a.id)}')">
+      <div class="ico ${a.cls}">${a.ico}</div>
+      <b>${esc(a.name)}</b>
+    </button>`;
+  });
+  // Add Email card in position 3 (completes Row 1!)
+  out += `<button class="card feat" type="button" onclick="openAddEmailModal()">
+    <div class="ico bl">➕</div>
+    <b>${esc(addLbl)}</b>
+  </button>`;
+  // Directory moved inside Email Hub
+  out += `<button class="card" type="button" onclick="openDirectory()">
+    <span class="bdg">${dirCnt}</span>
+    <div class="ico bl">👥</div>
+    <b>${esc(dirLbl)}</b>
+  </button>`;
+  // Custom added email accounts
+  accts.slice(2).forEach(a => {
+    out += `<button class="card" type="button" onclick="openEmailAccount('${esc(a.id)}')">
+      <span class="card-edit-btn" title="Delete" onclick="event.stopPropagation();deleteEmailAccount('${esc(a.id)}')">✕</span>
+      <div class="ico ${a.cls}">${a.ico}</div>
+      <b>${esc(a.name)}</b>
+    </button>`;
+  });
+  grid.innerHTML = out;
+}
+
+function openEmailHub(){
+  renderEmailHub();
+  go('email-hub');
+}
+
+function openEmailAccount(id){
+  const found = getAllEmailAccounts().find(a => a.id === id) || { id: 'hostinger', name: 'Hostinger', defaultUrl: 'https://mail.hostinger.com' };
+  activeEmailAcct = found;
+  const h = document.getElementById('host-acct-title');
+  if (h) h.textContent = found.name;
+  updateHostingerBadges();
+  go('hostinger');
+}
+
+// Scope Email Link URL per account (keeping legacy dcs_hostinger_url for hostinger!)
+function _acctUrlKey(){
+  return activeEmailAcct.id === 'hostinger' ? 'dcs_hostinger_url' : ('dcs_mail_url_' + activeEmailAcct.id);
+}
+getHostingerUrl = function(){
+  return (localStorage.getItem(_acctUrlKey()) || '').trim();
+};
+openEmailUrlModal = function(){
+  const inp = document.getElementById('eum-inp');
+  if (inp) inp.value = getHostingerUrl() || activeEmailAcct.defaultUrl || 'https://';
+  document.getElementById('email-url-modal').classList.add('open');
+  try { history.pushState({ dcsModal: 'emailUrl', dcsScreen: curScreen }, '', '#email-url'); } catch(e){}
+};
+saveEmailUrlModal = function(){
+  let u = (document.getElementById('eum-inp').value || '').trim();
+  if (!u){ toast(curLang==='ar'?'أدخل الرابط أولاً':'Enter a valid URL'); return; }
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  localStorage.setItem(_acctUrlKey(), u);
+  closeEmailUrlModal();
+  updateHostingerBadges();
+  toast(t('toast_saved'));
+  window.open(u, '_blank', 'noopener');
+};
+saveEmailUrlFromSetup = function(){
+  let u = (document.getElementById('ms-url-inp').value || '').trim();
+  if (!u){ localStorage.removeItem(_acctUrlKey()); updateHostingerBadges(); toast(t('toast_removed')); return; }
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  localStorage.setItem(_acctUrlKey(), u);
+  updateHostingerBadges();
+  toast(t('toast_saved'));
+};
+
+function openAddEmailModal(){
+  document.getElementById('ae-name').value = '';
+  document.getElementById('ae-url').value = '';
+  document.getElementById('add-email-modal').classList.add('open');
+  try { history.pushState({ dcsModal: 'addEmail', dcsScreen: curScreen }, '', '#add-email'); } catch(e){}
+}
+function closeAddEmailModal(){
+  document.getElementById('add-email-modal').classList.remove('open');
+}
+function saveNewEmailAccount(){
+  const name = (document.getElementById('ae-name').value || '').trim();
+  let url = (document.getElementById('ae-url').value || '').trim();
+  if (!name){ toast(curLang==='ar'?'أدخل اسم الإيميل':'Enter account name'); return; }
+  if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+  const id = 'em_' + Date.now();
+  const list = getCustomEmailAccounts();
+  list.push({ id, name, defaultUrl: url });
+  saveCustomEmailAccounts(list);
+  if (url) localStorage.setItem('dcs_mail_url_' + id, url);
+  closeAddEmailModal();
+  renderEmailHub();
+  toast(t('toast_saved'));
+}
+function deleteEmailAccount(id){
+  if (!confirm(curLang==='ar'?'حذف هذا الحساب؟':'Delete this email account?')) return;
+  saveCustomEmailAccounts(getCustomEmailAccounts().filter(x => x.id !== id));
+  localStorage.removeItem('dcs_mail_url_' + id);
+  renderEmailHub();
+  toast(t('toast_removed'));
+}
+
+// Update all 12 discipline badges
+function updateExtraDiscBadges(){
+  const map = {
+    'bd-PIPING': 'PIPING',
+    'bd-IC': 'INSTRUMENTATION & CONTROL',
+    'bd-CP': 'CATHODIC PROTECTION',
+    'bd-PP': 'PLOT PLAN',
+    'bd-PR': 'PROCESS',
+    'bd-GE': 'GENERAL DOCUMENTS'
+  };
+  Object.entries(map).forEach(([elId, disc]) => {
+    const el = document.getElementById(elId);
+    if (el) el.textContent = (docs || []).filter(d => d.discipline === disc).length;
+  });
+}
+
 applyLang(localStorage.getItem('dcs_lang') || 'en');
+updateExtraDiscBadges();
+renderEmailHub();
 updateBellBadge();
 updateDeptFormBadges();
 renderSharedUsers();
