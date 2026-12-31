@@ -998,7 +998,7 @@
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v7.1</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v7.2</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
           <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button></div>
         </div>
@@ -1340,7 +1340,7 @@
 </div>
 
 <script>
-const APP_VERSION = '7.1';
+const APP_VERSION = '7.2';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -1370,7 +1370,7 @@ async function checkForAppUpdate(manual){
   }
 }
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=7.1', { updateViaCache: 'none' })
+  navigator.serviceWorker.register('./sw.js?v=7.2', { updateViaCache: 'none' })
     .then(reg => {
       reg.update().catch(()=>{});
       setInterval(() => reg.update().catch(()=>{}), 15 * 60 * 1000);
@@ -1969,7 +1969,7 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v7.1',
+    about_ver:'Document Control System — v7.2',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
     c_host: "Hostinger Hub", cs_host: "Work Mail", h_host: "Hostinger Hub",
@@ -2326,7 +2326,22 @@ function openReportView(mode){
   curRepMode = mode || 'GENERAL';
   const discSel = document.getElementById('rf-disc');
   const discs = [...new Set(docs.map(d=>d.discipline).filter(Boolean))].sort();
-  discSel.innerHTML = `<option value="ALL">${curLang==='ar'?'كل التخصصات':'All Disciplines'}</option>` + discs.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  const formOpts = [
+    ['SAR','SAR – Start Activity Request'],
+    ['WIF','WIF – Work Inspection Form'],
+    ['SIF','SIF – Site Instruction Form'],
+    ['MAR','MAR – Material Approval Request'],
+    ['MSR','MSR – Material / Design Substitution & Deviation'],
+    ['DRF','DRF – Drawing Submittal Form'],
+    ['FAT','FAT – FAT / Site Receiving Inspection Report'],
+    ['DSF','DSF – Document Submittal Form']
+  ];
+  const discLbl = curLang==='ar' ? 'التخصصات (Disciplines)' : 'Disciplines';
+  const formLbl = curLang==='ar' ? 'الفورمات الـ 8 (Forms)' : 'Forms (8 Types)';
+  discSel.innerHTML =
+    `<option value="ALL">${curLang==='ar'?'الكل (تخصصات وفورمات)':'All (Disciplines & Forms)'}</option>` +
+    `<optgroup label="${esc(discLbl)}">` + discs.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('') + `</optgroup>` +
+    `<optgroup label="${esc(formLbl)}">` + formOpts.map(([k,lbl])=>`<option value="FORM:${k}">${esc(lbl)}</option>`).join('') + `</optgroup>`;
   document.getElementById('rf-status').value = ['APPROVED','REVIEWED','COMMENTS','REVISE','REJECTED'].includes(mode) ? mode : (mode==='OVERDUE'?'PENDING':'ALL');
   document.getElementById('rf-from').value = '';
   document.getElementById('rf-to').value = '';
@@ -2353,7 +2368,13 @@ function renderReportView(){
     if(curRepMode==='OVERDUE' && sk==='APPROVED') return false;
     else if(stF==='PENDING' && sk==='APPROVED') return false;
     else if(!['ALL','PENDING'].includes(stF) && sk!==stF) return false;
-    if(dsF!=='ALL' && d.discipline!==dsF) return false;
+    if(dsF!=='ALL'){
+      if(String(dsF).startsWith('FORM:')){
+        const fc = dsF.slice(5).toUpperCase();
+        const hay = (String(d.submittalNo||'') + ' ' + String(d.description||'')).toUpperCase();
+        if(!hay.includes(fc)) return false;
+      } else if(d.discipline!==dsF) return false;
+    }
     const dDate = String(d.dateS||'').slice(0,10);
     if(fFrom && dDate && dDate < fFrom) return false;
     if(fTo && dDate && dDate > fTo) return false;
