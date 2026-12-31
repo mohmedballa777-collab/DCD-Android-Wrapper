@@ -1189,7 +1189,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v8.3</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v8.4</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
           <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button><button class="btn" type="button" onclick="go('dev')" data-i18n="c_dev">Developer</button></div>
         </div>
@@ -1605,7 +1605,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
 </div>
 
 <script>
-const APP_VERSION = '8.3';
+const APP_VERSION = '8.4';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -1659,8 +1659,9 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPro
 document.getElementById('btn-install').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('install-bar').classList.remove('show')};
 
 let docs=[], curFilter='ALL', editingDoc=null, curScreen='home', prevScreen='home';
-const DEFAULT_API_URL='https://script.google.com/macros/s/AKfycbzywztqC7nq6uwDYnuafaQJad0RScX7jFEmQuvBosMopVfmxM7LJ6JkKx5yaWkEQaa8/exec';
+const DEFAULT_API_URL='https://script.google.com/macros/s/AKfycbyN0SMmuhoX-VPb_EVN_cSaXYFD-GFQzCRurGXJPirMTNMvhE9dtjhp53RKNd_7d48p/exec';
 let storedApiUrl=(localStorage.getItem('petronor_api_url')||'').trim();
+if(storedApiUrl==='https://script.google.com/macros/s/AKfycbzywztqC7nq6uwDYnuafaQJad0RScX7jFEmQuvBosMopVfmxM7LJ6JkKx5yaWkEQaa8/exec'){storedApiUrl='';try{localStorage.setItem('petronor_api_url',DEFAULT_API_URL);}catch(e){}}
 let API_URL=(storedApiUrl&&storedApiUrl.startsWith('https://script.google.com/macros/'))?storedApiUrl:DEFAULT_API_URL;
 try{localStorage.setItem('petronor_api_url',API_URL);}catch(e){}
 document.getElementById('api-url').value=API_URL;
@@ -2277,7 +2278,7 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v8.3',
+    about_ver:'Document Control System — v8.4',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
     c_host: "Hostinger", cs_host: "Work Mail", h_host: "Hostinger",
