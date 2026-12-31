@@ -469,6 +469,13 @@
     @media (min-width: 1360px) {
       .app { max-width: 1280px; }
     }
+
+    /* ============ v6.6 READ-ONLY / OWNER LOCK ============ */
+    .ro-badge{position:absolute;top:7px;inset-inline-end:7px;font-size:11px;line-height:1;background:rgba(15,23,42,.08);padding:3px 5px;border-radius:8px;border:1px solid var(--bd)}
+    .ro-pill{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:99px;border:1px solid var(--bd);background:var(--bsoft);color:var(--p1);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+    .ro-pill.locked{background:#FEF3C7;border-color:#FCD34D;color:#92400E}
+    .ro-pill.unlocked{background:#DCFCE7;border-color:#86EFAC;color:#166534}
+    #pin-inp{text-align:center;font-size:20px;letter-spacing:6px;font-weight:900;padding:10px;direction:ltr}
 </style>
 </head>
 <body>
@@ -530,7 +537,7 @@
           <b data-i18n="c_depts">Departments</b><small data-i18n="cs_depts">الأقسام</small>
         </button>
 
-        <button class="card" type="button" onclick="openModal(null)">
+        <button class="card" type="button" onclick="openModal(null)"><span class="ro-badge" id="ro-add-bdg" style="display:none">🔒</span>
           <div class="ico mx"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
           <b data-i18n="c_add">Add Document</b><small data-i18n="cs_add">إضافة وثيقة</small>
         </button>
@@ -830,6 +837,42 @@
         </div>
       </div>
 
+      <div class="acc" id="acc-owner">
+        <button class="acc-hdr" type="button" onclick="toggleAcc('acc-owner')">
+          <span class="acc-t">👥 <span data-i18n="acc_perm">Sharing &amp; Permissions</span></span>
+          <span class="acc-chev">▼</span>
+        </button>
+        <div class="acc-body" style="display:flex;flex-direction:column;gap:10px">
+          <div class="toggle-row">
+            <div>
+              <b data-i18n="ro_title">Read-Only Mode (This Device)</b>
+              <small id="ro-status-txt" data-i18n="ro_unlocked_desc">Editing enabled</small>
+            </div>
+            <label class="switch"><input type="checkbox" id="ro-switch" onchange="onToggleReadOnlySimple(this)"><i></i></label>
+          </div>
+
+          <div style="border-top:1px dashed var(--bd);padding-top:10px;display:flex;flex-direction:column;gap:7px">
+            <small style="color:var(--p1);font-weight:800" data-i18n="sh_role_h">Send App Link with Permission</small>
+            <input id="sh-user-name" placeholder="User name (e.g. Ahmed)" style="width:100%" oninput="buildRoleShareLink()" />
+            <select id="sh-role-sel" style="width:100%" onchange="buildRoleShareLink()">
+              <option value="viewer" data-i18n="role_viewer">Viewer (Read-Only)</option>
+              <option value="editor" data-i18n="role_editor">Editor (Add &amp; Edit)</option>
+            </select>
+            <input id="sh-link-out" readonly style="direction:ltr;font-size:11px;background:var(--bsoft);width:100%" />
+            <div class="btn-row">
+              <button class="btn" type="button" onclick="copyRoleShareLink()" data-i18n="btn_copy_link">Copy Link</button>
+              <button class="btn wa" type="button" onclick="shareRoleLinkWA()" data-i18n="btn_wa_short">WhatsApp</button>
+            </div>
+          </div>
+
+          <div style="border-top:1px dashed var(--bd);padding-top:10px;display:flex;flex-direction:column;gap:6px">
+            <small style="color:var(--p1);font-weight:800" data-i18n="perm_live_h">Manage Shared Users (Live Change)</small>
+            <div id="perm-users-list" style="display:flex;flex-direction:column;gap:6px"></div>
+            <button class="btn" type="button" onclick="syncPermissionsFromSheet()" data-i18n="btn_sync_perm">↻ Refresh Permissions</button>
+          </div>
+        </div>
+      </div>
+
       <div class="acc" id="acc-themes">
         <button class="acc-hdr" type="button" onclick="toggleAcc('acc-themes')">
           <span class="acc-t">🎨 <span data-i18n="acc_themes">Themes &amp; Appearance</span></span>
@@ -905,7 +948,7 @@
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v6.5</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v6.9</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
         </div>
       </div>
@@ -1222,14 +1265,14 @@
         <form class="fg" style="margin-top:0" onsubmit="submitDoc(event)">
           <input type="hidden" id="f-row" />
           <input type="hidden" id="f-src" />
-          <div><label>Submittal No *</label><input id="f-sub" required placeholder="PNHDP-E-ME-DW-013"></div>
+          <div><label style="display:flex;justify-content:space-between;align-items:center"><span>Submittal No *</span><button type="button" onclick="autoUpdateSubmittalCode(true)" style="border:0;background:none;color:var(--p1);font-size:11px;font-weight:800;cursor:pointer;padding:0" title="Auto Generate">↻ Auto</button></label><input id="f-sub" required placeholder="PNHDP-FPE-PMC-DRF-CL-DEC-001" oninput="subManuallyEdited=true"></div>
           <div><label>T. No.</label><input id="f-tno" placeholder="TR-001"></div>
-          <div class="full"><label data-i18n="f_name_lbl">Document Name *</label><input id="f-name" required></div>
+          <div class="full"><label data-i18n="f_name_lbl">Document Name (Optional)</label><input id="f-name"></div>
           <div><label>Department</label><select id="f-dept"><option>Engineering department</option><option>Menagment department</option><option>procurement</option><option>construction.commissioning pre commissioning</option><option>inspection department</option></select></div>
-          <div><label>Disciplines</label><select id="f-disc"><option>MECHANICAL</option><option>ELECTRICAL</option><option>PIPING</option><option>INSTRUMENTATION & CONTROL</option><option>CATHODIC PROTECTION</option><option>PLOT PLAN</option><option>PROCESS</option><option>CIVIL</option><option>SAFETY</option><option>GENERAL DOCUMENTS</option></select></div>
-          <div><label>Description</label><select id="f-desc"><option>Drawings.</option><option>Procedure Document.</option><option>Specification.</option><option>Data Sheet.</option><option>Report.</option><option>General document</option></select></div>
+          <div><label>Disciplines</label><select id="f-disc" onchange="autoUpdateSubmittalCode()"><option>MECHANICAL</option><option>ELECTRICAL</option><option>PIPING</option><option>INSTRUMENTATION & CONTROL</option><option>CATHODIC PROTECTION</option><option>PLOT PLAN</option><option>PROCESS</option><option>CIVIL</option><option>SAFETY</option><option>GENERAL DOCUMENTS</option></select></div>
+          <div><label>Description</label><select id="f-desc" onchange="autoUpdateSubmittalCode()"><option>DRF – Drawing Submittal Form</option><option>SAR – Start Activity Request</option><option>WIF – Work Inspection Form</option><option>SIF – Site Instruction Form</option><option>MAR – Material Approval Request</option><option>MSR – Material / Design Substitution &amp; Deviation</option><option>FAT – FAT / Site Receiving Inspection Report</option><option>DSF – Document Submittal Form</option><option>Drawings.</option><option>Procedure Document.</option><option>Specification.</option><option>Data Sheet.</option><option>Report.</option><option>General document</option></select></div>
           <div><label>Rev</label><input id="f-rev" value="0"></div>
-          <div><label>Date S</label><input id="f-ds" type="date"></div>
+          <div><label>Date S</label><input id="f-ds" type="date" onchange="autoUpdateSubmittalCode()"></div>
           <div><label>Date R</label><input id="f-dr" type="date"></div>
           <div><label>Status</label><select id="f-st"><option>Approved</option><option>Reviwed</option><option>Approved whith comment</option><option>Revise and resier</option><option>un approve</option></select></div>
           <div><label>Response</label><input id="f-res" data-i18n-ph="ph_res" placeholder="Note / Response"></div>
@@ -1285,6 +1328,8 @@ window.addEventListener('popstate', (ev) => {
     pdfDoc = null;
     return;
   }
+  const pinM = document.getElementById('pin-modal');
+  if (pinM && pinM.classList.contains('open')) { pinM.classList.remove('open'); updateReadOnlyUI(); return; }
   const urlM = document.getElementById('email-url-modal');
   if (urlM && urlM.classList.contains('open')) {
     urlM.classList.remove('open');
@@ -1299,6 +1344,7 @@ function stCls(s){s=String(s||'').toLowerCase();if(s==='approved')return'approve
 function esc(v){return String(v||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 
 function saveApi(){
+  if(!requireOwner()) return;
   const raw=document.getElementById('api-url').value.trim().replace(/^Https:/i,'https:');
   if(!raw){resetApi();return;}
   if(!raw.startsWith('https://script.google.com/macros/')||!raw.includes('/exec')){
@@ -1311,6 +1357,7 @@ function saveApi(){
   toast(t('toast_url_saved'));go('home');syncSheet();
 }
 function resetApi(){
+  if(!requireOwner()) return;
   API_URL=DEFAULT_API_URL;
   document.getElementById('api-url').value=API_URL;
   try{localStorage.setItem('petronor_api_url',API_URL);}catch(e){}
@@ -1450,6 +1497,7 @@ function clearImg(key,id,msg){localStorage.removeItem(key);loadImages();toast(t(
 function openMedia(){renderMedia();go('media')}
 function getMedia(){try{return JSON.parse(localStorage.getItem('dcs_media')||'[]')}catch(e){return[]}}
 function addMedia(){
+  if(!requireOwner()) return;
   const t=document.getElementById('media-title').value.trim();
   const b=document.getElementById('media-body').value.trim();
   if(!t){toast('اكتب عنوان الخبر أولاً');return}
@@ -1466,6 +1514,7 @@ function renderMedia(){
 
 /* Modal Add / Edit */
 function openModal(doc){
+  if(!requireEditor()) return;
   editingDoc=doc||null;
   document.getElementById('m-title').textContent=doc?t('m_edit_title'):t('m_add_title');
   document.getElementById('save-btn').textContent=doc?t('btn_save_edit'):t('btn_save_doc');
@@ -1483,6 +1532,11 @@ function openModal(doc){
   document.getElementById('f-st').value=doc?(doc.status||'Approved'):'Approved';
   document.getElementById('f-res').value=doc?(doc.response||''):'';
   document.getElementById('f-lnk').value=doc?(doc.link||''):'';
+  subManuallyEdited = !!doc;
+  if (!doc){
+    if (!document.getElementById('f-ds').value) document.getElementById('f-ds').value = new Date().toISOString().slice(0,10);
+    document.getElementById('f-sub').value = generateSubmittalCode();
+  }
   const db=document.getElementById('del-btn');if(db)db.style.display=(doc?'block':'none');
   prevScreen=curScreen||'home';go('doc-form');
 }
@@ -1490,6 +1544,7 @@ function closeModal(){editingDoc=null;go(prevScreen==='doc-form'?'home':(prevScr
 
 async function submitDoc(e){
   e.preventDefault();
+  if(!requireEditor()) return;
   if(!API_URL){toast('أضف رابط Apps Script أولاً');go('sheet');closeModal();return}
   const isEdit=!!editingDoc;
   const payload={
@@ -1498,7 +1553,7 @@ async function submitDoc(e){
     source:document.getElementById('f-src').value||'Document Register',
     submittalNo:document.getElementById('f-sub').value.trim(),
     tNo:document.getElementById('f-tno').value.trim(),
-    name:document.getElementById('f-name').value.trim(),
+    name:(document.getElementById('f-name').value.trim() || document.getElementById('f-sub').value.trim()),
     department:document.getElementById('f-dept').value,
     discipline:document.getElementById('f-disc').value,
     description:document.getElementById('f-desc').value,
@@ -1580,11 +1635,12 @@ function openFormEntry(code){
   if(!f) return;
   openModal(null);
   document.getElementById('m-title').textContent = (curLang==='ar'?'تعبئة نموذج: '+(f.ar||f.code):'Fill Form: '+f.code);
-  document.getElementById('f-sub').value = f.prefix || ('PNHDP-FPE-PMC-' + f.code + '-');
   document.getElementById('f-dept').value = f.dept || 'Engineering department';
-  document.getElementById('f-disc').value = f.disc || 'MECHANICAL';
-  document.getElementById('f-desc').value = f.desc || 'General document';
+  document.getElementById('f-disc').value = f.disc || 'CIVIL';
+  document.getElementById('f-desc').value = FORM_TO_DESC[f.code] || f.desc || 'DSF – Document Submittal Form';
   document.getElementById('f-ds').value = new Date().toISOString().slice(0,10);
+  subManuallyEdited = false;
+  document.getElementById('f-sub').value = generateSubmittalCode(f.code);
   document.getElementById('f-st').value = 'Reviwed';
 }
 
@@ -1663,6 +1719,7 @@ async function deleteDocConfirm(doc){
 }
 
 function deleteCurrentDoc(){
+  if(!requireOwner()) return;
   if(!editingDoc) return;
   const target = editingDoc;
   closeModal();
@@ -1809,7 +1866,7 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v6.5',
+    about_ver:'Document Control System — v6.9',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
     c_host: "Hostinger Hub", cs_host: "Work Mail", h_host: "Hostinger Hub",
@@ -1840,6 +1897,32 @@ const I18N = {
     ct_call: "Call", ct_wa: "WhatsApp", ct_mail: "Email", ct_copy: "Copy",
     mail_empty_t: "No synced emails yet", mail_empty_p: "Enable Forwarding in Hostinger → Gmail and add the Emails tab to Apps Script, or open Hostinger directly.",
     toast_copied: "Email copied", toast_saved: "Saved successfully",
+    acc_owner: "Read-Only Mode (Owner Lock)",
+    ro_title: "Read-Only Mode",
+    ro_locked_desc: "Locked: visitors can only view & export",
+    ro_unlocked_desc: "Unlocked: full editing enabled on this device",
+    btn_ro_unlock: "Unlock with PIN",
+    btn_ro_lock: "Lock Read-Only Now",
+    ro_chg_pin_h: "Change Owner PIN (default: 1234)",
+    pin_h: "Owner Unlock (PIN)",
+    pin_p: "Read-Only Mode is active. Enter the Owner PIN to enable adding, editing, and deleting.",
+    btn_unlock: "Unlock",
+    toast_ro_blocked: "Read-Only Mode active — enter Owner PIN to edit",
+    toast_ro_unlocked: "Editing unlocked for Owner",
+    toast_ro_locked: "Read-Only Mode enabled",
+    toast_pin_wrong: "Incorrect PIN",
+    acc_perm: "Sharing & Permissions",
+    perm_live_h: "Manage Shared Users (Live Change)",
+    btn_sync_perm: "↻ Refresh Permissions",
+    sh_role_h: "Send App Link with Permission",
+    role_viewer: "Viewer (Read-Only)",
+    role_editor: "Editor (Add & Edit)",
+    btn_regen: "↻ Key",
+    btn_copy_link: "Copy Link",
+    toast_link_copied: "Permission link copied",
+    toast_editor_ok: "Editor permission enabled",
+    toast_owner_only: "Owner PIN required for this action",
+    sh_role_note: "Editor can add/edit documents without delete or owner settings.",
     h_settings:'Settings', h_depts:'Departments', h_forms:'Forms',
     h_reports:'Reports', h_stamp:'Stamp & Sign', h_sheet:'Sheet Link',
     h_media:'Media Center', h_dev:'Developer', h_alerts:'Alerts', h_dash:'Dashboard',
@@ -1872,7 +1955,7 @@ const I18N = {
     dev_name:'Eng. Mohamed Mustafa Balla', dev_role:'System Developer • Document Control System',
     dev_phone:'Phone Number', dev_email:'Email Address',
     m_add_title:'Add New Document', m_edit_title:'Edit Document',
-    f_name_lbl:'Document Name *', f_lnk_lbl:'Link (Google Drive URL)',
+    f_name_lbl:'Document Name (Optional)', f_lnk_lbl:'Link (Google Drive URL)',
     btn_save_doc:'Save to Google Sheet', btn_save_edit:'Save Changes', saving:'Saving...',
     btn_edit:'Edit', btn_delete:'Delete', btn_preview_pdf:'Preview PDF', btn_close:'✕ Close',
     opt_stamp:'Include Stamp', opt_sign:'Include Signature',
@@ -1946,6 +2029,32 @@ const I18N = {
     ct_call: "اتصال", ct_wa: "واتساب", ct_mail: "إيميل", ct_copy: "نسخ",
     mail_empty_t: "لا توجد إيميلات مزامنة بعد", mail_empty_p: "فعّل التوجيه التلقائي من هوستنجر إلى Gmail وأضف تبويب Emails في Apps Script، أو افتح البريد مباشرة.",
     toast_copied: "تم نسخ البريد", toast_saved: "تم الحفظ بنجاح",
+    acc_owner: "وضع القراءة فقط (قفل المالك)",
+    ro_title: "وضع القراءة فقط",
+    ro_locked_desc: "مقفول: المستخدمون يشاهدون ويصدّرون فقط",
+    ro_unlocked_desc: "مفتوح: التعديل الكامل متاح على هذا الجهاز",
+    btn_ro_unlock: "فتح برمز المالك (PIN)",
+    btn_ro_lock: "قفل وضع القراءة الآن",
+    ro_chg_pin_h: "تغيير رمز المالك (الافتراضي: 1234)",
+    pin_h: "فتح وضع التعديل (رمز المالك)",
+    pin_p: "التطبيق في وضع القراءة فقط. أدخل رمز المالك لتفعيل الإضافة والتعديل والحذف.",
+    btn_unlock: "فتح",
+    toast_ro_blocked: "وضع القراءة فقط مفعّل — أدخل رمز المالك للتعديل",
+    toast_ro_unlocked: "تم فتح وضع التعديل للمالك",
+    toast_ro_locked: "تم تفعيل وضع القراءة فقط",
+    toast_pin_wrong: "الرمز غير صحيح",
+    acc_perm: "الصلاحيات ومشاركة الرابط",
+    perm_live_h: "تغيير صلاحية المستخدمين مباشرة",
+    btn_sync_perm: "↻ تحديث الصلاحيات",
+    sh_role_h: "إرسال رابط التطبيق بصلاحية محددة",
+    role_viewer: "مشاهدة فقط (Read-Only)",
+    role_editor: "تعديل وإضافة (Editor)",
+    btn_regen: "↻ رمز جديد",
+    btn_copy_link: "نسخ الرابط",
+    toast_link_copied: "تم نسخ رابط الصلاحية",
+    toast_editor_ok: "تم تفعيل صلاحية التعديل والإضافة",
+    toast_owner_only: "هذا الإجراء متاح للمالك فقط",
+    sh_role_note: "صلاحية التعديل تسمح بالإضافة والتعديل فقط بدون الحذف أو إعدادات المالك.",
     h_settings:'الإعدادات', h_depts:'الأقسام', h_forms:'النماذج',
     h_reports:'التقارير', h_stamp:'الختم والتوقيع', h_sheet:'ربط الشيت',
     h_media:'المركز الإعلامي', h_dev:'المطور', h_alerts:'الإشعارات', h_dash:'لوحة المؤشرات',
@@ -1978,7 +2087,7 @@ const I18N = {
     dev_name:'مهندس / محمد مصطفى بله', dev_role:'مطور النظام • Document Control System',
     dev_phone:'رقم الهاتف', dev_email:'البريد الإلكتروني',
     m_add_title:'إضافة وثيقة جديدة إلى الشيت', m_edit_title:'تعديل وثيقة',
-    f_name_lbl:'اسم الوثيقة *', f_lnk_lbl:'رابط Google Drive',
+    f_name_lbl:'اسم الوثيقة (اختياري)', f_lnk_lbl:'رابط Google Drive',
     btn_save_doc:'حفظ في قوقل شيت', btn_save_edit:'حفظ التعديلات في الشيت', saving:'جاري الحفظ...',
     btn_edit:'تعديل', btn_delete:'حذف', btn_preview_pdf:'معاينة PDF', btn_close:'✕ إغلاق',
     opt_stamp:'إضافة الختم', opt_sign:'إضافة التوقيع',
@@ -2649,6 +2758,7 @@ function copyText(txt){
   else toast(txt);
 }
 function openContactForm(id){
+  if(!requireEditor()) return;
   editingContactId = id;
   const c = id ? getContacts().find(x=>x.id===id) : null;
   document.getElementById('cf-title').textContent = c ? t('cf_edit') : t('cf_add');
@@ -2687,6 +2797,7 @@ function saveContact(e){
   toast(t('toast_saved'));
 }
 function deleteContact(id){
+  if(!requireOwner()) return;
   if (!confirm(curLang==='ar'?'هل تريد حذف جهة الاتصال؟':'Delete this contact?')) return;
   const list = getContacts().filter(x=>x.id!==id);
   localStorage.setItem('dcs_contacts', JSON.stringify(list));
@@ -2694,7 +2805,425 @@ function deleteContact(id){
   toast(t('toast_removed'));
 }
 
+
+// ============================================================
+// v6.6: READ-ONLY MODE (OWNER LOCK)
+// ============================================================
+function getOwnerPin(){ return localStorage.getItem('dcs_owner_pin') || '1234'; }
+function isReadOnly(){ return localStorage.getItem('dcs_role') === 'viewer'; } // Default: LOCKED (Read-Only ON)
+
+function updateReadOnlyUI(){
+  const ro = isReadOnly();
+  const sw = document.getElementById('ro-switch');
+  if (sw) sw.checked = ro;
+  const st = document.getElementById('ro-status-txt');
+  if (st) st.textContent = ro ? t('ro_locked_desc') : t('ro_unlocked_desc');
+  const bt = document.getElementById('btn-ro-pin');
+  if (bt) bt.textContent = ro ? t('btn_ro_unlock') : t('btn_ro_lock');
+  const bdg = document.getElementById('ro-add-bdg');
+  if (bdg) bdg.style.display = (getUserRole()==='viewer') ? 'inline-block' : 'none';
+  const rl = document.getElementById('cur-role-lbl');
+  if (rl) rl.textContent = getUserRole().toUpperCase();
+}
+
+function requireOwner(){
+  if (!isReadOnly()) return true;
+  toast(t('toast_ro_blocked'));
+  openPinModal();
+  return false;
+}
+
+function onToggleReadOnly(el){
+  if (el.checked){
+    // Locking back is instant
+    localStorage.setItem('dcs_ro_locked', '1');
+    updateReadOnlyUI();
+    toast(t('toast_ro_locked'));
+  } else {
+    // Turning Read-Only OFF requires PIN
+    el.checked = true;
+    openPinModal();
+  }
+}
+
+function toggleOwnerPinModal(){
+  if (isReadOnly()) openPinModal();
+  else {
+    localStorage.setItem('dcs_ro_locked', '1');
+    updateReadOnlyUI();
+    toast(t('toast_ro_locked'));
+  }
+}
+
+function openPinModal(){
+  const inp = document.getElementById('pin-inp');
+  if (inp) inp.value = '';
+  const m = document.getElementById('pin-modal');
+  if (m){
+    m.classList.add('open');
+    try { history.pushState({ dcsModal: 'pin', dcsScreen: curScreen }, '', '#pin'); } catch(e){}
+    setTimeout(() => { if(inp) inp.focus(); }, 120);
+  }
+}
+function closePinModal(){
+  const m = document.getElementById('pin-modal');
+  if (m) m.classList.remove('open');
+  updateReadOnlyUI();
+}
+function submitOwnerPin(){
+  const val = (document.getElementById('pin-inp').value || '').trim();
+  if (val === getOwnerPin()){
+    localStorage.setItem('dcs_ro_locked', '0');
+    closePinModal();
+    toast(t('toast_ro_unlocked'));
+  } else {
+    toast(t('toast_pin_wrong'));
+    document.getElementById('pin-inp').value = '';
+  }
+}
+function changeOwnerPin(){
+  const oldP = (document.getElementById('ro-old-pin').value || '').trim();
+  const newP = (document.getElementById('ro-new-pin').value || '').trim();
+  if (oldP !== getOwnerPin()){ toast(t('toast_pin_wrong')); return; }
+  if (!newP || newP.length < 4){ toast(curLang==='ar'?'أدخل 4 أرقام على الأقل':'Enter at least 4 digits'); return; }
+  localStorage.setItem('dcs_owner_pin', newP);
+  document.getElementById('ro-old-pin').value = '';
+  document.getElementById('ro-new-pin').value = '';
+  toast(t('toast_saved'));
+}
+
+
+// ============================================================
+// v6.7: ROLE-BASED SHARE LINKS (VIEWER / EDITOR / OWNER)
+// ============================================================
+const APP_BASE_URL = 'https://mohmedballa777-collab.github.io/DCD/';
+function getEditorKey(){
+  let k = localStorage.getItem('dcs_editor_key');
+  if (!k){ k = 'ED' + Math.random().toString(36).slice(2,7).toUpperCase(); localStorage.setItem('dcs_editor_key', k); }
+  return k;
+}
+function getUserRole(){
+  if (!isReadOnly()) return 'owner';
+  return localStorage.getItem('dcs_role') === 'editor' ? 'editor' : 'viewer';
+}
+function canEditDocs(){ const r = getUserRole(); return r === 'owner' || r === 'editor'; }
+function requireEditor(){
+  if (canEditDocs()) return true;
+  toast(t('toast_ro_blocked'));
+  openPinModal();
+  return false;
+}
+function applyRoleFromUrl(){
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    const role = (sp.get('role') || '').toLowerCase();
+    const key = (sp.get('k') || '').trim();
+    if (role === 'viewer'){
+      localStorage.setItem('dcs_role', 'viewer');
+      localStorage.setItem('dcs_ro_locked', '1');
+    } else if (role === 'editor' && key && key.length >= 4){
+      localStorage.setItem('dcs_role', 'editor');
+      localStorage.setItem('dcs_editor_key', key);
+      localStorage.setItem('dcs_ro_locked', '1');
+      setTimeout(()=>toast(t('toast_editor_ok')), 900);
+    }
+  } catch(e){}
+}
+function buildRoleShareLink(){
+  const sel = document.getElementById('sh-role-sel');
+  const out = document.getElementById('sh-link-out');
+  if (!sel || !out) return '';
+  const role = sel.value;
+  const base = (location.protocol.startsWith('http') ? (location.origin + location.pathname) : APP_BASE_URL);
+  const url = role === 'editor'
+    ? base + '?role=editor&k=' + encodeURIComponent(getEditorKey())
+    : base + '?role=viewer';
+  out.value = url;
+  return url;
+}
+function regenEditorKey(){
+  if (!requireOwner()) return;
+  const k = 'ED' + Math.random().toString(36).slice(2,7).toUpperCase();
+  localStorage.setItem('dcs_editor_key', k);
+  buildRoleShareLink();
+  toast(t('toast_saved'));
+}
+function copyRoleShareLink(){
+  if (!requireOwner()) return;
+  const url = buildRoleShareLink();
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(()=>toast(t('toast_link_copied'))).catch(()=>toast(url));
+  else toast(url);
+}
+function shareRoleLinkWA(){
+  if (!requireOwner()) return;
+  const url = buildRoleShareLink();
+  const role = document.getElementById('sh-role-sel').value;
+  const msg = role === 'editor'
+    ? (curLang==='ar' ? 'رابط تطبيق Document Control System (صلاحية إضافة وتعديل):\n' : 'Document Control System App (Editor Access — Add & Edit):\n') + url
+    : (curLang==='ar' ? 'رابط تطبيق Document Control System (وضع المشاهدة فقط):\n' : 'Document Control System App (View Only):\n') + url;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+applyRoleFromUrl();
+
+// ============================================================
+// v6.8: NO-PIN ROLE SWITCHING + LIVE REMOTE PERMISSION CONTROL
+// ============================================================
+function getSharedUsers(){
+  try { return JSON.parse(localStorage.getItem('dcs_shared_users') || '[]'); } catch(e){ return []; }
+}
+function saveSharedUsers(list){
+  localStorage.setItem('dcs_shared_users', JSON.stringify(list));
+}
+function slugUser(name){
+  return String(name || 'user').trim().toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g,'_').replace(/^_|_$/g,'') || 'user';
+}
+
+// Override earlier PIN-based guards with clean role checks (zero PIN modal!)
+isReadOnly = function(){
+  return localStorage.getItem('dcs_role') === 'viewer';
+};
+getUserRole = function(){
+  return localStorage.getItem('dcs_role') === 'viewer' ? 'viewer' : 'editor';
+};
+canEditDocs = function(){ return getUserRole() !== 'viewer'; };
+requireOwner = function(){
+  if (!isReadOnly()) return true;
+  toast(curLang==='ar' ? 'هذا الجهاز في وضع القراءة فقط' : 'This device is in Read-Only mode');
+  return false;
+};
+requireEditor = requireOwner;
+openPinModal = function(){ toast(curLang==='ar' ? 'هذا الجهاز في وضع القراءة فقط' : 'This device is in Read-Only mode'); };
+closePinModal = function(){};
+
+function onToggleReadOnlySimple(el){
+  const role = el.checked ? 'viewer' : 'editor';
+  localStorage.setItem('dcs_role', role);
+  localStorage.setItem('dcs_ro_locked', el.checked ? '1' : '0');
+  updateReadOnlyUI();
+  toast(el.checked ? t('toast_ro_locked') : t('toast_ro_unlocked'));
+}
+
+updateReadOnlyUI = function(){
+  const ro = isReadOnly();
+  const sw = document.getElementById('ro-switch');
+  if (sw) sw.checked = ro;
+  const st = document.getElementById('ro-status-txt');
+  if (st) st.textContent = ro ? t('ro_locked_desc') : (curLang==='ar' ? 'مفتوح: الإضافة والتعديل متاحان' : 'Unlocked: Add & Edit enabled');
+  const bdg = document.getElementById('ro-add-bdg');
+  if (bdg) bdg.style.display = ro ? 'inline-block' : 'none';
+};
+
+applyRoleFromUrl = function(){
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    const u = (sp.get('u') || '').trim();
+    const role = (sp.get('role') || '').toLowerCase();
+    if (u) localStorage.setItem('dcs_user_id', u);
+    if (role === 'viewer'){
+      localStorage.setItem('dcs_role', 'viewer');
+      localStorage.setItem('dcs_ro_locked', '1');
+    } else if (role === 'editor'){
+      localStorage.setItem('dcs_role', 'editor');
+      localStorage.setItem('dcs_ro_locked', '0');
+    }
+  } catch(e){}
+};
+
+buildRoleShareLink = function(){
+  const sel = document.getElementById('sh-role-sel');
+  const out = document.getElementById('sh-link-out');
+  const nm = document.getElementById('sh-user-name');
+  if (!sel || !out) return '';
+  const role = sel.value;
+  const nameVal = (nm ? nm.value : '').trim();
+  const base = (location.protocol.startsWith('http') ? (location.origin + location.pathname) : 'https://mohmedballa777-collab.github.io/DCD/');
+  let url = base + '?role=' + encodeURIComponent(role);
+  if (nameVal) url += '&u=' + encodeURIComponent(slugUser(nameVal));
+  out.value = url;
+  return url;
+};
+
+async function pushPermissionToSheet(uid, name, role){
+  try {
+    const q = API_URL + (API_URL.includes('?')?'&':'?') + 'action=setPermission&u=' + encodeURIComponent(uid) + '&name=' + encodeURIComponent(name) + '&role=' + encodeURIComponent(role);
+    await fetch(q);
+  } catch(e){}
+}
+
+function registerCurrentShareUser(){
+  const nm = (document.getElementById('sh-user-name').value || '').trim();
+  const role = document.getElementById('sh-role-sel').value;
+  const name = nm || (curLang==='ar' ? 'مستخدم جديد' : 'New User');
+  const uid = slugUser(name);
+  const list = getSharedUsers();
+  const idx = list.findIndex(x => x.id === uid);
+  if (idx >= 0) { list[idx].role = role; list[idx].name = name; }
+  else list.unshift({ id: uid, name, role });
+  saveSharedUsers(list);
+  renderSharedUsers();
+  pushPermissionToSheet(uid, name, role);
+}
+
+copyRoleShareLink = function(){
+  registerCurrentShareUser();
+  const url = buildRoleShareLink();
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(()=>toast(t('toast_link_copied'))).catch(()=>toast(url));
+  else toast(url);
+};
+
+shareRoleLinkWA = function(){
+  registerCurrentShareUser();
+  const url = buildRoleShareLink();
+  const role = document.getElementById('sh-role-sel').value;
+  const msg = role === 'editor'
+    ? (curLang==='ar' ? 'رابط تطبيق Document Control System (صلاحية تعديل وإضافة):\n' : 'Document Control System App (Edit & Add):\n') + url
+    : (curLang==='ar' ? 'رابط تطبيق Document Control System (وضع المشاهدة فقط):\n' : 'Document Control System App (Read-Only):\n') + url;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+};
+
+function toggleSharedUserRole(uid){
+  const list = getSharedUsers();
+  const item = list.find(x => x.id === uid);
+  if (!item) return;
+  item.role = (item.role === 'editor') ? 'viewer' : 'editor';
+  saveSharedUsers(list);
+  renderSharedUsers();
+  pushPermissionToSheet(item.id, item.name, item.role);
+  toast(curLang==='ar'
+    ? ('تم تغيير صلاحية ' + item.name + ' إلى ' + (item.role==='editor'?'تعديل':'مشاهدة فقط'))
+    : (item.name + ' switched to ' + item.role.toUpperCase()));
+}
+
+function renderSharedUsers(){
+  const box = document.getElementById('perm-users-list');
+  if (!box) return;
+  const list = getSharedUsers();
+  if (!list.length){
+    box.innerHTML = `<small style="color:var(--mut)">${curLang==='ar'?'عند إرسال أي رابط سيظهر اسم المستخدم هنا لتغيير صلاحيته في أي وقت.':'Sent users appear here so you can change their mode anytime.'}</small>`;
+    return;
+  }
+  box.innerHTML = list.map(u => `
+    <div class="lbl-row">
+      <div style="min-width:0;flex:1"><b>${esc(u.name)}</b><div style="font-size:10px;color:var(--mut)">${u.role==='editor'?(curLang==='ar'?'تعديل وإضافة':'Editor'):(curLang==='ar'?'مشاهدة فقط':'Viewer')}</div></div>
+      <button class="btn ${u.role==='editor'?'pri':''}" type="button" style="padding:5px 10px;font-size:11px" onclick="toggleSharedUserRole('${esc(u.id)}')">${u.role==='editor'?(curLang==='ar'?'تحويل لقراءة فقط':'Set Read-Only'):(curLang==='ar'?'السماح بالتعديل':'Allow Edit')}</button>
+    </div>`).join('');
+}
+
+async function syncPermissionsFromSheet(){
+  const myId = localStorage.getItem('dcs_user_id') || '';
+  try {
+    const q = API_URL + (API_URL.includes('?')?'&':'?') + 'action=getPermissions&u=' + encodeURIComponent(myId) + '&t=' + Date.now();
+    const res = await fetch(q);
+    const data = await res.json();
+    if (Array.isArray(data.users) && data.users.length){
+      saveSharedUsers(data.users);
+      renderSharedUsers();
+    }
+    if (myId && data.role && (data.role === 'viewer' || data.role === 'editor')){
+      const changed = (localStorage.getItem('dcs_role') !== data.role);
+      localStorage.setItem('dcs_role', data.role);
+      localStorage.setItem('dcs_ro_locked', data.role === 'viewer' ? '1' : '0');
+      updateReadOnlyUI();
+      if (changed) toast(data.role==='viewer' ? t('toast_ro_locked') : t('toast_ro_unlocked'));
+    }
+  } catch(e){}
+}
+
+// Auto-check live permission whenever user returns to app
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') syncPermissionsFromSheet();
+});
+
+
+// ============================================================
+// v6.9: AUTO SUBMITTAL CODE GENERATOR (PNHDP-FPE-PMC-TYPE-DISC-MON-NNN)
+// ============================================================
+let subManuallyEdited = false;
+const MONTHS_3 = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const DISC_CODES = {
+  'CIVIL': 'CL',
+  'MECHANICAL': 'ME',
+  'ELECTRICAL': 'EL',
+  'PIPING': 'PI',
+  'INSTRUMENTATION & CONTROL': 'IC',
+  'CATHODIC PROTECTION': 'CP',
+  'PLOT PLAN': 'PP',
+  'PROCESS': 'PR',
+  'SAFETY': 'HS',
+  'GENERAL DOCUMENTS': 'GE'
+};
+const FORM_TO_DESC = {
+  'SAR': 'SAR – Start Activity Request',
+  'WIF': 'WIF – Work Inspection Form',
+  'SIF': 'SIF – Site Instruction Form',
+  'MAR': 'MAR – Material Approval Request',
+  'MSR': 'MSR – Material / Design Substitution & Deviation',
+  'DRF': 'DRF – Drawing Submittal Form',
+  'FAT': 'FAT – FAT / Site Receiving Inspection Report',
+  'DSF': 'DSF – Document Submittal Form'
+};
+
+function getDocTypeCode(descVal){
+  const s = String(descVal || '').trim().toUpperCase();
+  const m = s.match(/^(SAR|WIF|SIF|MAR|MSR|DRF|FAT|DSF)\b/);
+  if (m) return m[1];
+  if (s.includes('DRAW')) return 'DRF';
+  return 'DSF';
+}
+
+function getNextSeqForType(typeCode){
+  let maxNum = 0;
+  const rx = new RegExp('-' + typeCode + '-[A-Z0-9]+-[A-Z]{3}-(\\d+)', 'i');
+  const rx2 = new RegExp('\\b' + typeCode + '[-_ ]?(\\d+)', 'i');
+  (docs || []).forEach(d => {
+    const sub = String(d.submittalNo || '');
+    const m1 = sub.match(rx);
+    if (m1){
+      const n = parseInt(m1[1], 10);
+      if (!isNaN(n) && n > maxNum) maxNum = n;
+    } else if (sub.toUpperCase().includes('-' + typeCode + '-')) {
+      const m2 = sub.match(/(\d+)\s*$/);
+      if (m2){
+        const n = parseInt(m2[1], 10);
+        if (!isNaN(n) && n > maxNum) maxNum = n;
+      }
+    }
+  });
+  return String(maxNum + 1).padStart(3, '0');
+}
+
+function generateSubmittalCode(typeOverride){
+  const descEl = document.getElementById('f-desc');
+  const discEl = document.getElementById('f-disc');
+  const dsEl = document.getElementById('f-ds');
+  const typeCode = (typeOverride || getDocTypeCode(descEl ? descEl.value : 'DRF')).toUpperCase();
+  const discKey = String(discEl ? discEl.value : 'CIVIL').toUpperCase();
+  const discCode = DISC_CODES[discKey] || 'GE';
+  let mon = MONTHS_3[new Date().getMonth()];
+  if (dsEl && dsEl.value){
+    const parts = dsEl.value.split('-');
+    const mi = parseInt(parts[1], 10) - 1;
+    if (mi >= 0 && mi <= 11) mon = MONTHS_3[mi];
+  }
+  const seq = getNextSeqForType(typeCode);
+  return 'PNHDP-FPE-PMC-' + typeCode + '-' + discCode + '-' + mon + '-' + seq;
+}
+
+function autoUpdateSubmittalCode(force, typeOverride){
+  if (editingDoc && !force) return;
+  if (subManuallyEdited && !force) return;
+  const subEl = document.getElementById('f-sub');
+  if (!subEl) return;
+  subEl.value = generateSubmittalCode(typeOverride);
+  if (force) subManuallyEdited = false;
+}
+
 applyLang(localStorage.getItem('dcs_lang') || 'en');
+renderSharedUsers();
+syncPermissionsFromSheet();
+buildRoleShareLink();
+updateReadOnlyUI();
 updateHostingerBadges();
 updateDirBadge();
 applyTheme(localStorage.getItem('dcs_theme') || 'fb');
