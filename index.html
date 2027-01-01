@@ -1035,14 +1035,11 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
   <section id="s-official-forms" class="screen">
     <header class="subh">
       <button class="pill" onclick="go('home')" data-i18n="btn_back">← Back</button>
-      <h2 data-i18n="ah_official">Official Forms (New)</h2>
+      <h2 data-i18n="ah_official">Official Forms</h2>
     </header>
     <div class="scroll">
       <div class="grid" id="of-cards-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"></div>
-      <div class="panel" id="of-saved-panel" style="margin-top:12px;display:none">
-        <div style="font-size:12px;font-weight:800;color:var(--b2);margin-bottom:8px" data-i18n="of_saved_t">Saved Official Drafts (Local)</div>
-        <div id="of-saved-list"></div>
-      </div>
+
     </div>
   </section>
 
@@ -1867,7 +1864,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
   
 
 <script>
-const APP_VERSION = '9.4';
+const APP_VERSION = '9.5';
 setTimeout(function(){ var sp=document.getElementById('splash'); if(sp){ sp.classList.add('hide'); sp.style.display='none'; } }, 2800);
 
 let _swReloading = false;
@@ -2536,7 +2533,7 @@ const I18N = {
     fs_all:'All File Sources', fs_manual:'Manual Uploads', fs_manual_s:'From App',
     fs_auto:'Drive Auto-Linked', fs_auto_s:'From Drive Folder', fs_none:'No File Attached',
     fs_um:'Unmatched Drive Files', fs_um_s:'Scan Drive vs Register', btn_um_scan:'↻ Scan', um_tap_scan:'Tap ↻ Scan to compare Drive folder with Sheet', ph_um_search:'Search unmatched file name...',
-    ah_classic:'Classic Entry (Current)', ah_classic_s:'Quick Register Form', ah_official:'Official Forms (New)', ah_official_s:'Exact A4 + Signatures', ah_note_t:'Side-by-Side Comparison', ah_note:'Both cards work safely without affecting your existing Register, Drawings, Drive sync, or Reports.', of_saved_t:'Saved Official Forms (This Device)', of_btn_pdf:'👁 Preview / Print PDF', of_btn_save:'☁️ Save & Upload PDF', of_btn_clear:'↺ Reset', of_btn_print:'🖨 Print / PDF', btn_close:'✕ Close',
+    ah_classic:'Classic Entry (Current)', ah_classic_s:'Quick Register Form', ah_official:'Official Forms', ah_official_s:'Exact A4 + Signatures', ah_note_t:'Side-by-Side Comparison', ah_note:'Both cards work safely without affecting your existing Register, Drawings, Drive sync, or Reports.', of_saved_t:'Saved Official Forms (This Device)', of_btn_pdf:'👁 Preview / Print PDF', of_btn_save:'☁️ Save & Upload PDF', of_btn_clear:'↺ Reset', of_btn_print:'🖨 Print / PDF', btn_close:'✕ Close',
     acc_my_sig:'My Name & Signature', ms_name_l:'Full Name', ph_ms_name:'e.g. Eng. Mohamed Mustafa', ms_party_l:'Party', ms_role_l:'Role', ms_pad_l:'Draw Signature Below (finger / mouse)', ms_btn_clear:'↺ Clear', ms_btn_upload:'Upload Image', ms_btn_save:'💾 Save Signature', ms_saved_lbl:'✓ Saved Signature Preview',
     rf_status:'Status', rf_disc:'Discipline', rf_from:'From Date', rf_to:'To Date',
     rc_status_dist:'Status Distribution', rc_disc_break:'By Discipline',
@@ -2721,7 +2718,7 @@ const I18N = {
     fs_all:'كل المصادر', fs_manual:'المرفوعة يدوياً', fs_manual_s:'من التطبيق',
     fs_auto:'المربوطة من Drive', fs_auto_s:'من مجلد Drive', fs_none:'بدون ملف مرفوع',
     fs_um:'ملفات غير مطابقة', fs_um_s:'كشف ملفات Drive الناقصة', btn_um_scan:'↻ فحص الآن', um_tap_scan:'اضغط ↻ فحص الآن لمقارنة مجلد Drive مع الشيت', ph_um_search:'ابحث باسم الملف غير المطابق...',
-    ah_classic:'الإدخال الحالي', ah_classic_s:'النموذج السريع القديم', ah_official:'النماذج الرسمية (الجديد)', ah_official_s:'8 نماذج مطابقة للأصل + توقيعات', ah_note_t:'مقارنة آمنة جنباً إلى جنب', ah_note:'البطاقتان تعملان بأمان بدون أي تأثير على السجل أو الرسومات أو ربط Drive أو التقارير.', of_saved_t:'النماذج الرسمية المحفوظة (هذا الجهاز)', of_btn_pdf:'👁 معاينة / طباعة PDF', of_btn_save:'☁️ حفظ ورفع PDF إلى Drive', of_btn_clear:'↺ تفريغ', of_btn_print:'🖨 طباعة / PDF', btn_close:'✕ إغلاق',
+    ah_classic:'الإدخال الحالي', ah_classic_s:'النموذج السريع القديم', ah_official:'النماذج الرسمية', ah_official_s:'8 نماذج مطابقة للأصل + توقيعات', ah_note_t:'مقارنة آمنة جنباً إلى جنب', ah_note:'البطاقتان تعملان بأمان بدون أي تأثير على السجل أو الرسومات أو ربط Drive أو التقارير.', of_saved_t:'النماذج الرسمية المحفوظة (هذا الجهاز)', of_btn_pdf:'👁 معاينة / طباعة PDF', of_btn_save:'☁️ حفظ ورفع PDF إلى Drive', of_btn_clear:'↺ تفريغ', of_btn_print:'🖨 طباعة / PDF', btn_close:'✕ إغلاق',
     acc_my_sig:'بياناتي وتوقيعي', ms_name_l:'الاسم الكامل', ph_ms_name:'مثال: م. محمد مصطفى', ms_party_l:'الجهة', ms_role_l:'المنصب', ms_pad_l:'ارسم توقيعك بالأسفل (بالإصبع أو الماوس)', ms_btn_clear:'↺ مسح', ms_btn_upload:'رفع صورة توقيع', ms_btn_save:'💾 حفظ التوقيع', ms_saved_lbl:'✓ معاينة التوقيع المحفوظ',
     rf_status:'الحالة', rf_disc:'التخصص', rf_from:'من تاريخ', rf_to:'إلى تاريخ',
     rc_status_dist:'توزيع الحالات', rc_disc_break:'حسب التخصص',
@@ -5303,7 +5300,6 @@ function openOfficialForms(){
       </button>`;
     }).join('');
   }
-  renderOfficialSavedList();
   go('official-forms');
 }
 
@@ -5992,8 +5988,12 @@ async function saveOfficialForm(){
       body: JSON.stringify(payload)
     });
     if (!sr.ok) throw new Error('HTTP ' + sr.status);
+    const sRaw = await sr.text();
+    let sj = null;
+    try { sj = JSON.parse(sRaw); } catch(eSJ){ throw new Error('Non-JSON response from Sheet API'); }
+    if (!sj || !sj.ok) throw new Error((sj && sj.error) || 'Sheet returned ok:false');
     sheetOk = true;
-    if (typeof syncSheet === 'function') syncSheet();
+    if (typeof syncSheet === 'function') await syncSheet();
   } catch (eSh) {
     sheetErr = String((eSh && eSh.message) || eSh || 'Network error');
   }
