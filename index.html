@@ -1056,7 +1056,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
       <div id="of-fill-body"></div>
       <div class="of-actions">
         <button type="button" class="of-btn-pdf" onclick="previewOfficialPdf()" data-i18n="of_btn_pdf">👁 Preview / Print PDF</button>
-        <button type="button" class="of-btn-save" id="of-btn-save" onclick="saveOfficialForm()" data-i18n="of_btn_save">💾 Save to Sheet</button>
+        <button type="button" class="of-btn-save" id="of-btn-save" onclick="saveOfficialForm()" data-i18n="of_btn_save">☁️ Save &amp; Upload PDF</button>
         <button type="button" class="of-btn-clr" onclick="clearOfficialForm()" data-i18n="of_btn_clear">↺ Reset</button>
       </div>
     </div>
@@ -1330,23 +1330,6 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
             <button class="btn pri" type="button" onclick="saveApi()" data-i18n="btn_save_sync">Save &amp; Sync</button>
             <button class="btn" type="button" onclick="resetApi()" data-i18n="btn_official_url">Official Link</button>
           </div>
-        </div>
-      </div>
-
-      <div class="acc" id="acc-stamp">
-        <button class="acc-hdr" type="button" onclick="toggleAcc('acc-stamp')">
-          <span class="acc-t">✍️ <span data-i18n="acc_stamp">Stamp &amp; Sign</span></span>
-          <span class="acc-chev">▼</span>
-        </button>
-        <div class="acc-body">
-          <p><b data-i18n="stamp_h">Document Control Stamp</b></p>
-          <div class="img-box" id="stamp-preview"><span style="font-size:11px;color:var(--mut)" data-i18n="stamp_empty">No stamp image selected</span></div>
-          <input type="file" accept="image/*" onchange="saveImg(event,'dcs_stamp','stamp-preview')" style="margin:6px 0" />
-          <div class="btn-row" style="margin-bottom:10px"><button class="btn" type="button" onclick="clearImg('dcs_stamp','stamp-preview',t('stamp_empty'))" data-i18n="btn_rm_stamp">Remove Stamp</button></div>
-          <p><b data-i18n="sign_h">Electronic Signature</b></p>
-          <div class="img-box" id="sign-preview"><span style="font-size:11px;color:var(--mut)" data-i18n="sign_empty">No signature image selected</span></div>
-          <input type="file" accept="image/*" onchange="saveImg(event,'dcs_sign','sign-preview')" style="margin:6px 0" />
-          <div class="btn-row"><button class="btn" type="button" onclick="clearImg('dcs_sign','sign-preview',t('sign_empty'))" data-i18n="btn_rm_sign">Remove Signature</button></div>
         </div>
       </div>
 
@@ -1883,7 +1866,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
   
 
 <script>
-const APP_VERSION = '9.1';
+const APP_VERSION = '9.2';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -2548,7 +2531,7 @@ const I18N = {
     fs_all:'All File Sources', fs_manual:'Manual Uploads', fs_manual_s:'From App',
     fs_auto:'Drive Auto-Linked', fs_auto_s:'From Drive Folder', fs_none:'No File Attached',
     fs_um:'Unmatched Drive Files', fs_um_s:'Scan Drive vs Register', btn_um_scan:'↻ Scan', um_tap_scan:'Tap ↻ Scan to compare Drive folder with Sheet', ph_um_search:'Search unmatched file name...',
-    ah_classic:'Classic Entry (Current)', ah_classic_s:'Quick Register Form', ah_official:'Official Forms (New)', ah_official_s:'Exact A4 + Signatures', ah_note_t:'Side-by-Side Comparison', ah_note:'Both cards work safely without affecting your existing Register, Drawings, Drive sync, or Reports.', of_saved_t:'Saved Official Forms (This Device)', of_btn_pdf:'👁 Preview / Print PDF', of_btn_save:'💾 Save to Sheet', of_btn_clear:'↺ Reset', of_btn_print:'🖨 Print / PDF', btn_close:'✕ Close',
+    ah_classic:'Classic Entry (Current)', ah_classic_s:'Quick Register Form', ah_official:'Official Forms (New)', ah_official_s:'Exact A4 + Signatures', ah_note_t:'Side-by-Side Comparison', ah_note:'Both cards work safely without affecting your existing Register, Drawings, Drive sync, or Reports.', of_saved_t:'Saved Official Forms (This Device)', of_btn_pdf:'👁 Preview / Print PDF', of_btn_save:'☁️ Save & Upload PDF', of_btn_clear:'↺ Reset', of_btn_print:'🖨 Print / PDF', btn_close:'✕ Close',
     acc_my_sig:'My Name & Signature', ms_name_l:'Full Name', ph_ms_name:'e.g. Eng. Mohamed Mustafa', ms_party_l:'Party', ms_role_l:'Role', ms_pad_l:'Draw Signature Below (finger / mouse)', ms_btn_clear:'↺ Clear', ms_btn_upload:'Upload Image', ms_btn_save:'💾 Save Signature', ms_saved_lbl:'✓ Saved Signature Preview',
     rf_status:'Status', rf_disc:'Discipline', rf_from:'From Date', rf_to:'To Date',
     rc_status_dist:'Status Distribution', rc_disc_break:'By Discipline',
@@ -2733,7 +2716,7 @@ const I18N = {
     fs_all:'كل المصادر', fs_manual:'المرفوعة يدوياً', fs_manual_s:'من التطبيق',
     fs_auto:'المربوطة من Drive', fs_auto_s:'من مجلد Drive', fs_none:'بدون ملف مرفوع',
     fs_um:'ملفات غير مطابقة', fs_um_s:'كشف ملفات Drive الناقصة', btn_um_scan:'↻ فحص الآن', um_tap_scan:'اضغط ↻ فحص الآن لمقارنة مجلد Drive مع الشيت', ph_um_search:'ابحث باسم الملف غير المطابق...',
-    ah_classic:'الإدخال الحالي', ah_classic_s:'النموذج السريع القديم', ah_official:'النماذج الرسمية (الجديد)', ah_official_s:'8 نماذج مطابقة للأصل + توقيعات', ah_note_t:'مقارنة آمنة جنباً إلى جنب', ah_note:'البطاقتان تعملان بأمان بدون أي تأثير على السجل أو الرسومات أو ربط Drive أو التقارير.', of_saved_t:'النماذج الرسمية المحفوظة (هذا الجهاز)', of_btn_pdf:'👁 معاينة / طباعة PDF', of_btn_save:'💾 حفظ في الشيت', of_btn_clear:'↺ تفريغ', of_btn_print:'🖨 طباعة / PDF', btn_close:'✕ إغلاق',
+    ah_classic:'الإدخال الحالي', ah_classic_s:'النموذج السريع القديم', ah_official:'النماذج الرسمية (الجديد)', ah_official_s:'8 نماذج مطابقة للأصل + توقيعات', ah_note_t:'مقارنة آمنة جنباً إلى جنب', ah_note:'البطاقتان تعملان بأمان بدون أي تأثير على السجل أو الرسومات أو ربط Drive أو التقارير.', of_saved_t:'النماذج الرسمية المحفوظة (هذا الجهاز)', of_btn_pdf:'👁 معاينة / طباعة PDF', of_btn_save:'☁️ حفظ ورفع PDF إلى Drive', of_btn_clear:'↺ تفريغ', of_btn_print:'🖨 طباعة / PDF', btn_close:'✕ إغلاق',
     acc_my_sig:'بياناتي وتوقيعي', ms_name_l:'الاسم الكامل', ph_ms_name:'مثال: م. محمد مصطفى', ms_party_l:'الجهة', ms_role_l:'المنصب', ms_pad_l:'ارسم توقيعك بالأسفل (بالإصبع أو الماوس)', ms_btn_clear:'↺ مسح', ms_btn_upload:'رفع صورة توقيع', ms_btn_save:'💾 حفظ التوقيع', ms_saved_lbl:'✓ معاينة التوقيع المحفوظ',
     rf_status:'الحالة', rf_disc:'التخصص', rf_from:'من تاريخ', rf_to:'إلى تاريخ',
     rc_status_dist:'توزيع الحالات', rc_disc_break:'حسب التخصص',
@@ -5878,46 +5861,102 @@ function printOfficialPdf(){
   setTimeout(()=>document.body.classList.remove('of-printing'), 400);
 }
 
+function buildOfficialPdfDocumentHtml(){
+  const body = buildOfficialPdfHtml();
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    @page{size:A4 portrait;margin:6mm}
+    *{box-sizing:border-box}
+    body{font-family:Calibri,Arial,Helvetica,sans-serif;font-size:10px;color:#000;background:#fff;margin:0;padding:0;direction:ltr;text-align:left}
+    .of-page{width:100%;padding:6px 8px;page-break-after:always}
+    .of-page:last-child{page-break-after:auto}
+    table{width:100%;border-collapse:collapse;margin-bottom:4px}
+    th,td{border:1px solid #111;padding:3.5px 6px;vertical-align:middle;font-size:9.5px}
+    .op-hdr td{text-align:center;padding:4px}
+    .op-hdr img{height:42px;width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto}
+    .op-ltag{font-size:7px;font-weight:bold;margin-top:2px}
+    .op-sec-bar{background:#BFDBFE;color:#000;font-weight:bold;font-size:9.5px;padding:3px 6px;border:1px solid #111;border-bottom:0;margin-top:5px}
+    .op-sec-bar.center{text-align:center}
+    .op-lbl{background:#EFF6FF;font-weight:bold;width:27%}
+    .op-th{background:#DBEAFE;font-weight:bold;text-align:center}
+    .op-chk{font-size:11px;font-weight:bold;margin-right:3px}
+    .op-box{border:1px solid #111;padding:5px 7px;min-height:42px;margin-bottom:4px;white-space:pre-wrap}
+    .op-ftr{margin-top:10px;border:1.5px solid #111}
+    .op-ftr td{font-weight:bold;font-size:9px;padding:4px 7px}
+    .of-sig-img{max-height:34px;max-width:125px;width:auto;height:auto;object-fit:contain;vertical-align:middle}
+  </style></head><body>${body}</body></html>`;
+}
+
 async function saveOfficialForm(){
   if (!requireEditor()) return;
   const d = _ofData;
   const def = OF_DEFS.find(x => x.code === _ofCurCode) || OF_DEFS[0];
   const title = d.docTitle || d.itemName || d.activity || d.subject || d.specItem || d.no || def.title;
+  const subNo = (d.no || ofDefaultNo(_ofCurCode)).trim();
 
-  // Save full form JSON locally so every detail & signature stays reopenable anytime
+  // 1. Save full form JSON locally so every detail & signature stays reopenable anytime
   const saved = getOfficialSaved();
-  const existingIdx = saved.findIndex(x => x.code === _ofCurCode && x.no === d.no);
-  const entry = { code:_ofCurCode, no:d.no, title:title, date:d.date||ofToday(), data:JSON.parse(JSON.stringify(d)) };
+  const existingIdx = saved.findIndex(x => x.code === _ofCurCode && x.no === subNo);
+  const entry = { code:_ofCurCode, no:subNo, title:title, date:d.date||ofToday(), data:JSON.parse(JSON.stringify(d)) };
   if (existingIdx >= 0) saved[existingIdx] = entry;
   else saved.unshift(entry);
   localStorage.setItem('dcs_official_drafts', JSON.stringify(saved.slice(0, 50)));
 
-  // Save summary row into existing Google Sheet without altering any column or breaking older views
-  const payload = {
-    action: 'add',
-    submittalNo: d.no || ofDefaultNo(_ofCurCode),
-    name: title,
-    department: 'official forms',
-    discipline: String(d.discipline || d.pmcDisc || 'Civil').replace(/\.$/, ''),
-    description: def.code + ' – ' + def.en,
-    rev: String(d.revNo || '0'),
-    dateS: d.date || ofToday(),
-    dateR: '',
-    response: d.comments || d.remarks || d.dispRemarks || '',
-    status: String(d.reviewResult || d.marDecision || d.disposition || 'Reviwed').replace(/\.$/, '').split('—')[0].trim(),
-    link: ''
-  };
   const btn = document.getElementById('of-btn-save');
-  if (btn){ btn.disabled = true; btn.textContent = curLang==='ar'?'جاري الحفظ...':'Saving...'; }
+  const api = (localStorage.getItem('petronor_api_url') || API_URL || '').trim();
+  const folder = (typeof getDsFolder === 'function' ? getDsFolder() : '') || (localStorage.getItem('dcs_drive_folder') || 'DCS - Al-Hudi Depot Project');
+  let pdfUrl = '';
+  let pdfPath = '';
+
   try {
-    const api = (localStorage.getItem('petronor_api_url') || API_URL || '').trim();
+    // 2. Generate REAL PDF inside Google Drive organized by form type (Official Forms / <code>)
+    if (btn){ btn.disabled = true; btn.textContent = curLang==='ar'?'⏳ جاري توليد ورفع PDF...':'⏳ Creating & uploading PDF...'; }
+    const safeTitle = String(title || '').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 60);
+    const pdfPayload = {
+      action: 'uploadOfficialPdf',
+      folder: folder,
+      formCode: def.code,
+      fileName: subNo + (safeTitle ? (' (' + safeTitle + ')') : '') + '.pdf',
+      html: buildOfficialPdfDocumentHtml()
+    };
+    const pr = await fetch(api, { method:'POST', body: JSON.stringify(pdfPayload) });
+    const pj = await pr.json();
+    if (pj && pj.ok && pj.url){
+      pdfUrl = pj.url;
+      pdfPath = pj.path || (folder + ' / Official Forms / ' + def.code);
+    }
+
+    // 3. Register summary row in Google Sheet with the direct Drive PDF download link!
+    if (btn){ btn.textContent = curLang==='ar'?'⏳ جاري الحفظ في السجل...':'⏳ Saving to Sheet...'; }
+    const payload = {
+      action: 'add',
+      submittalNo: subNo,
+      name: title,
+      department: 'official forms',
+      discipline: String(d.discipline || d.pmcDisc || 'Civil').replace(/\.$/, ''),
+      description: def.code + ' – ' + def.en,
+      rev: String(d.revNo || '0'),
+      dateS: d.date || ofToday(),
+      dateR: '',
+      response: d.comments || d.remarks || d.dispRemarks || '',
+      status: String(d.reviewResult || d.marDecision || d.disposition || 'Reviwed').replace(/\.$/, '').split('—')[0].trim(),
+      link: pdfUrl
+    };
     await fetch(api, { method:'POST', body: JSON.stringify(payload) });
-    toast(curLang==='ar' ? '✓ تم حفظ النموذج محلياً وفي السجل' : '✓ Form saved locally & to Sheet');
+
+    if (pdfUrl){
+      toast(curLang==='ar'
+        ? ('✓ تم رفع PDF إلى ' + pdfPath + ' وتسجيله في السجل')
+        : ('✓ PDF uploaded to ' + pdfPath + ' & saved to Sheet'));
+    } else {
+      toast(curLang==='ar'
+        ? '✓ تم الحفظ في السجل (حدّث Apps Script إلى Code_v9_2.gs لرفع PDF تلقائياً)'
+        : '✓ Saved to Sheet (update Apps Script to Code_v9_2.gs for auto PDF upload)');
+    }
     if (typeof syncSheet === 'function') syncSheet();
   } catch(e) {
-    toast(curLang==='ar' ? '✓ حُفظ محلياً (تعذّر الوصول للشيت)' : '✓ Saved locally (Sheet unreachable)');
+    toast(curLang==='ar' ? '✓ حُفظ محلياً (تعذّر الوصول للشيت/Drive)' : '✓ Saved locally (Sheet/Drive unreachable)');
   } finally {
-    if (btn){ btn.disabled = false; btn.textContent = curLang==='ar'?'💾 حفظ في الشيت':'💾 Save to Sheet'; }
+    if (btn){ btn.disabled = false; btn.textContent = curLang==='ar'?'☁️ حفظ ورفع PDF إلى Drive':'☁️ Save & Upload PDF'; }
   }
 }
 
