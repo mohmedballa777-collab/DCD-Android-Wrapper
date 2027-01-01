@@ -4608,8 +4608,19 @@ function downloadDocUrl(url, fallbackName){
     return;
   }
   let dlUrl = String(url).trim();
-  const gd = dlUrl.match(/drive\.google\.com\/file\/d\/([^/?]+)/);
-  if (gd) dlUrl = 'https://drive.google.com/uc?export=download&id=' + gd[1];
+  if (!/^https?:\/\//i.test(dlUrl) && !/^[a-zA-Z0-9_-]{20,}$/.test(dlUrl)){
+    if (dlUrl.includes('drive.google.com')) dlUrl = 'https://' + dlUrl.replace(/^\/+/, '');
+    else {
+      toast(curLang==='ar' ? 'رابط الملف غير صالح' : 'Invalid file URL');
+      return;
+    }
+  }
+  const gdId = (dlUrl.match(/drive\.google\.com\/file\/d\/([^/?#&]+)/i)
+             || dlUrl.match(/[?&]id=([^&#]+)/i)
+             || (dlUrl.match(/^([a-zA-Z0-9_-]{25,})$/) || []))[1];
+  if (gdId && (/drive\.google\.com/i.test(dlUrl) || /^[a-zA-Z0-9_-]{25,}$/.test(dlUrl))){
+    dlUrl = 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(gdId) + '&export=download&confirm=t';
+  }
   const a = document.createElement('a');
   a.href = dlUrl;
   a.target = '_blank';
