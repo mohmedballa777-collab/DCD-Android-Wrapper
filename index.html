@@ -707,15 +707,26 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
     .of-page .op-box{border:1px solid #111;padding:5px 7px;min-height:42px;margin-bottom:4px;white-space:pre-wrap}
     .of-page .op-ftr{margin-top:10px;border:1.5px solid #111}
     .of-page .op-ftr td{font-weight:700;font-size:9.5px;padding:4px 7px}
+    .of-page, .of-page *{
+      -webkit-print-color-adjust:exact !important;
+      print-color-adjust:exact !important;
+      color-adjust:exact !important;
+    }
+    .of-sig-img{max-height:36px;max-width:130px;width:auto;height:auto;object-fit:contain;display:inline-block;vertical-align:middle}
+    .of-sig-pad{width:100%;height:140px;background:#fff;border:1.5px dashed #64748b;border-radius:10px;touch-action:none;cursor:crosshair;display:block}
+    .of-sig-preview{min-height:40px;border:1px dashed #cbd5e1;border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;margin-top:4px;padding:2px}
+    .of-sig-preview img{max-height:38px;max-width:100%;object-fit:contain}
+    .of-sig-mini-btn{margin-top:4px;width:100%;padding:5px 6px;border-radius:7px;border:1px solid #1877F2;background:#EFF6FF;color:#1877F2;font-weight:700;font-size:10.5px;cursor:pointer}
+    @page{size:A4 portrait;margin:6mm}
     @media print{
+      html,body{background:#fff !important;overflow:visible !important;height:auto !important;width:auto !important;padding:0 !important;margin:0 !important}
       body.of-printing .app,
       body.of-printing #pdf-modal,
       body.of-printing .of-pdf-bar{display:none !important}
-      body.of-printing{background:#fff !important;overflow:visible !important;padding:0 !important;margin:0 !important}
-      body.of-printing #of-pdf-overlay{position:static !important;display:block !important;background:#fff !important;padding:0 !important}
-      body.of-printing .of-pdf-scroll{overflow:visible !important;padding:0 !important}
-      body.of-printing .of-page{max-width:100% !important;width:100% !important;box-shadow:none !important;margin:0 !important;padding:8px 10px !important;page-break-after:always}
-      body.of-printing .of-page:last-child{page-break-after:auto}
+      body.of-printing #of-pdf-overlay{position:static !important;inset:auto !important;display:block !important;background:#fff !important;padding:0 !important;margin:0 !important;width:100% !important;height:auto !important;overflow:visible !important}
+      body.of-printing .of-pdf-scroll{overflow:visible !important;padding:0 !important;margin:0 !important;display:block !important;height:auto !important}
+      body.of-printing .of-page{max-width:100% !important;width:100% !important;box-shadow:none !important;margin:0 auto !important;padding:4mm 5mm !important;page-break-after:always;break-after:page}
+      body.of-printing .of-page:last-child{page-break-after:auto;break-after:auto}
     }
 
   </style>
@@ -779,7 +790,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
           <b data-i18n="c_depts">Departments</b><small data-i18n="cs_depts">الأقسام</small>
         </button>
 
-        <button class="card" type="button" onclick="openAddHub()"><span class="ro-badge" id="ro-add-bdg" style="display:none">🔒</span>
+        <button class="card" type="button" onclick="openOfficialForms()"><span class="ro-badge" id="ro-add-bdg" style="display:none">🔒</span>
           <div class="ico mx"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
           <b data-i18n="c_add">Add Document</b><small data-i18n="cs_add">إضافة وثيقة</small>
         </button>
@@ -1023,7 +1034,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
 
   <section id="s-official-forms" class="screen">
     <header class="subh">
-      <button class="pill" onclick="go('add-hub')" data-i18n="btn_back">← Back</button>
+      <button class="pill" onclick="go('home')" data-i18n="btn_back">← Back</button>
       <h2 data-i18n="ah_official">Official Forms (New)</h2>
     </header>
     <div class="scroll">
@@ -1395,6 +1406,48 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
             <button class="btn" type="button" id="btn-ds-undo" onclick="runUndoAutoDriveLinks()" style="color:#DC2626" data-i18n="btn_ds_undo">↩ Undo Auto-Links</button>
           </div>
           <div id="ds-status" style="font-size:11px;font-weight:700;color:var(--sub);margin-top:8px;line-height:1.5"></div>
+        </div>
+      </div>
+
+      <div class="acc" id="acc-my-sig">
+        <button class="acc-hdr" type="button" onclick="toggleAcc('acc-my-sig');initMySigPad();">
+          <span class="acc-t">✍️ <span data-i18n="acc_my_sig">My Name &amp; Signature</span></span>
+          <span class="acc-chev">▼</span>
+        </button>
+        <div class="acc-body">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label style="font-size:11px;font-weight:700;color:var(--mut)" data-i18n="ms_name_l">Full Name</label>
+            <input id="ms-name" type="text" placeholder="Eng. Mohamed Mustafa" data-i18n-ph="ph_ms_name" style="width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--bd,#cbd5e1);background:#fff;color:#0f172a;font:inherit;font-size:12.5px"/>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--mut)" data-i18n="ms_party_l">Party</label>
+                <select id="ms-party" style="width:100%;padding:8px;border-radius:10px;border:1px solid var(--bd,#cbd5e1);background:#fff;color:#0f172a;font-size:12px">
+                  <option value="CONTRACTOR">Contractor (DFECO)</option>
+                  <option value="CONSULTANT">Consultant / PMC (FPE)</option>
+                  <option value="OWNER">Owner / Client (PNFE)</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;color:var(--mut)" data-i18n="ms_role_l">Role</label>
+                <select id="ms-role" style="width:100%;padding:8px;border-radius:10px;border:1px solid var(--bd,#cbd5e1);background:#fff;color:#0f172a;font-size:12px">
+                  <option value="SITE">Site Manager</option>
+                  <option value="CONST">Construction Manager</option>
+                  <option value="PROJ">Project Manager</option>
+                </select>
+              </div>
+            </div>
+            <label style="font-size:11px;font-weight:700;color:var(--mut)" data-i18n="ms_pad_l">Draw Signature Below (finger / mouse)</label>
+            <canvas id="ms-pad" class="of-sig-pad" width="520" height="140"></canvas>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="pill" type="button" onclick="clearMySigPad()" data-i18n="ms_btn_clear">↺ Clear</button>
+              <label class="pill" style="cursor:pointer;margin:0">🖼️ <span data-i18n="ms_btn_upload">Upload Image</span><input type="file" accept="image/*" style="display:none" onchange="uploadMySigFile(event)"/></label>
+              <button class="pill" type="button" style="background:#1877F2;color:#fff;border-color:#1877F2;margin-inline-start:auto" onclick="saveMySigProfile()" data-i18n="ms_btn_save">💾 Save Signature</button>
+            </div>
+            <div id="ms-saved-wrap" style="display:none;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:8px;text-align:center">
+              <div style="font-size:10.5px;color:#059669;font-weight:700;margin-bottom:4px" data-i18n="ms_saved_lbl">✓ Saved Signature Preview</div>
+              <img id="ms-saved-img" src="" alt="Saved Signature" style="max-height:50px;max-width:100%;object-fit:contain"/>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1816,7 +1869,10 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
     </div>
   </section>
 
-  <div id="of-pdf-overlay">
+  <div class="toast" id="toast"></div>
+</div>
+
+<div id="of-pdf-overlay">
     <div class="of-pdf-bar">
       <button class="pill" type="button" onclick="closeOfficialPdf()" data-i18n="btn_close">✕ Close</button>
       <b id="of-pdf-bar-title">Official Form PDF</b>
@@ -1824,11 +1880,10 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
     </div>
     <div class="of-pdf-scroll" id="of-pdf-pages"></div>
   </div>
-  <div class="toast" id="toast"></div>
-</div>
+  
 
 <script>
-const APP_VERSION = '9.0';
+const APP_VERSION = '9.1';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -2494,6 +2549,7 @@ const I18N = {
     fs_auto:'Drive Auto-Linked', fs_auto_s:'From Drive Folder', fs_none:'No File Attached',
     fs_um:'Unmatched Drive Files', fs_um_s:'Scan Drive vs Register', btn_um_scan:'↻ Scan', um_tap_scan:'Tap ↻ Scan to compare Drive folder with Sheet', ph_um_search:'Search unmatched file name...',
     ah_classic:'Classic Entry (Current)', ah_classic_s:'Quick Register Form', ah_official:'Official Forms (New)', ah_official_s:'Exact A4 + Signatures', ah_note_t:'Side-by-Side Comparison', ah_note:'Both cards work safely without affecting your existing Register, Drawings, Drive sync, or Reports.', of_saved_t:'Saved Official Forms (This Device)', of_btn_pdf:'👁 Preview / Print PDF', of_btn_save:'💾 Save to Sheet', of_btn_clear:'↺ Reset', of_btn_print:'🖨 Print / PDF', btn_close:'✕ Close',
+    acc_my_sig:'My Name & Signature', ms_name_l:'Full Name', ph_ms_name:'e.g. Eng. Mohamed Mustafa', ms_party_l:'Party', ms_role_l:'Role', ms_pad_l:'Draw Signature Below (finger / mouse)', ms_btn_clear:'↺ Clear', ms_btn_upload:'Upload Image', ms_btn_save:'💾 Save Signature', ms_saved_lbl:'✓ Saved Signature Preview',
     rf_status:'Status', rf_disc:'Discipline', rf_from:'From Date', rf_to:'To Date',
     rc_status_dist:'Status Distribution', rc_disc_break:'By Discipline',
     btn_pdf_short:'PDF', btn_wa_short:'WhatsApp',
@@ -2678,6 +2734,7 @@ const I18N = {
     fs_auto:'المربوطة من Drive', fs_auto_s:'من مجلد Drive', fs_none:'بدون ملف مرفوع',
     fs_um:'ملفات غير مطابقة', fs_um_s:'كشف ملفات Drive الناقصة', btn_um_scan:'↻ فحص الآن', um_tap_scan:'اضغط ↻ فحص الآن لمقارنة مجلد Drive مع الشيت', ph_um_search:'ابحث باسم الملف غير المطابق...',
     ah_classic:'الإدخال الحالي', ah_classic_s:'النموذج السريع القديم', ah_official:'النماذج الرسمية (الجديد)', ah_official_s:'8 نماذج مطابقة للأصل + توقيعات', ah_note_t:'مقارنة آمنة جنباً إلى جنب', ah_note:'البطاقتان تعملان بأمان بدون أي تأثير على السجل أو الرسومات أو ربط Drive أو التقارير.', of_saved_t:'النماذج الرسمية المحفوظة (هذا الجهاز)', of_btn_pdf:'👁 معاينة / طباعة PDF', of_btn_save:'💾 حفظ في الشيت', of_btn_clear:'↺ تفريغ', of_btn_print:'🖨 طباعة / PDF', btn_close:'✕ إغلاق',
+    acc_my_sig:'بياناتي وتوقيعي', ms_name_l:'الاسم الكامل', ph_ms_name:'مثال: م. محمد مصطفى', ms_party_l:'الجهة', ms_role_l:'المنصب', ms_pad_l:'ارسم توقيعك بالأسفل (بالإصبع أو الماوس)', ms_btn_clear:'↺ مسح', ms_btn_upload:'رفع صورة توقيع', ms_btn_save:'💾 حفظ التوقيع', ms_saved_lbl:'✓ معاينة التوقيع المحفوظ',
     rf_status:'الحالة', rf_disc:'التخصص', rf_from:'من تاريخ', rf_to:'إلى تاريخ',
     rc_status_dist:'توزيع الحالات', rc_disc_break:'حسب التخصص',
     btn_pdf_short:'PDF', btn_wa_short:'واتساب',
@@ -5390,6 +5447,7 @@ function ofBlankData(code){
 function openOfficialForm(code){
   _ofCurCode = code;
   _ofData = ofBlankData(code);
+  ofAutoFillMyProfile(code);
   renderOfficialFill();
   go('official-fill');
 }
@@ -5429,8 +5487,29 @@ function ofChecks(lbl, k, opts){
   const arr = Array.isArray(_ofData[k]) ? _ofData[k] : [];
   return `<div class="of-field full"><label>${lbl}</label><div class="of-checks">${opts.map(o=>`<label class="of-chk"><input type="checkbox"${arr.includes(o)?' checked':''} onchange="ofToggleArr('${k}','${o.replace(/'/g,"\\'")}',this.checked)"/> ${esc(o)}</label>`).join('')}</div></div>`;
 }
+function ofSigImgOrTxt(val){
+  const s = String(val || '').trim();
+  if (!s) return '';
+  if (s.startsWith('data:image/')) return `<img class="of-sig-img" src="${s}" alt="Sig"/>`;
+  return esc(s);
+}
+function ofSigBoxHtml(title, nk, sk, dk){
+  const sval = String(_ofData[sk] || '').trim();
+  const prev = sval.startsWith('data:image/')
+    ? `<img src="${sval}" alt="Sig"/>`
+    : `<span style="font-size:10px;color:#94a3b8">${sval?esc(sval):(curLang==='ar'?'بدون توقيع':'No signature')}</span>`;
+  return `<div class="of-sig-box"><b>${title}</b>`
+    + `<input placeholder="${curLang==='ar'?'الاسم':'Name'}" value="${esc(_ofData[nk]||'')}" oninput="ofSet('${nk}',this.value)"/>`
+    + `<div class="of-sig-preview">${prev}</div>`
+    + `<div style="display:flex;gap:4px">`
+    + `<button type="button" class="of-sig-mini-btn" onclick="ofApplyMySig('${nk}','${sk}','${dk||''}')">✍️ ${curLang==='ar'?'ضع توقيعي':'Sign'}</button>`
+    + (sval ? `<button type="button" class="of-sig-mini-btn" style="width:32px;color:#DC2626;border-color:#FCA5A5;background:#FEF2F2" onclick="ofClearSig('${sk}')">✕</button>` : '')
+    + `</div>`
+    + (dk ? `<input type="date" value="${esc(_ofData[dk]||'')}" oninput="ofSet('${dk}',this.value)"/>` : '')
+    + `</div>`;
+}
 function ofSig3x2(){
-  const b = (title, nk, sk) => `<div class="of-sig-box"><b>${title}</b><input placeholder="Name" value="${esc(_ofData[nk]||'')}" oninput="ofSet('${nk}',this.value)"/><input placeholder="Signature" value="${esc(_ofData[sk]||'')}" oninput="ofSet('${sk}',this.value)"/></div>`;
+  const b = (title, nk, sk) => ofSigBoxHtml(title, nk, sk, '');
   return `<div class="of-sec"><div class="of-sec-t">✍️ Contractor Confirmation</div><div class="of-sig-grid">${b('Site Manager','cSiteN','cSiteS')}${b('Construction Manager','cConN','cConS')}${b('Project Manager','cProjN','cProjS')}</div></div>
   <div class="of-sec"><div class="of-sec-t">✅ Consultant Review</div><div class="of-sig-grid">${b('Site Manager','kSiteN','kSiteS')}${b('Construction Manager','kConN','kConS')}${b('Project Manager','kProjN','kProjS')}</div>
     <div class="of-grid" style="margin-top:8px">${ofSel('Review Result','reviewResult',OF_REV_RES,true)}${ofArea('Comments','comments',true)}</div>
@@ -5438,7 +5517,7 @@ function ofSig3x2(){
   <div class="of-sec"><div class="of-sec-t">📨 Distribution</div>${ofChecks('Distribution Copy','dist',OF_DIST)}</div>`;
 }
 function ofSig3Rows(){
-  const r = (title, nk, sk, dk) => `<div class="of-sig-box"><b>${title}</b><input placeholder="Name" value="${esc(_ofData[nk]||'')}" oninput="ofSet('${nk}',this.value)"/><input placeholder="Signature" value="${esc(_ofData[sk]||'')}" oninput="ofSet('${sk}',this.value)"/><input type="date" value="${esc(_ofData[dk]||'')}" oninput="ofSet('${dk}',this.value)"/></div>`;
+  const r = (title, nk, sk, dk) => ofSigBoxHtml(title, nk, sk, dk);
   return `<div class="of-sec"><div class="of-sec-t">✍️ Sign-Off / Signatures</div><div class="of-sig-grid">${r('Contractor Rep. (DFECO)','sgConN','sgConS','sgConD')}${r('PMC Representative (FPE)','sgPmcN','sgPmcS','sgPmcD')}${r('PMC Site Manager','sgMgrN','sgMgrS','sgMgrD')}</div></div>`;
 }
 
@@ -5492,7 +5571,7 @@ function renderOfficialFill(){
     <div class="of-sec"><div class="of-sec-t">3. Technical Comparison</div><table class="of-tbl-in"><thead><tr><th>Property</th><th>Specified</th><th>Proposed</th><th>Compliant</th></tr></thead><tbody>${rows.map((rw,i)=>`<tr><td><input value="${esc(rw.p||'')}" oninput="ofSetMsrRow(${i},'p',this.value)"/></td><td><input value="${esc(rw.s||'')}" oninput="ofSetMsrRow(${i},'s',this.value)"/></td><td><input value="${esc(rw.pr||'')}" oninput="ofSetMsrRow(${i},'pr',this.value)"/></td><td><input value="${esc(rw.c||'')}" oninput="ofSetMsrRow(${i},'c',this.value)" placeholder="Y/N"/></td></tr>`).join('')}</tbody></table></div>
     <div class="of-sec"><div class="of-sec-t">4. Contractor's Technical Justification & 5. Impact Assessment</div>${ofArea('Technical Justification','msrJust',true)}<div class="of-grid" style="margin-top:6px">${ofInp('Design / Structural','impDesign')}${ofInp('Schedule','impSched')}${ofInp('Cost','impCost')}${ofInp('HSE','impHse')}</div></div>
     <div class="of-sec"><div class="of-sec-t">6. PMC Review & Recommendation</div><div class="of-grid">${ofInp('Reviewed By','pmcRevBy')}${ofInp('Discipline','pmcDisc')}${ofInp('Date','pmcDate','date')}${ofSel('Decision','reviewResult',['Approved','Approved with Comments','Rejected','Resubmit'])}${ofArea('Comments','comments',true)}</div></div>
-    <div class="of-sec"><div class="of-sec-t">7. Disposition & Sign-Off</div><div class="of-sig-grid"><div class="of-sig-box"><b>Contractor (DFECO)</b><input placeholder="Name" value="${esc(_ofData.msConN||'')}" oninput="ofSet('msConN',this.value)"/><input placeholder="Signature" value="${esc(_ofData.msConS||'')}" oninput="ofSet('msConS',this.value)"/><input type="date" value="${esc(_ofData.msConD||'')}" oninput="ofSet('msConD',this.value)"/></div><div class="of-sig-box"><b>PMC (FPE)</b><input placeholder="Name" value="${esc(_ofData.msPmcN||'')}" oninput="ofSet('msPmcN',this.value)"/><input placeholder="Signature" value="${esc(_ofData.msPmcS||'')}" oninput="ofSet('msPmcS',this.value)"/><input type="date" value="${esc(_ofData.msPmcD||'')}" oninput="ofSet('msPmcD',this.value)"/></div><div class="of-sig-box"><b>Owner (PNFE) — if req.</b><input placeholder="Name" value="${esc(_ofData.msOwnN||'')}" oninput="ofSet('msOwnN',this.value)"/><input placeholder="Signature" value="${esc(_ofData.msOwnS||'')}" oninput="ofSet('msOwnS',this.value)"/><input type="date" value="${esc(_ofData.msOwnD||'')}" oninput="ofSet('msOwnD',this.value)"/></div></div></div>`;
+    <div class="of-sec"><div class="of-sec-t">7. Disposition & Sign-Off</div><div class="of-sig-grid">${ofSigBoxHtml('Contractor (DFECO)','msConN','msConS','msConD')}${ofSigBoxHtml('PMC (FPE)','msPmcN','msPmcS','msPmcD')}${ofSigBoxHtml('Owner (PNFE) — if req.','msOwnN','msOwnS','msOwnD')}</div></div>`;
   }
   el.innerHTML = body;
 }
@@ -5532,16 +5611,16 @@ function opSig3x2Pdf(){
   <table><tr><td colspan="3" style="font-size:9.5px">We hereby confirm that the submitted documents comply with contract requirements and have been reviewed prior to submission.</td></tr>
   <tr class="op-th"><td>Site Manager</td><td>Construction Manager</td><td>Project Manager</td></tr>
   <tr>
-    <td>Name: ${esc(d.cSiteN)}<br/>Signature: ${esc(d.cSiteS)}</td>
-    <td>Name: ${esc(d.cConN)}<br/>Signature: ${esc(d.cConS)}</td>
-    <td>Name: ${esc(d.cProjN)}<br/>Signature: ${esc(d.cProjS)}</td>
+    <td>Name: ${esc(d.cSiteN)}<br/>Signature: ${ofSigImgOrTxt(d.cSiteS)}</td>
+    <td>Name: ${esc(d.cConN)}<br/>Signature: ${ofSigImgOrTxt(d.cConS)}</td>
+    <td>Name: ${esc(d.cProjN)}<br/>Signature: ${ofSigImgOrTxt(d.cProjS)}</td>
   </tr></table>
   <div class="op-sec-bar">Consultant Review:</div>
   <table><tr class="op-th"><td>Site Manager</td><td>Construction Manager</td><td>Project Manager</td></tr>
   <tr>
-    <td>Name: ${esc(d.kSiteN)}<br/>Signature: ${esc(d.kSiteS)}</td>
-    <td>Name: ${esc(d.kConN)}<br/>Signature: ${esc(d.kConS)}</td>
-    <td>Name: ${esc(d.kProjN)}<br/>Signature: ${esc(d.kProjS)}</td>
+    <td>Name: ${esc(d.kSiteN)}<br/>Signature: ${ofSigImgOrTxt(d.kSiteS)}</td>
+    <td>Name: ${esc(d.kConN)}<br/>Signature: ${ofSigImgOrTxt(d.kConS)}</td>
+    <td>Name: ${esc(d.kProjN)}<br/>Signature: ${ofSigImgOrTxt(d.kProjS)}</td>
   </tr>
   <tr><td class="op-lbl" style="width:19%">Review Result:</td><td colspan="2">${OF_REV_RES.map(r=>opChk(d.reviewResult===r,r)).join('')}</td></tr>
   <tr><td class="op-lbl" style="width:19%;height:34px;vertical-align:top">Comments:</td><td colspan="2" style="vertical-align:top">${esc(d.comments)}</td></tr></table>
@@ -5552,9 +5631,9 @@ function opSig3RowsPdf(){
   const d = _ofData;
   return `<table>
     <tr class="op-th"><td style="width:31%">Role</td><td style="width:27%">Name</td><td style="width:24%">Signature</td><td style="width:18%">Date</td></tr>
-    <tr><td><b>Contractor Representative (DFECO)</b></td><td>${esc(d.sgConN)}</td><td>${esc(d.sgConS)}</td><td>${esc(d.sgConD)}</td></tr>
-    <tr><td><b>PMC Representative (FPE)</b></td><td>${esc(d.sgPmcN)}</td><td>${esc(d.sgPmcS)}</td><td>${esc(d.sgPmcD)}</td></tr>
-    <tr><td><b>PMC Site Manager</b></td><td>${esc(d.sgMgrN)}</td><td>${esc(d.sgMgrS)}</td><td>${esc(d.sgMgrD)}</td></tr>
+    <tr><td><b>Contractor Representative (DFECO)</b></td><td>${esc(d.sgConN)}</td><td>${ofSigImgOrTxt(d.sgConS)}</td><td>${esc(d.sgConD)}</td></tr>
+    <tr><td><b>PMC Representative (FPE)</b></td><td>${esc(d.sgPmcN)}</td><td>${ofSigImgOrTxt(d.sgPmcS)}</td><td>${esc(d.sgPmcD)}</td></tr>
+    <tr><td><b>PMC Site Manager</b></td><td>${esc(d.sgMgrN)}</td><td>${ofSigImgOrTxt(d.sgMgrS)}</td><td>${esc(d.sgMgrD)}</td></tr>
   </table>`;
 }
 
@@ -5775,9 +5854,9 @@ function buildOfficialPdfHtml(){
     <div style="padding:4px"><b>Comments:</b> ${esc(d.comments)}<br/>${['Approved','Approved with Comments','Rejected','Resubmit'].map(x=>opChk(d.reviewResult===x,x)).join('')}</div>
     <div class="op-sec-bar">7. DISPOSITION & SIGN-OFF</div>
     <table><tr class="op-th"><td>Contractor (DFECO)</td><td>PMC (FPE)</td><td>Owner (PNFE) — if required</td></tr>
-    <tr><td>Name: ${esc(d.msConN)}<br/>Signature: ${esc(d.msConS)}<br/>Date: ${esc(d.msConD)}</td>
-        <td>Name: ${esc(d.msPmcN)}<br/>Signature: ${esc(d.msPmcS)}<br/>Date: ${esc(d.msPmcD)}</td>
-        <td>Name: ${esc(d.msOwnN)}<br/>Signature: ${esc(d.msOwnS)}<br/>Date: ${esc(d.msOwnD)}</td></tr></table>${opFtr(T,'Page 1 of 1')}</div>`;
+    <tr><td>Name: ${esc(d.msConN)}<br/>Signature: ${ofSigImgOrTxt(d.msConS)}<br/>Date: ${esc(d.msConD)}</td>
+        <td>Name: ${esc(d.msPmcN)}<br/>Signature: ${ofSigImgOrTxt(d.msPmcS)}<br/>Date: ${esc(d.msPmcD)}</td>
+        <td>Name: ${esc(d.msOwnN)}<br/>Signature: ${ofSigImgOrTxt(d.msOwnS)}<br/>Date: ${esc(d.msOwnD)}</td></tr></table>${opFtr(T,'Page 1 of 1')}</div>`;
 }
 
 function previewOfficialPdf(){
@@ -5839,6 +5918,155 @@ async function saveOfficialForm(){
     toast(curLang==='ar' ? '✓ حُفظ محلياً (تعذّر الوصول للشيت)' : '✓ Saved locally (Sheet unreachable)');
   } finally {
     if (btn){ btn.disabled = false; btn.textContent = curLang==='ar'?'💾 حفظ في الشيت':'💾 Save to Sheet'; }
+  }
+}
+
+/* === v9.1: My Name & Drawable Signature Profile (Settings) === */
+let _msPadInit = false;
+let _msDrawing = false;
+let _msHasStroke = false;
+let _msPendingImg = '';
+
+function getMySigProfile(){
+  try { return JSON.parse(localStorage.getItem('dcs_my_profile') || '{}') || {}; }
+  catch(e){ return {}; }
+}
+function loadMySigProfileUI(){
+  const p = getMySigProfile();
+  const nm = document.getElementById('ms-name');
+  const pt = document.getElementById('ms-party');
+  const rl = document.getElementById('ms-role');
+  if (nm) nm.value = p.name || '';
+  if (pt && p.party) pt.value = p.party;
+  if (rl && p.role) rl.value = p.role;
+  const wrap = document.getElementById('ms-saved-wrap');
+  const img = document.getElementById('ms-saved-img');
+  if (wrap && img){
+    if (p.sig){ img.src = p.sig; wrap.style.display = 'block'; }
+    else { wrap.style.display = 'none'; }
+  }
+}
+function initMySigPad(){
+  loadMySigProfileUI();
+  const cv = document.getElementById('ms-pad');
+  if (!cv || _msPadInit) return;
+  _msPadInit = true;
+  const ctx = cv.getContext('2d');
+  ctx.strokeStyle = '#0F172A';
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  const pos = (e) => {
+    const r = cv.getBoundingClientRect();
+    const cx = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+    const cy = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
+    return { x: (cx - r.left) * (cv.width / r.width), y: (cy - r.top) * (cv.height / r.height) };
+  };
+  const start = (e) => {
+    e.preventDefault();
+    _msDrawing = true; _msHasStroke = true; _msPendingImg = '';
+    const p = pos(e);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y);
+  };
+  const move = (e) => {
+    if (!_msDrawing) return;
+    e.preventDefault();
+    const p = pos(e);
+    ctx.lineTo(p.x, p.y); ctx.stroke();
+  };
+  const end = () => { _msDrawing = false; };
+  cv.addEventListener('mousedown', start);
+  cv.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  cv.addEventListener('touchstart', start, { passive:false });
+  cv.addEventListener('touchmove', move, { passive:false });
+  window.addEventListener('touchend', end);
+}
+function clearMySigPad(){
+  const cv = document.getElementById('ms-pad');
+  if (cv){ cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); }
+  _msHasStroke = false;
+  _msPendingImg = '';
+}
+function uploadMySigFile(ev){
+  const f = ev.target && ev.target.files && ev.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    _msPendingImg = String(reader.result || '');
+    _msHasStroke = false;
+    const wrap = document.getElementById('ms-saved-wrap');
+    const img = document.getElementById('ms-saved-img');
+    if (wrap && img && _msPendingImg){ img.src = _msPendingImg; wrap.style.display = 'block'; }
+    toast(curLang==='ar'?'✓ تم تحميل الصورة — اضغط حفظ التوقيع':'✓ Image loaded — tap Save Signature');
+  };
+  reader.readAsDataURL(f);
+}
+function saveMySigProfile(){
+  const old = getMySigProfile();
+  const nm = (document.getElementById('ms-name')?.value || '').trim();
+  const pt = document.getElementById('ms-party')?.value || 'CONTRACTOR';
+  const rl = document.getElementById('ms-role')?.value || 'SITE';
+  let sig = _msPendingImg || old.sig || '';
+  if (_msHasStroke){
+    const cv = document.getElementById('ms-pad');
+    if (cv) sig = cv.toDataURL('image/png');
+  }
+  const prof = { name: nm, party: pt, role: rl, sig: sig };
+  localStorage.setItem('dcs_my_profile', JSON.stringify(prof));
+  _msPendingImg = '';
+  _msHasStroke = false;
+  loadMySigProfileUI();
+  toast(curLang==='ar'?'✓ تم حفظ بياناتك وتوقيعك للتعبئة التلقائية':'✓ Name & signature saved for auto-fill');
+}
+function ofApplyMySig(nk, sk, dk){
+  const p = getMySigProfile();
+  if (!p.name && !p.sig){
+    toast(curLang==='ar'?'احفظ اسمك وتوقيعك أولاً من الإعدادات ← بياناتي وتوقيعي':'Save your name & signature first in Settings → My Name & Signature');
+    return;
+  }
+  if (p.name && !_ofData[nk]) _ofData[nk] = p.name;
+  if (p.sig) _ofData[sk] = p.sig;
+  if (dk && !_ofData[dk]) _ofData[dk] = ofToday();
+  renderOfficialFill();
+}
+function ofClearSig(sk){
+  _ofData[sk] = '';
+  renderOfficialFill();
+}
+function ofAutoFillMyProfile(code){
+  const p = getMySigProfile();
+  if (!p.name && !p.sig) return;
+  if (p.name){
+    if (!_ofData.preparedBy) _ofData.preparedBy = p.name;
+    if (!_ofData.submittedBy) _ofData.submittedBy = p.name;
+  }
+  const setSlot = (nk, sk, dk) => {
+    if (p.name) _ofData[nk] = p.name;
+    if (p.sig) _ofData[sk] = p.sig;
+    if (dk) _ofData[dk] = ofToday();
+  };
+  if (['DSF','DRF','WIF','SAR'].includes(code)){
+    if (p.party === 'CONSULTANT'){
+      if (p.role === 'SITE') setSlot('kSiteN','kSiteS','');
+      else if (p.role === 'CONST') setSlot('kConN','kConS','');
+      else setSlot('kProjN','kProjS','');
+    } else {
+      if (p.role === 'SITE') setSlot('cSiteN','cSiteS','');
+      else if (p.role === 'CONST') setSlot('cConN','cConS','');
+      else setSlot('cProjN','cProjS','');
+    }
+  } else if (code === 'MAR' || code === 'FAT'){
+    if (p.party === 'CONSULTANT'){
+      if (p.role === 'SITE') setSlot('sgMgrN','sgMgrS','sgMgrD');
+      else setSlot('sgPmcN','sgPmcS','sgPmcD');
+    } else {
+      setSlot('sgConN','sgConS','sgConD');
+    }
+  } else if (code === 'MSR'){
+    if (p.party === 'OWNER') setSlot('msOwnN','msOwnS','msOwnD');
+    else if (p.party === 'CONSULTANT') setSlot('msPmcN','msPmcS','msPmcD');
+    else setSlot('msConN','msConS','msConD');
   }
 }
 </script>
