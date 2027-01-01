@@ -656,7 +656,69 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
 .grid,.hub-grid,.depts-grid{align-content:start!important;grid-auto-rows:max-content!important}
 .card{height:auto!important;min-height:0!important;align-self:start!important;flex:0 0 auto!important}
 
-</style>
+
+    /* === v9.0 OFFICIAL 8 FORMS (ISOLATED PARALLEL SYSTEM) === */
+    .of-sec{background:var(--card);border:1px solid var(--bd, var(--line));border-radius:14px;padding:12px;margin-bottom:10px}
+    .of-sec-t{font-size:12px;font-weight:800;color:var(--b2);margin:0 0 8px;padding-bottom:5px;border-bottom:1px solid var(--bd, var(--line));display:flex;align-items:center;gap:6px}
+    .of-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    @media (max-width:520px){.of-grid{grid-template-columns:1fr}}
+    .of-field{display:flex;flex-direction:column;gap:3px}
+    .of-field.full{grid-column:1 / -1}
+    .of-field label{font-size:11px;font-weight:700;color:var(--mut)}
+    .of-field input,.of-field select,.of-field textarea{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--bd, #cbd5e1);background:#fff;color:#0f172a;font:inherit;font-size:12.5px}
+    .of-field textarea{min-height:66px;resize:vertical}
+    .of-checks{display:flex;flex-wrap:wrap;gap:6px}
+    .of-chk{display:inline-flex;align-items:center;gap:5px;background:var(--bsoft, #eff6ff);border:1px solid var(--bd, #cbd5e1);border-radius:9px;padding:6px 9px;font-size:11.5px;font-weight:600;color:#0f172a;cursor:pointer}
+    .of-chk input{width:15px;height:15px;accent-color:var(--b2);margin:0}
+    .of-yn-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--bd, #e2e8f0);font-size:12px;font-weight:600}
+    .of-yn-row:last-child{border-bottom:0}
+    .of-yn-row select{width:128px;padding:6px 8px;border-radius:8px;border:1px solid var(--bd, #cbd5e1);font-size:11.5px;background:#fff;color:#0f172a}
+    .of-tbl-in{width:100%;border-collapse:collapse;font-size:11.5px}
+    .of-tbl-in th,.of-tbl-in td{border:1px solid var(--bd, #cbd5e1);padding:4px}
+    .of-tbl-in th{background:#DBEAFE;color:#0f172a;font-weight:800;font-size:10.5px}
+    .of-tbl-in input,.of-tbl-in select{width:100%;border:0;background:transparent;padding:4px;font:inherit;font-size:11.5px;color:#0f172a}
+    .of-sig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    @media (max-width:560px){.of-sig-grid{grid-template-columns:1fr}}
+    .of-sig-box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:7px}
+    .of-sig-box b{display:block;font-size:10.5px;color:#0f172a;margin-bottom:4px;text-align:center}
+    .of-sig-box input{width:100%;padding:6px 7px;margin-top:4px;border-radius:7px;border:1px solid #cbd5e1;font-size:11px;background:#fff;color:#0f172a}
+    .of-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+    .of-actions button{flex:1;min-width:135px;padding:11px 12px;border-radius:12px;border:0;font-weight:800;font-size:12.5px;cursor:pointer}
+    .of-btn-pdf{background:#0F172A;color:#fff}
+    .of-btn-save{background:var(--b2, #1877F2);color:#fff}
+    .of-btn-clr{background:#F1F5F9;color:#334155;border:1px solid #CBD5E1 !important}
+
+    /* Official A4 Print Overlay */
+    #of-pdf-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.9);z-index:80;flex-direction:column;padding:8px}
+    #of-pdf-overlay.open{display:flex}
+    .of-pdf-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff;padding:6px 8px;flex-shrink:0}
+    .of-pdf-scroll{flex:1;overflow:auto;padding:8px}
+    .of-page{background:#fff;color:#000;width:100%;max-width:794px;margin:0 auto 14px;padding:16px 18px;box-sizing:border-box;font-family:Calibri,Arial,Helvetica,sans-serif;font-size:10.5px;line-height:1.28;box-shadow:0 8px 28px rgba(0,0,0,.4);direction:ltr;text-align:left}
+    .of-page table{width:100%;border-collapse:collapse;margin-bottom:4px}
+    .of-page th,.of-page td{border:1px solid #111;padding:3.5px 6px;vertical-align:middle;font-size:10px}
+    .of-page .op-hdr td{text-align:center;padding:4px}
+    .of-page .op-hdr img{height:44px;width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto}
+    .of-page .op-ltag{font-size:7.5px;font-weight:700;letter-spacing:.4px;margin-top:2px}
+    .of-page .op-sec-bar{background:#BFDBFE;color:#000;font-weight:800;font-size:10px;padding:3px 6px;border:1px solid #111;border-bottom:0;margin-top:5px}
+    .of-page .op-sec-bar.center{text-align:center}
+    .of-page .op-lbl{background:#EFF6FF;font-weight:700;width:27%}
+    .of-page .op-th{background:#DBEAFE;font-weight:700;text-align:center}
+    .of-page .op-chk{font-size:11px;font-weight:700;margin-right:3px}
+    .of-page .op-box{border:1px solid #111;padding:5px 7px;min-height:42px;margin-bottom:4px;white-space:pre-wrap}
+    .of-page .op-ftr{margin-top:10px;border:1.5px solid #111}
+    .of-page .op-ftr td{font-weight:700;font-size:9.5px;padding:4px 7px}
+    @media print{
+      body.of-printing .app,
+      body.of-printing #pdf-modal,
+      body.of-printing .of-pdf-bar{display:none !important}
+      body.of-printing{background:#fff !important;overflow:visible !important;padding:0 !important;margin:0 !important}
+      body.of-printing #of-pdf-overlay{position:static !important;display:block !important;background:#fff !important;padding:0 !important}
+      body.of-printing .of-pdf-scroll{overflow:visible !important;padding:0 !important}
+      body.of-printing .of-page{max-width:100% !important;width:100% !important;box-shadow:none !important;margin:0 !important;padding:8px 10px !important;page-break-after:always}
+      body.of-printing .of-page:last-child{page-break-after:auto}
+    }
+
+  </style>
 </head>
 <body>
 <div id="splash" aria-hidden="true">
@@ -717,7 +779,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
           <b data-i18n="c_depts">Departments</b><small data-i18n="cs_depts">الأقسام</small>
         </button>
 
-        <button class="card" type="button" onclick="openModal(null)"><span class="ro-badge" id="ro-add-bdg" style="display:none">🔒</span>
+        <button class="card" type="button" onclick="openAddHub()"><span class="ro-badge" id="ro-add-bdg" style="display:none">🔒</span>
           <div class="ico mx"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
           <b data-i18n="c_add">Add Document</b><small data-i18n="cs_add">إضافة وثيقة</small>
         </button>
@@ -930,6 +992,62 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
         <input id="um-q" type="search" oninput="renderUnmatchedList()" placeholder="Search file name..." data-i18n-ph="ph_um_search" style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:13px" />
       </div>
       <div id="um-list"></div>
+    </div>
+  </section>
+
+  <section id="s-add-hub" class="screen">
+    <header class="subh">
+      <button class="pill" onclick="go('home')" data-i18n="btn_back">← Back</button>
+      <h2 data-i18n="c_add">Add Document</h2>
+    </header>
+    <div class="scroll">
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+        <button class="card feat" type="button" onclick="openModal(null)">
+          <div class="ico dk">⚡</div>
+          <b data-i18n="ah_classic">Classic Entry (Current)</b>
+          <small data-i18n="ah_classic_s">Quick Register Form</small>
+        </button>
+        <button class="card feat" type="button" onclick="openOfficialForms()">
+          <span class="bdg">8</span>
+          <div class="ico bl">📑</div>
+          <b data-i18n="ah_official">Official Forms (New)</b>
+          <small data-i18n="ah_official_s">Exact A4 + Signatures</small>
+        </button>
+      </div>
+      <div class="panel" style="margin-top:14px;font-size:12px;color:var(--mut);line-height:1.6">
+        <b style="color:var(--b2)" data-i18n="ah_note_t">Side-by-Side Comparison</b><br/>
+        <span data-i18n="ah_note">Both cards work safely without affecting your existing Register, Drawings, Drive sync, or Reports.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-official-forms" class="screen">
+    <header class="subh">
+      <button class="pill" onclick="go('add-hub')" data-i18n="btn_back">← Back</button>
+      <h2 data-i18n="ah_official">Official Forms (New)</h2>
+    </header>
+    <div class="scroll">
+      <div class="grid" id="of-cards-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"></div>
+      <div class="panel" id="of-saved-panel" style="margin-top:12px;display:none">
+        <div style="font-size:12px;font-weight:800;color:var(--b2);margin-bottom:8px" data-i18n="of_saved_t">Saved Official Drafts (Local)</div>
+        <div id="of-saved-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-official-fill" class="screen">
+    <header class="subh">
+      <button class="pill" onclick="go('official-forms')" data-i18n="btn_back">← Back</button>
+      <h2 id="of-fill-title">Official Form</h2>
+      <button class="pill" type="button" onclick="previewOfficialPdf()" data-i18n="btn_pdf_short">PDF</button>
+    </header>
+    <div class="scroll">
+      <div id="of-fill-body"></div>
+      <div class="of-actions">
+        <button type="button" class="of-btn-pdf" onclick="previewOfficialPdf()" data-i18n="of_btn_pdf">👁 Preview / Print PDF</button>
+        <button type="button" class="of-btn-save" id="of-btn-save" onclick="saveOfficialForm()" data-i18n="of_btn_save">💾 Save to Sheet</button>
+        <button type="button" class="of-btn-clr" onclick="clearOfficialForm()" data-i18n="of_btn_clear">↺ Reset</button>
+      </div>
     </div>
   </section>
 
@@ -1698,11 +1816,19 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
     </div>
   </section>
 
+  <div id="of-pdf-overlay">
+    <div class="of-pdf-bar">
+      <button class="pill" type="button" onclick="closeOfficialPdf()" data-i18n="btn_close">✕ Close</button>
+      <b id="of-pdf-bar-title">Official Form PDF</b>
+      <button class="pill" type="button" style="background:#1877F2;color:#fff;border-color:#1877F2" onclick="printOfficialPdf()" data-i18n="of_btn_print">🖨 Print / PDF</button>
+    </div>
+    <div class="of-pdf-scroll" id="of-pdf-pages"></div>
+  </div>
   <div class="toast" id="toast"></div>
 </div>
 
 <script>
-const APP_VERSION = '8.6';
+const APP_VERSION = '9.0';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -2367,6 +2493,7 @@ const I18N = {
     fs_all:'All File Sources', fs_manual:'Manual Uploads', fs_manual_s:'From App',
     fs_auto:'Drive Auto-Linked', fs_auto_s:'From Drive Folder', fs_none:'No File Attached',
     fs_um:'Unmatched Drive Files', fs_um_s:'Scan Drive vs Register', btn_um_scan:'↻ Scan', um_tap_scan:'Tap ↻ Scan to compare Drive folder with Sheet', ph_um_search:'Search unmatched file name...',
+    ah_classic:'Classic Entry (Current)', ah_classic_s:'Quick Register Form', ah_official:'Official Forms (New)', ah_official_s:'Exact A4 + Signatures', ah_note_t:'Side-by-Side Comparison', ah_note:'Both cards work safely without affecting your existing Register, Drawings, Drive sync, or Reports.', of_saved_t:'Saved Official Forms (This Device)', of_btn_pdf:'👁 Preview / Print PDF', of_btn_save:'💾 Save to Sheet', of_btn_clear:'↺ Reset', of_btn_print:'🖨 Print / PDF', btn_close:'✕ Close',
     rf_status:'Status', rf_disc:'Discipline', rf_from:'From Date', rf_to:'To Date',
     rc_status_dist:'Status Distribution', rc_disc_break:'By Discipline',
     btn_pdf_short:'PDF', btn_wa_short:'WhatsApp',
@@ -2550,6 +2677,7 @@ const I18N = {
     fs_all:'كل المصادر', fs_manual:'المرفوعة يدوياً', fs_manual_s:'من التطبيق',
     fs_auto:'المربوطة من Drive', fs_auto_s:'من مجلد Drive', fs_none:'بدون ملف مرفوع',
     fs_um:'ملفات غير مطابقة', fs_um_s:'كشف ملفات Drive الناقصة', btn_um_scan:'↻ فحص الآن', um_tap_scan:'اضغط ↻ فحص الآن لمقارنة مجلد Drive مع الشيت', ph_um_search:'ابحث باسم الملف غير المطابق...',
+    ah_classic:'الإدخال الحالي', ah_classic_s:'النموذج السريع القديم', ah_official:'النماذج الرسمية (الجديد)', ah_official_s:'8 نماذج مطابقة للأصل + توقيعات', ah_note_t:'مقارنة آمنة جنباً إلى جنب', ah_note:'البطاقتان تعملان بأمان بدون أي تأثير على السجل أو الرسومات أو ربط Drive أو التقارير.', of_saved_t:'النماذج الرسمية المحفوظة (هذا الجهاز)', of_btn_pdf:'👁 معاينة / طباعة PDF', of_btn_save:'💾 حفظ في الشيت', of_btn_clear:'↺ تفريغ', of_btn_print:'🖨 طباعة / PDF', btn_close:'✕ إغلاق',
     rf_status:'الحالة', rf_disc:'التخصص', rf_from:'من تاريخ', rf_to:'إلى تاريخ',
     rc_status_dist:'توزيع الحالات', rc_disc_break:'حسب التخصص',
     btn_pdf_short:'PDF', btn_wa_short:'واتساب',
@@ -5082,6 +5210,636 @@ function renderUnmatchedList(){
       </div>
     </div>`;
   }).join('');
+}
+
+/* ============================================================================
+   v9.0 OFFICIAL 8 FORMS ENGINE (ISOLATED PARALLEL SYSTEM)
+   Exact fields, checklists, comparison tables & multi-party signatures
+   matching the 8 uploaded Word (.docx) templates.
+   ============================================================================ */
+const OF_PROJ = {
+  company: 'PETRONOOR FOR ENERGY CO. LTD.',
+  name: 'AL-HUDI DEPOT AND RELATED FACILITIES PROJECT.',
+  client: 'Petronoor For Energy.',
+  consultant: 'Flash Point Engineering.',
+  contractor: 'Depot C Factory Equip.'
+};
+const OF_DISCS = ['Civil.', 'Mechanical.', 'Process.', 'Piping.', 'E&I.', 'Other'];
+const OF_TYPES_SUB = ['For Review.', 'For Approval.', 'For Construction.'];
+const OF_REV_RES = ['Approved.', 'Approved with Comments.', 'Revise and Resubmit.', 'Rejected.'];
+const OF_DIST = ['Client.', 'Consultant.', 'Contractor.', 'Site Copy.', 'Archive.'];
+
+const OF_DEFS = [
+  { code:'SAR', ico:'🚀', ar:'طلب بدء نشاط', en:'Start Activity Request', title:'START ACTIVITY REQUEST (SAR)', pages:1 },
+  { code:'WIF', ico:'🔍', ar:'طلب فحص أعمال', en:'Work Inspection Form', title:'WORK INSPECTION FORM (WIF)', pages:1 },
+  { code:'SIF', ico:'📌', ar:'تعليمات موقع', en:'Site Instruction', title:'SITE INSTRUCTION (1)', pages:1 },
+  { code:'MAR', ico:'🧱', ar:'طلب اعتماد مواد', en:'Material Approval Request', title:'MATERIAL APPROVAL REQUEST (MAR)', pages:2 },
+  { code:'MSR', ico:'🔄', ar:'طلب استبدال / انحراف', en:'Substitution & Deviation', title:'MATERIAL / DESIGN SUBSTITUTION & DEVIATION REQUEST', pages:1 },
+  { code:'DRF', ico:'📐', ar:'نموذج تقديم مخططات', en:'Drawing Submittal Form', title:'DRAWING SUBMITTAL FORM', pages:1 },
+  { code:'FAT', ico:'🏭', ar:'فحص FAT / استلام موقع', en:'FAT & Site Receiving', title:'FAT / SITE RECEIVING INSPECTION REPORT', pages:2 },
+  { code:'DSF', ico:'📄', ar:'نموذج تقديم وثائق', en:'Document Submittal Form', title:'DOCUMENT SUBMITTAL FORM', pages:1 }
+];
+
+let _ofCurCode = 'DSF';
+let _ofData = {};
+
+function openAddHub(){ go('add-hub'); }
+
+function openOfficialForms(){
+  const g = document.getElementById('of-cards-grid');
+  if (g){
+    g.innerHTML = OF_DEFS.map(d => {
+      const sub = curLang === 'ar' ? d.ar : d.en;
+      return `<button class="card feat" type="button" onclick="openOfficialForm('${d.code}')">
+        <span class="bdg">${d.code}</span>
+        <div class="ico bl">${d.ico}</div>
+        <b>${d.code}</b>
+        <small>${esc(sub)}</small>
+      </button>`;
+    }).join('');
+  }
+  renderOfficialSavedList();
+  go('official-forms');
+}
+
+function getOfficialSaved(){
+  try { return JSON.parse(localStorage.getItem('dcs_official_drafts') || '[]') || []; }
+  catch(e){ return []; }
+}
+function renderOfficialSavedList(){
+  const panel = document.getElementById('of-saved-panel');
+  const el = document.getElementById('of-saved-list');
+  if (!panel || !el) return;
+  const list = getOfficialSaved();
+  if (!list.length){ panel.style.display = 'none'; return; }
+  panel.style.display = 'block';
+  el.innerHTML = list.slice(0, 12).map((item, i) => `
+    <div class="doc" style="margin-bottom:6px;padding:8px 10px" onclick="loadOfficialSaved(${i})">
+      <div class="c"><span>${esc(item.no || item.code)}</span><span class="st">${esc(item.code)}</span></div>
+      <div class="n" style="font-size:12px">${esc(item.title || item.code)}</div>
+      <div class="m"><span>${esc(item.date || '')}</span><span style="color:var(--b2);font-weight:700">${curLang==='ar'?'فتح':'Open'}</span></div>
+    </div>`).join('');
+}
+function loadOfficialSaved(idx){
+  const list = getOfficialSaved();
+  const item = list[idx];
+  if (!item) return;
+  _ofCurCode = item.code;
+  _ofData = JSON.parse(JSON.stringify(item.data || {}));
+  renderOfficialFill();
+  go('official-fill');
+}
+
+function ofToday(){
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function ofDefaultNo(code){
+  const seq = (typeof getNextSeqForType === 'function') ? getNextSeqForType(code) : '001';
+  return 'PNHDP-FPE-PMC-' + code + '-' + seq;
+}
+function ofBlankData(code){
+  return {
+    no: ofDefaultNo(code),
+    date: ofToday(),
+    time: '',
+    location: '',
+    subType: 'For Approval.',
+    discipline: 'Civil.',
+    discOther: '',
+    docTitle: '',
+    docNo: '',
+    revNo: '0',
+    revDate: ofToday(),
+    docType: 'Method Statement.',
+    docTypeOther: '',
+    preparedBy: '',
+    preparedDate: ofToday(),
+    drawingsInc: 'No.',
+    specRef: '',
+    boqRef: '',
+    attachments: '',
+    scale: '',
+    subStatus: 'For Approval',
+    purpose: '',
+    activity: '',
+    startDate: ofToday(),
+    duration: '',
+    refDrawing: '',
+    msRef: '',
+    subject: '',
+    submittedBy: '',
+    reviewedBy: '',
+    relatedMar: '',
+    fatType: 'Site Receiving Inspection',
+    itemName: '',
+    lineTag: '',
+    heatBatch: '',
+    mtcRef: '',
+    sizeDia: '',
+    designPT: '',
+    qty: '',
+    qtyMar: '',
+    manufacturer: '',
+    vendor: '',
+    poNote: '',
+    origin: '',
+    attachChecks: [],
+    attachOther: '',
+    precondChecks: [],
+    yn: {},
+    comp: {},
+    ncrState: 'None',
+    ncrNo: '',
+    ncrRemarks: '',
+    disposition: 'Accepted — Released for storage / installation',
+    dispRemarks: '',
+    marDecision: 'Approved — Proceed to procurement / manufacture',
+    remarks: '',
+    notes: '',
+    reviewResult: 'Approved.',
+    comments: '',
+    dist: ['Client.', 'Consultant.', 'Contractor.', 'Site Copy.', 'Archive.'],
+    // MSR specific
+    specItem:'', specMat:'', specStd:'',
+    propItem:'', propMat:'', propStd:'',
+    msrReasons: [], msrDetails: '',
+    msrRows: [
+      {p:'', s:'', pr:'', c:''},
+      {p:'', s:'', pr:'', c:''},
+      {p:'', s:'', pr:'', c:''},
+      {p:'', s:'', pr:'', c:''}
+    ],
+    msrJust: '',
+    impDesign:'', impSched:'', impCost:'', impHse:'',
+    pmcRevBy:'', pmcDisc:'', pmcDate: ofToday(),
+    // 3x2 signatures (DSF, DRF, WIF, SAR)
+    cSiteN:'', cSiteS:'', cConN:'', cConS:'', cProjN:'', cProjS:'',
+    kSiteN:'', kSiteS:'', kConN:'', kConS:'', kProjN:'', kProjS:'',
+    // 3-row sign-off (MAR, FAT)
+    sgConN:'', sgConS:'', sgConD:'',
+    sgPmcN:'', sgPmcS:'', sgPmcD:'',
+    sgMgrN:'', sgMgrS:'', sgMgrD:'',
+    // MSR 3-col disposition
+    msConN:'', msConS:'', msConD:'',
+    msPmcN:'', msPmcS:'', msPmcD:'',
+    msOwnN:'', msOwnS:'', msOwnD:''
+  };
+}
+
+function openOfficialForm(code){
+  _ofCurCode = code;
+  _ofData = ofBlankData(code);
+  renderOfficialFill();
+  go('official-fill');
+}
+function clearOfficialForm(){
+  if (!confirm(curLang==='ar'?'تفريغ جميع حقول هذا النموذج؟':'Reset all fields in this form?')) return;
+  _ofData = ofBlankData(_ofCurCode);
+  renderOfficialFill();
+}
+
+function ofSet(k, v){ _ofData[k] = v; }
+function ofSetMap(m, k, v){ if (!_ofData[m]) _ofData[m] = {}; _ofData[m][k] = v; }
+function ofToggleArr(k, val, checked){
+  if (!Array.isArray(_ofData[k])) _ofData[k] = [];
+  const i = _ofData[k].indexOf(val);
+  if (checked && i === -1) _ofData[k].push(val);
+  if (!checked && i !== -1) _ofData[k].splice(i, 1);
+}
+function ofSetMsrRow(i, f, v){
+  if (!_ofData.msrRows) _ofData.msrRows = [{},{},{},{}];
+  if (!_ofData.msrRows[i]) _ofData.msrRows[i] = {};
+  _ofData.msrRows[i][f] = v;
+}
+
+function ofInp(lbl, k, type='text', full=false){
+  const v = esc(_ofData[k] || '');
+  return `<div class="of-field${full?' full':''}"><label>${lbl}</label><input type="${type}" value="${v}" oninput="ofSet('${k}',this.value)" /></div>`;
+}
+function ofArea(lbl, k, full=true){
+  const v = esc(_ofData[k] || '');
+  return `<div class="of-field${full?' full':''}"><label>${lbl}</label><textarea oninput="ofSet('${k}',this.value)">${v}</textarea></div>`;
+}
+function ofSel(lbl, k, opts, full=false){
+  const cur = _ofData[k] || '';
+  return `<div class="of-field${full?' full':''}"><label>${lbl}</label><select onchange="ofSet('${k}',this.value)">${opts.map(o=>`<option value="${esc(o)}"${cur===o?' selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
+}
+function ofChecks(lbl, k, opts){
+  const arr = Array.isArray(_ofData[k]) ? _ofData[k] : [];
+  return `<div class="of-field full"><label>${lbl}</label><div class="of-checks">${opts.map(o=>`<label class="of-chk"><input type="checkbox"${arr.includes(o)?' checked':''} onchange="ofToggleArr('${k}','${o.replace(/'/g,"\\'")}',this.checked)"/> ${esc(o)}</label>`).join('')}</div></div>`;
+}
+function ofSig3x2(){
+  const b = (title, nk, sk) => `<div class="of-sig-box"><b>${title}</b><input placeholder="Name" value="${esc(_ofData[nk]||'')}" oninput="ofSet('${nk}',this.value)"/><input placeholder="Signature" value="${esc(_ofData[sk]||'')}" oninput="ofSet('${sk}',this.value)"/></div>`;
+  return `<div class="of-sec"><div class="of-sec-t">✍️ Contractor Confirmation</div><div class="of-sig-grid">${b('Site Manager','cSiteN','cSiteS')}${b('Construction Manager','cConN','cConS')}${b('Project Manager','cProjN','cProjS')}</div></div>
+  <div class="of-sec"><div class="of-sec-t">✅ Consultant Review</div><div class="of-sig-grid">${b('Site Manager','kSiteN','kSiteS')}${b('Construction Manager','kConN','kConS')}${b('Project Manager','kProjN','kProjS')}</div>
+    <div class="of-grid" style="margin-top:8px">${ofSel('Review Result','reviewResult',OF_REV_RES,true)}${ofArea('Comments','comments',true)}</div>
+  </div>
+  <div class="of-sec"><div class="of-sec-t">📨 Distribution</div>${ofChecks('Distribution Copy','dist',OF_DIST)}</div>`;
+}
+function ofSig3Rows(){
+  const r = (title, nk, sk, dk) => `<div class="of-sig-box"><b>${title}</b><input placeholder="Name" value="${esc(_ofData[nk]||'')}" oninput="ofSet('${nk}',this.value)"/><input placeholder="Signature" value="${esc(_ofData[sk]||'')}" oninput="ofSet('${sk}',this.value)"/><input type="date" value="${esc(_ofData[dk]||'')}" oninput="ofSet('${dk}',this.value)"/></div>`;
+  return `<div class="of-sec"><div class="of-sec-t">✍️ Sign-Off / Signatures</div><div class="of-sig-grid">${r('Contractor Rep. (DFECO)','sgConN','sgConS','sgConD')}${r('PMC Representative (FPE)','sgPmcN','sgPmcS','sgPmcD')}${r('PMC Site Manager','sgMgrN','sgMgrS','sgMgrD')}</div></div>`;
+}
+
+function renderOfficialFill(){
+  const def = OF_DEFS.find(x => x.code === _ofCurCode) || OF_DEFS[0];
+  document.getElementById('of-fill-title').textContent = def.code + ' — ' + (curLang==='ar'?def.ar:def.en);
+  const el = document.getElementById('of-fill-body');
+  if (!el) return;
+  let body = `<div class="of-sec" style="background:var(--bsoft,#eff6ff)"><div style="font-size:11px;font-weight:700;color:#0f172a;line-height:1.45">${OF_PROJ.company} • ${OF_PROJ.name}<br/><span style="color:#475569">Client: ${OF_PROJ.client} | Consultant: ${OF_PROJ.consultant} | Contractor: ${OF_PROJ.contractor}</span></div></div>`;
+
+  if (_ofCurCode === 'DSF'){
+    body += `<div class="of-sec"><div class="of-sec-t">📋 Submittal Details</div><div class="of-grid">${ofInp('Submittal No.','no','text',true)}${ofInp('Date Submitted','date','date')}${ofSel('Type of Submission','subType',OF_TYPES_SUB)}${ofSel('Discipline','discipline',OF_DISCS)}${ofInp('Other Discipline (if Other)','discOther')}</div></div>
+    <div class="of-sec"><div class="of-sec-t">📄 Document Details</div><div class="of-grid">${ofInp('Document Title','docTitle','text',true)}${ofInp('Document No.','docNo')}${ofInp('Revision No.','revNo')}${ofInp('Revision Date','revDate','date')}${ofSel('Document Type','docType',['Method Statement.','Material Submittal.','Report.','Calculation.','Other:'])}${ofInp('Other Type','docTypeOther')}${ofInp('Prepared By','preparedBy')}${ofInp('Prepared Date','preparedDate','date')}</div></div>
+    <div class="of-sec"><div class="of-sec-t">📎 Supporting Documents</div><div class="of-grid">${ofSel('Drawings Included','drawingsInc',['Yes.','No.'])}${ofInp('Specifications Reference','specRef')}${ofInp('BOQ / Contract Reference','boqRef')}${ofInp('Attachments List','attachments','text',true)}</div></div>${ofSig3x2()}`;
+  } else if (_ofCurCode === 'DRF'){
+    body += `<div class="of-sec"><div class="of-sec-t">📋 Submittal Details</div><div class="of-grid">${ofInp('Submittal No.','no','text',true)}${ofInp('Date Submitted','date','date')}${ofSel('Type of Submission','subType',OF_TYPES_SUB)}${ofSel('Discipline','discipline',OF_DISCS)}${ofInp('Other Discipline','discOther')}</div></div>
+    <div class="of-sec"><div class="of-sec-t">📐 Drawing Information</div><div class="of-grid">${ofInp('Drawing Title','docTitle','text',true)}${ofInp('Drawing Number','docNo')}${ofInp('Revision No.','revNo')}${ofInp('Revision Date','revDate','date')}${ofInp('Scale','scale')}${ofInp('Prepared By','preparedBy')}${ofInp('Submittal Status','subStatus')}${ofInp('Purpose of Submission','purpose')}${ofInp('Related Specifications / BOQ Section','specRef','text',true)}</div></div>${ofSig3x2()}`;
+  } else if (_ofCurCode === 'WIF'){
+    const ynItems = ['Materials Approved','Workmanship Acceptable','Drawings Compliance','Safety Requirements Met','Site Preparation Complete'];
+    body += `<div class="of-sec"><div class="of-sec-t">🔍 Inspection Details</div><div class="of-grid">${ofInp('Request No.','no','text',true)}${ofInp('Date','date','date')}${ofInp('Time','time','time')}${ofInp('Location / Area','location')}${ofSel('Discipline','discipline',OF_DISCS)}${ofInp('Other Discipline','discOther')}</div></div>
+    <div class="of-sec"><div class="of-sec-t">🛠️ Work Description</div><div class="of-grid">${ofInp('Activity Inspected','activity','text',true)}${ofInp('Reference Drawing No.','refDrawing')}${ofInp('Specification Reference','specRef')}${ofInp('Method Statement Ref. (if any)','msRef','text',true)}</div></div>
+    <div class="of-sec"><div class="of-sec-t">☑️ Preconditions Checklist</div>${ynItems.map(it=>`<div class="of-yn-row"><span>${it}</span><select onchange="ofSetMap('yn','${it}',this.value)"><option value="">—</option><option value="Yes"${(_ofData.yn||{})[it]==='Yes'?' selected':''}>Yes</option><option value="No"${(_ofData.yn||{})[it]==='No'?' selected':''}>No</option></select></div>`).join('')}<div style="margin-top:8px">${ofArea('Remarks','remarks')}</div></div>${ofSig3x2()}`;
+  } else if (_ofCurCode === 'SAR'){
+    const pc = ['Approved Shop Drawings.','Approved Material Submittals.','Approved Method Statement.','Approved Work Inspection Request (where applicable).','Site readiness confirmed.','HSE requirements in place.','Required manpower & equipment available.'];
+    const at = ['Shop Drawings.','Method Statement.','Material Approvals.','Inspection Requests.'];
+    body += `<div class="of-sec"><div class="of-sec-t">🚀 Request Details</div><div class="of-grid">${ofInp('Request No.','no','text',true)}${ofInp('Date','date','date')}${ofInp('Location / Area','location')}${ofSel('Discipline','discipline',OF_DISCS)}${ofInp('Other Discipline','discOther')}</div></div>
+    <div class="of-sec"><div class="of-sec-t">📝 Activity Information</div><div class="of-grid">${ofArea('Activity Description','activity',true)}${ofInp('Start Date Planned','startDate','date')}${ofInp('Expected Duration','duration')}${ofInp('Related Drawing No.','refDrawing')}${ofInp('Specification Reference','specRef')}${ofInp('Method Statement Ref.','msRef','text',true)}</div></div>
+    <div class="of-sec"><div class="of-sec-t">☑️ Preconditions & Attachments</div>${ofChecks('Preconditions Checklist','precondChecks',pc)}<div style="height:6px"></div>${ofChecks('Attachments','attachChecks',at)}<div class="of-grid" style="margin-top:6px">${ofInp('Other Attachment','attachOther','text',true)}${ofArea('Remarks','remarks')}${ofArea('Notes','notes')}</div></div>${ofSig3x2()}`;
+  } else if (_ofCurCode === 'SIF'){
+    body += `<div class="of-sec"><div class="of-sec-t">📌 Instruction Details</div><div class="of-grid">${ofInp('Instruction No.','no','text',true)}${ofArea('Subject of Instruction','subject',true)}${ofInp('Date Submitted','date','date')}${ofInp('Submitted By','submittedBy')}</div></div>`;
+  } else if (_ofCurCode === 'MAR'){
+    const ck = ['Material grade matches specification','Pressure / temperature rating adequate','Dimensional standard correct','Certification adequate (MTC / CoC)','Vendor pre-qualified / approved'];
+    const att = ['Datasheet','Compliance Statement','Mill Test Certificate (MTC)','Catalogue / Drawing','QA/QC Plan','Delivery Schedule'];
+    body += `<div class="of-sec"><div class="of-sec-t">🧱 MAR Header</div><div class="of-grid">${ofInp('MAR Form No.','no','text',true)}${ofInp('Date','date','date')}${ofInp('Submitted By (Contractor)','submittedBy')}${ofInp('Reviewed By (PMC)','reviewedBy')}</div></div>
+    <div class="of-sec"><div class="of-sec-t">1. Material Description</div><div class="of-grid">${ofInp('Material / Item Name','itemName','text',true)}${ofInp('Line / Tag No.','lineTag')}${ofInp('Specification / Standard','specRef')}${ofInp('Diameter / Size','sizeDia')}${ofInp('Design Pressure / Temp.','designPT')}${ofInp('Quantity','qty')}${ofInp('Manufacturer','manufacturer')}${ofInp('Vendor / Supplier','vendor')}${ofInp('Country of Origin','origin','text',true)}</div></div>
+    <div class="of-sec"><div class="of-sec-t">2. Attachments Submitted</div>${ofChecks('Attachments','attachChecks',att)}<div style="margin-top:6px">${ofInp('Other Attachment','attachOther','text',true)}</div></div>
+    <div class="of-sec"><div class="of-sec-t">3. Compliance Check (PMC Use)</div>${ck.map(it=>`<div class="of-yn-row"><span>${it}</span><select onchange="ofSetMap('comp','${it}',this.value)"><option value="">—</option><option value="Compliant"${(_ofData.comp||{})[it]==='Compliant'?' selected':''}>Compliant</option><option value="Non-Compliant"${(_ofData.comp||{})[it]==='Non-Compliant'?' selected':''}>Non-Compliant</option><option value="N/A"${(_ofData.comp||{})[it]==='N/A'?' selected':''}>N/A</option></select></div>`).join('')}<div style="margin-top:8px">${ofArea('Remarks','remarks')}</div></div>
+    <div class="of-sec"><div class="of-sec-t">4. PMC Decision</div><div class="of-grid">${ofSel('Decision','marDecision',['Approved — Proceed to procurement / manufacture','Approved with Comments — resubmission not required','Revise & Resubmit — resubmission required','Rejected'],true)}${ofArea('Remarks / Comments','comments',true)}</div></div>${ofSig3Rows()}`;
+  } else if (_ofCurCode === 'FAT'){
+    const ck = ['Visual condition (damage / coating)','Heat / batch number matches MTC','Dimensional check (OD / WT / length)','Quantity matches delivery note','Certificates / documentation complete','Proper storage / handling on arrival'];
+    body += `<div class="of-sec"><div class="of-sec-t">🏭 FAT / Receiving Header</div><div class="of-grid">${ofInp('Report No.','no','text',true)}${ofInp('Date','date','date')}${ofInp('Related MAR No.','relatedMar')}${ofInp('Submitted By (Contractor)','submittedBy')}${ofInp('Reviewed By (PMC)','reviewedBy')}${ofSel('Type','fatType',['Factory Acceptance Test (FAT)','Site Receiving Inspection'])}</div></div>
+    <div class="of-sec"><div class="of-sec-t">1. Item / Equipment Details</div><div class="of-grid">${ofInp('Material / Equipment','itemName','text',true)}${ofInp('Heat No. / Batch No.','heatBatch')}${ofInp('MTC / Certificate Ref.','mtcRef')}${ofInp('Manufacturer / Vendor','vendor')}${ofInp('PO / Delivery Note No.','poNote')}${ofInp('Quantity Delivered','qty')}${ofInp('Quantity per MAR','qtyMar')}</div></div>
+    <div class="of-sec"><div class="of-sec-t">2. Receiving Inspection Checks (PMC Use)</div>${ck.map(it=>`<div class="of-yn-row"><span>${it}</span><select onchange="ofSetMap('comp','${it}',this.value)"><option value="">—</option><option value="Compliant"${(_ofData.comp||{})[it]==='Compliant'?' selected':''}>Compliant</option><option value="Non-Compliant"${(_ofData.comp||{})[it]==='Non-Compliant'?' selected':''}>Non-Compliant</option><option value="N/A"${(_ofData.comp||{})[it]==='N/A'?' selected':''}>N/A</option></select></div>`).join('')}<div style="margin-top:8px">${ofArea('Remarks','remarks')}</div></div>
+    <div class="of-sec"><div class="of-sec-t">3. Non-Conformance & 4. Disposition</div><div class="of-grid">${ofSel('Non-Conformance','ncrState',['None','NCR Raised'])}${ofInp('NCR No. (if raised)','ncrNo')}${ofArea('NCR Remarks','ncrRemarks',true)}${ofSel('Disposition','disposition',['Accepted — Released for storage / installation','Accepted with Punch List — close before commissioning / installation','Held / Quarantined — pending disposition','Rejected'],true)}${ofArea('Disposition Remarks / Comments','dispRemarks',true)}</div></div>${ofSig3Rows()}`;
+  } else if (_ofCurCode === 'MSR'){
+    const rs = ['Material unavailability','Vendor standard product range','Schedule constraint','Cost optimization','Other (specify below)'];
+    const rows = _ofData.msrRows || [{},{},{},{}];
+    body += `<div class="of-sec"><div class="of-sec-t">🔄 MSR Header</div><div class="of-grid">${ofInp('Request No.','no','text',true)}${ofInp('Date','date','date')}</div></div>
+    <div class="of-sec"><div class="of-sec-t">1. Item Description</div><div class="of-grid">${ofInp('Specified — Item/Component','specItem')}${ofInp('Proposed — Item/Component','propItem')}${ofInp('Specified — Material/Grade','specMat')}${ofInp('Proposed — Material/Grade','propMat')}${ofInp('Specified — Standard/Code','specStd')}${ofInp('Proposed — Standard/Code','propStd')}</div></div>
+    <div class="of-sec"><div class="of-sec-t">2. Reason for Substitution / Deviation</div>${ofChecks('Reasons','msrReasons',rs)}<div style="margin-top:6px">${ofArea('Details','msrDetails')}</div></div>
+    <div class="of-sec"><div class="of-sec-t">3. Technical Comparison</div><table class="of-tbl-in"><thead><tr><th>Property</th><th>Specified</th><th>Proposed</th><th>Compliant</th></tr></thead><tbody>${rows.map((rw,i)=>`<tr><td><input value="${esc(rw.p||'')}" oninput="ofSetMsrRow(${i},'p',this.value)"/></td><td><input value="${esc(rw.s||'')}" oninput="ofSetMsrRow(${i},'s',this.value)"/></td><td><input value="${esc(rw.pr||'')}" oninput="ofSetMsrRow(${i},'pr',this.value)"/></td><td><input value="${esc(rw.c||'')}" oninput="ofSetMsrRow(${i},'c',this.value)" placeholder="Y/N"/></td></tr>`).join('')}</tbody></table></div>
+    <div class="of-sec"><div class="of-sec-t">4. Contractor's Technical Justification & 5. Impact Assessment</div>${ofArea('Technical Justification','msrJust',true)}<div class="of-grid" style="margin-top:6px">${ofInp('Design / Structural','impDesign')}${ofInp('Schedule','impSched')}${ofInp('Cost','impCost')}${ofInp('HSE','impHse')}</div></div>
+    <div class="of-sec"><div class="of-sec-t">6. PMC Review & Recommendation</div><div class="of-grid">${ofInp('Reviewed By','pmcRevBy')}${ofInp('Discipline','pmcDisc')}${ofInp('Date','pmcDate','date')}${ofSel('Decision','reviewResult',['Approved','Approved with Comments','Rejected','Resubmit'])}${ofArea('Comments','comments',true)}</div></div>
+    <div class="of-sec"><div class="of-sec-t">7. Disposition & Sign-Off</div><div class="of-sig-grid"><div class="of-sig-box"><b>Contractor (DFECO)</b><input placeholder="Name" value="${esc(_ofData.msConN||'')}" oninput="ofSet('msConN',this.value)"/><input placeholder="Signature" value="${esc(_ofData.msConS||'')}" oninput="ofSet('msConS',this.value)"/><input type="date" value="${esc(_ofData.msConD||'')}" oninput="ofSet('msConD',this.value)"/></div><div class="of-sig-box"><b>PMC (FPE)</b><input placeholder="Name" value="${esc(_ofData.msPmcN||'')}" oninput="ofSet('msPmcN',this.value)"/><input placeholder="Signature" value="${esc(_ofData.msPmcS||'')}" oninput="ofSet('msPmcS',this.value)"/><input type="date" value="${esc(_ofData.msPmcD||'')}" oninput="ofSet('msPmcD',this.value)"/></div><div class="of-sig-box"><b>Owner (PNFE) — if req.</b><input placeholder="Name" value="${esc(_ofData.msOwnN||'')}" oninput="ofSet('msOwnN',this.value)"/><input placeholder="Signature" value="${esc(_ofData.msOwnS||'')}" oninput="ofSet('msOwnS',this.value)"/><input type="date" value="${esc(_ofData.msOwnD||'')}" oninput="ofSet('msOwnD',this.value)"/></div></div></div>`;
+  }
+  el.innerHTML = body;
+}
+
+/* ---------- EXACT A4 OFFICIAL PDF BUILDERS ---------- */
+function opChk(on, lbl){ return `<span class="op-chk">${on?'☑':'☐'}</span>${esc(lbl)} &nbsp;&nbsp;`; }
+function opHdr(title){
+  return `<table class="op-hdr"><tr>
+    <td style="width:16%"><img src="${LOGOS.contractor}" alt="Contractor"><div class="op-ltag">CONTRACTOR</div></td>
+    <td style="width:16%"><img src="${LOGOS.consultant}" alt="Consultant"><div class="op-ltag">CONSULTANT</div></td>
+    <td style="width:52%;padding:0">
+      <div style="border-bottom:1px solid #111;padding:3px;font-weight:800;font-size:10.5px">${OF_PROJ.company}</div>
+      <div style="border-bottom:1px solid #111;padding:3px;font-weight:800;font-size:10px">${OF_PROJ.name.replace(/\.$/,'')}</div>
+      <div style="padding:3px;font-weight:800;font-size:10.5px;text-decoration:underline">${esc(title)}</div>
+    </td>
+    <td style="width:16%"><img src="${LOGOS.client}" alt="Client"><div class="op-ltag">CLIENT</div></td>
+  </tr></table>`;
+}
+function opFtr(title, pageTxt){
+  return `<table class="op-ftr"><tr><td style="width:12%">TITLE:</td><td style="width:68%">${esc(title)}</td><td style="width:20%;text-align:center">${pageTxt}</td></tr></table>`;
+}
+function opProjTbl(){
+  return `<div class="op-sec-bar">Project Information:</div><table>
+    <tr><td class="op-lbl">Project Name</td><td>${OF_PROJ.name}</td></tr>
+    <tr><td class="op-lbl">Client / Owner</td><td>${OF_PROJ.client}</td></tr>
+    <tr><td class="op-lbl">Consultant</td><td>${OF_PROJ.consultant}</td></tr>
+    <tr><td class="op-lbl">Contractor</td><td>${OF_PROJ.contractor}</td></tr>
+  </table>`;
+}
+function opDiscRow(){
+  const cur = _ofData.discipline || '';
+  return OF_DISCS.map(d => opChk(cur===d, d==='Other'?('Other: '+(_ofData.discOther||'')):d)).join('');
+}
+function opSig3x2Pdf(){
+  const d = _ofData;
+  return `<div class="op-sec-bar">Contractor Confirmation:</div>
+  <table><tr><td colspan="3" style="font-size:9.5px">We hereby confirm that the submitted documents comply with contract requirements and have been reviewed prior to submission.</td></tr>
+  <tr class="op-th"><td>Site Manager</td><td>Construction Manager</td><td>Project Manager</td></tr>
+  <tr>
+    <td>Name: ${esc(d.cSiteN)}<br/>Signature: ${esc(d.cSiteS)}</td>
+    <td>Name: ${esc(d.cConN)}<br/>Signature: ${esc(d.cConS)}</td>
+    <td>Name: ${esc(d.cProjN)}<br/>Signature: ${esc(d.cProjS)}</td>
+  </tr></table>
+  <div class="op-sec-bar">Consultant Review:</div>
+  <table><tr class="op-th"><td>Site Manager</td><td>Construction Manager</td><td>Project Manager</td></tr>
+  <tr>
+    <td>Name: ${esc(d.kSiteN)}<br/>Signature: ${esc(d.kSiteS)}</td>
+    <td>Name: ${esc(d.kConN)}<br/>Signature: ${esc(d.kConS)}</td>
+    <td>Name: ${esc(d.kProjN)}<br/>Signature: ${esc(d.kProjS)}</td>
+  </tr>
+  <tr><td class="op-lbl" style="width:19%">Review Result:</td><td colspan="2">${OF_REV_RES.map(r=>opChk(d.reviewResult===r,r)).join('')}</td></tr>
+  <tr><td class="op-lbl" style="width:19%;height:34px;vertical-align:top">Comments:</td><td colspan="2" style="vertical-align:top">${esc(d.comments)}</td></tr></table>
+  <div class="op-sec-bar">Distribution:</div>
+  <table><tr><td>${OF_DIST.map(x=>opChk((d.dist||[]).includes(x),x)).join('')}</td></tr></table>`;
+}
+function opSig3RowsPdf(){
+  const d = _ofData;
+  return `<table>
+    <tr class="op-th"><td style="width:31%">Role</td><td style="width:27%">Name</td><td style="width:24%">Signature</td><td style="width:18%">Date</td></tr>
+    <tr><td><b>Contractor Representative (DFECO)</b></td><td>${esc(d.sgConN)}</td><td>${esc(d.sgConS)}</td><td>${esc(d.sgConD)}</td></tr>
+    <tr><td><b>PMC Representative (FPE)</b></td><td>${esc(d.sgPmcN)}</td><td>${esc(d.sgPmcS)}</td><td>${esc(d.sgPmcD)}</td></tr>
+    <tr><td><b>PMC Site Manager</b></td><td>${esc(d.sgMgrN)}</td><td>${esc(d.sgMgrS)}</td><td>${esc(d.sgMgrD)}</td></tr>
+  </table>`;
+}
+
+function buildOfficialPdfHtml(){
+  const d = _ofData;
+  const def = OF_DEFS.find(x => x.code === _ofCurCode) || OF_DEFS[0];
+  const T = def.title;
+  if (_ofCurCode === 'DSF'){
+    return `<div class="of-page">${opHdr(T)}${opProjTbl()}
+      <div class="op-sec-bar">Submittal Details:</div>
+      <table>
+        <tr><td class="op-lbl">Submittal No.</td><td><b>${esc(d.no)}</b></td></tr>
+        <tr><td class="op-lbl">Date Submitted</td><td>${esc(d.date)}</td></tr>
+        <tr><td class="op-lbl">Type of Submission</td><td>${OF_TYPES_SUB.map(x=>opChk(d.subType===x,x)).join('')}</td></tr>
+        <tr><td class="op-lbl">Discipline</td><td>${opDiscRow()}</td></tr>
+      </table>
+      <div class="op-sec-bar">Document details:</div>
+      <table>
+        <tr><td class="op-lbl">Document Title</td><td>${esc(d.docTitle)}</td></tr>
+        <tr><td class="op-lbl">Document No.</td><td>${esc(d.docNo)}</td></tr>
+        <tr><td class="op-lbl">Revision No.</td><td>${esc(d.revNo)}</td></tr>
+        <tr><td class="op-lbl">Revision Date</td><td>${esc(d.revDate)}</td></tr>
+        <tr><td class="op-lbl">Document Type</td><td>${['Method Statement.','Material Submittal.','Report.','Calculation.'].map(x=>opChk(d.docType===x,x)).join('')}${opChk(d.docType==='Other:','Other: '+(d.docTypeOther||''))}</td></tr>
+        <tr><td class="op-lbl">Prepared By</td><td>${esc(d.preparedBy)}</td></tr>
+        <tr><td class="op-lbl">Prepared Date</td><td>${esc(d.preparedDate)}</td></tr>
+      </table>
+      <div class="op-sec-bar">Supporting Documents:</div>
+      <table>
+        <tr><td class="op-lbl">Drawings Included</td><td>${opChk(d.drawingsInc==='Yes.','Yes.')}${opChk(d.drawingsInc==='No.','No.')}</td></tr>
+        <tr><td class="op-lbl">Specifications Reference</td><td>${esc(d.specRef)}</td></tr>
+        <tr><td class="op-lbl">BOQ / Contract Reference</td><td>${esc(d.boqRef)}</td></tr>
+        <tr><td class="op-lbl">Attachments List</td><td>${esc(d.attachments)}</td></tr>
+      </table>${opSig3x2Pdf()}${opFtr(T,'Page 1 of 1')}</div>`;
+  }
+  if (_ofCurCode === 'DRF'){
+    return `<div class="of-page">${opHdr(T)}${opProjTbl()}
+      <div class="op-sec-bar">Submittal Details:</div>
+      <table>
+        <tr><td class="op-lbl">Submittal No.</td><td><b>${esc(d.no)}</b></td></tr>
+        <tr><td class="op-lbl">Date Submitted</td><td>${esc(d.date)}</td></tr>
+        <tr><td class="op-lbl">Type of Submission</td><td>${OF_TYPES_SUB.map(x=>opChk(d.subType===x,x)).join('')}</td></tr>
+        <tr><td class="op-lbl">Discipline</td><td>${opDiscRow()}</td></tr>
+      </table>
+      <div class="op-sec-bar">Drawing Information:</div>
+      <table>
+        <tr><td class="op-lbl">Drawing Title</td><td>${esc(d.docTitle)}</td></tr>
+        <tr><td class="op-lbl">Drawing Number</td><td>${esc(d.docNo)}</td></tr>
+        <tr><td class="op-lbl">Revision No</td><td>${esc(d.revNo)}</td></tr>
+        <tr><td class="op-lbl">Revision Date</td><td>${esc(d.revDate)}</td></tr>
+        <tr><td class="op-lbl">Scale</td><td>${esc(d.scale)}</td></tr>
+        <tr><td class="op-lbl">Prepared By</td><td>${esc(d.preparedBy)}</td></tr>
+        <tr><td class="op-lbl">Submittal Status</td><td>${esc(d.subStatus)}</td></tr>
+        <tr><td class="op-lbl">Purpose of Submission</td><td>${esc(d.purpose)}</td></tr>
+        <tr><td class="op-lbl">Related Specifications / BOQ Section</td><td>${esc(d.specRef)}</td></tr>
+      </table>${opSig3x2Pdf()}${opFtr(T,'Page 1 of 1')}</div>`;
+  }
+  if (_ofCurCode === 'WIF'){
+    const ynItems = ['Materials Approved','Workmanship Acceptable','Drawings Compliance','Safety Requirements Met','Site Preparation Complete'];
+    return `<div class="of-page">${opHdr(T)}${opProjTbl()}
+      <div class="op-sec-bar">Inspection Details:</div>
+      <table>
+        <tr><td class="op-lbl">Request No.</td><td><b>${esc(d.no)}</b></td></tr>
+        <tr><td class="op-lbl">Date</td><td>${esc(d.date)}</td></tr>
+        <tr><td class="op-lbl">Time</td><td>${esc(d.time)}</td></tr>
+        <tr><td class="op-lbl">Location / Area</td><td>${esc(d.location)}</td></tr>
+        <tr><td class="op-lbl">Discipline</td><td>${opDiscRow()}</td></tr>
+      </table>
+      <div class="op-sec-bar">Work Description:</div>
+      <table>
+        <tr><td class="op-lbl">Activity Inspected</td><td>${esc(d.activity)}</td></tr>
+        <tr><td class="op-lbl">Reference Drawing No.</td><td>${esc(d.refDrawing)}</td></tr>
+        <tr><td class="op-lbl">Specification Reference</td><td>${esc(d.specRef)}</td></tr>
+        <tr><td class="op-lbl">Method Statement Ref. (if any)</td><td>${esc(d.msRef)}</td></tr>
+      </table>
+      <div class="op-sec-bar">Preconditions Checklist:</div>
+      <table>
+        ${ynItems.map(it=>`<tr><td class="op-lbl">${it}</td><td>${opChk((d.yn||{})[it]==='Yes','Yes.')}${opChk((d.yn||{})[it]==='No','No.')}</td></tr>`).join('')}
+        <tr><td class="op-lbl">Remarks</td><td>${esc(d.remarks)}</td></tr>
+      </table>${opSig3x2Pdf()}${opFtr(T,'Page 1 of 1')}</div>`;
+  }
+  if (_ofCurCode === 'SAR'){
+    const pc = ['Approved Shop Drawings.','Approved Material Submittals.','Approved Method Statement.','Approved Work Inspection Request (where applicable).','Site readiness confirmed.','HSE requirements in place.','Required manpower & equipment available.'];
+    const at = ['Shop Drawings.','Method Statement.','Material Approvals.','Inspection Requests.'];
+    return `<div class="of-page">${opHdr(T)}${opProjTbl()}
+      <div class="op-sec-bar">Request Details:</div>
+      <table>
+        <tr><td class="op-lbl">Request No.</td><td><b>${esc(d.no)}</b></td></tr>
+        <tr><td class="op-lbl">Date</td><td>${esc(d.date)}</td></tr>
+        <tr><td class="op-lbl">Location / Area</td><td>${esc(d.location)}</td></tr>
+        <tr><td class="op-lbl">Discipline</td><td>${opDiscRow()}</td></tr>
+      </table>
+      <div class="op-sec-bar">Activity Information:</div>
+      <table>
+        <tr><td class="op-lbl">Activity Description</td><td>${esc(d.activity)}</td></tr>
+        <tr><td class="op-lbl">Start Date Planned</td><td>${esc(d.startDate)}</td></tr>
+        <tr><td class="op-lbl">Expected Duration</td><td>${esc(d.duration)}</td></tr>
+        <tr><td class="op-lbl">Related Drawing No.</td><td>${esc(d.refDrawing)}</td></tr>
+        <tr><td class="op-lbl">Specification Reference</td><td>${esc(d.specRef)}</td></tr>
+        <tr><td class="op-lbl">Method Statement Ref.</td><td>${esc(d.msRef)}</td></tr>
+      </table>
+      <div class="op-sec-bar">Preconditions Checklist:</div>
+      <table><tr><td>${pc.map(x=>opChk((d.precondChecks||[]).includes(x),x)).join('')}</td></tr></table>
+      <div class="op-sec-bar">Attachments:</div>
+      <table>
+        <tr><td colspan="2">${at.map(x=>opChk((d.attachChecks||[]).includes(x),x)).join('')}${opChk(Boolean(d.attachOther),'Other: '+(d.attachOther||''))}</td></tr>
+        <tr><td class="op-lbl">Remarks</td><td>${esc(d.remarks)}</td></tr>
+        <tr><td class="op-lbl">Notes</td><td>${esc(d.notes)}</td></tr>
+      </table>${opSig3x2Pdf()}${opFtr(T,'Page 1 of 1')}</div>`;
+  }
+  if (_ofCurCode === 'SIF'){
+    return `<div class="of-page">${opHdr(T)}${opProjTbl()}
+      <div class="op-sec-bar">Instruction Details:</div>
+      <table>
+        <tr><td class="op-lbl">Instruction No.</td><td><b>${esc(d.no)}</b></td></tr>
+        <tr><td class="op-lbl" style="height:360px;vertical-align:top">Subject of instruction</td><td style="vertical-align:top;white-space:pre-wrap;padding:8px">${esc(d.subject)}</td></tr>
+        <tr><td class="op-lbl">Date Submitted</td><td>${esc(d.date)}</td></tr>
+        <tr><td class="op-lbl">Submitted By</td><td>${esc(d.submittedBy)}</td></tr>
+      </table>${opFtr(T,'Page 1 of 1')}</div>`;
+  }
+  if (_ofCurCode === 'MAR'){
+    const ck = ['Material grade matches specification','Pressure / temperature rating adequate','Dimensional standard correct','Certification adequate (MTC / CoC)','Vendor pre-qualified / approved'];
+    const att = ['Datasheet','Compliance Statement','Mill Test Certificate (MTC)','Catalogue / Drawing','QA/QC Plan','Delivery Schedule'];
+    const decs = ['Approved — Proceed to procurement / manufacture','Approved with Comments — resubmission not required','Revise & Resubmit — resubmission required','Rejected'];
+    return `<div class="of-page">${opHdr(T)}
+      <table>
+        <tr><td class="op-lbl">MAR form No.</td><td><b>${esc(d.no)}</b></td></tr>
+        <tr><td class="op-lbl">Date</td><td>${esc(d.date)}</td></tr>
+        <tr><td class="op-lbl">Submitted By (Contractor)</td><td>${esc(d.submittedBy)}</td></tr>
+        <tr><td class="op-lbl">Reviewed By (PMC)</td><td>${esc(d.reviewedBy)}</td></tr>
+      </table>
+      <div class="op-sec-bar center">1. MATERIAL DESCRIPTION</div>
+      <table>
+        <tr><td class="op-lbl">Material / Item Name</td><td>${esc(d.itemName)}</td></tr>
+        <tr><td class="op-lbl">Line / Tag No.</td><td>${esc(d.lineTag)}</td></tr>
+        <tr><td class="op-lbl">Specification / Standard</td><td>${esc(d.specRef)}</td></tr>
+        <tr><td class="op-lbl">Diameter / Size</td><td>${esc(d.sizeDia)}</td></tr>
+        <tr><td class="op-lbl">Design Pressure / Temp.</td><td>${esc(d.designPT)}</td></tr>
+        <tr><td class="op-lbl">Quantity</td><td>${esc(d.qty)}</td></tr>
+        <tr><td class="op-lbl">Manufacturer</td><td>${esc(d.manufacturer)}</td></tr>
+        <tr><td class="op-lbl">Vendor / Supplier</td><td>${esc(d.vendor)}</td></tr>
+        <tr><td class="op-lbl">Country of Origin</td><td>${esc(d.origin)}</td></tr>
+      </table>
+      <div class="op-sec-bar center">2. ATTACHMENTS SUBMITTED</div>
+      <div style="padding:6px 4px">${att.map(x=>opChk((d.attachChecks||[]).includes(x),x)).join('')}<br/>${opChk(Boolean(d.attachOther),'Other: '+(d.attachOther||''))}</div>
+      <div class="op-sec-bar center">3. COMPLIANCE CHECK (PMC USE)</div>
+      <table>
+        <tr class="op-th"><td style="text-align:left;width:55%">Check</td><td>Compliant</td><td>Non-Compliant</td><td>N/A</td></tr>
+        ${ck.map(it=>`<tr><td>${it}</td><td style="text-align:center">${(d.comp||{})[it]==='Compliant'?'✔':''}</td><td style="text-align:center">${(d.comp||{})[it]==='Non-Compliant'?'✔':''}</td><td style="text-align:center">${(d.comp||{})[it]==='N/A'?'✔':''}</td></tr>`).join('')}
+      </table>
+      <b>Remarks:</b><div class="op-box">${esc(d.remarks)}</div>${opFtr(T,'Page 1 of 2')}</div>
+    <div class="of-page">${opHdr(T)}
+      <div class="op-sec-bar center">4. PMC DECISION</div>
+      <div style="padding:6px 4px;line-height:1.9">${decs.map(x=>`<div>${opChk(d.marDecision===x,x)}</div>`).join('')}</div>
+      <b>Remarks / Comments:</b><div class="op-box" style="min-height:86px">${esc(d.comments)}</div>
+      <div style="height:10px"></div>${opSig3RowsPdf()}${opFtr(T,'Page 2 of 2')}</div>`;
+  }
+  if (_ofCurCode === 'FAT'){
+    const ck = ['Visual condition (damage / coating)','Heat / batch number matches MTC','Dimensional check (OD / WT / length)','Quantity matches delivery note','Certificates / documentation complete','Proper storage / handling on arrival'];
+    const disps = ['Accepted — Released for storage / installation','Accepted with Punch List — close before commissioning / installation','Held / Quarantined — pending disposition','Rejected'];
+    return `<div class="of-page">${opHdr(T)}
+      <table>
+        <tr><td class="op-lbl">Report No.</td><td><b>${esc(d.no)}</b></td></tr>
+        <tr><td class="op-lbl">Date</td><td>${esc(d.date)}</td></tr>
+        <tr><td class="op-lbl">Related MAR No.</td><td>${esc(d.relatedMar)}</td></tr>
+        <tr><td class="op-lbl">Submitted By (Contractor)</td><td>${esc(d.submittedBy)}</td></tr>
+        <tr><td class="op-lbl">Reviewed By (PMC)</td><td>${esc(d.reviewedBy)}</td></tr>
+      </table>
+      <div style="padding:5px 2px"><b>Type:</b> &nbsp; ${opChk(d.fatType==='Factory Acceptance Test (FAT)','Factory Acceptance Test (FAT)')}${opChk(d.fatType==='Site Receiving Inspection','Site Receiving Inspection')}</div>
+      <div class="op-sec-bar center">1. ITEM / EQUIPMENT DETAILS</div>
+      <table>
+        <tr><td class="op-lbl">Material / Equipment</td><td>${esc(d.itemName)}</td></tr>
+        <tr><td class="op-lbl">Heat No. / Batch No.</td><td>${esc(d.heatBatch)}</td></tr>
+        <tr><td class="op-lbl">MTC / Certificate Ref.</td><td>${esc(d.mtcRef)}</td></tr>
+        <tr><td class="op-lbl">Manufacturer / Vendor</td><td>${esc(d.vendor)}</td></tr>
+        <tr><td class="op-lbl">PO / Delivery Note No.</td><td>${esc(d.poNote)}</td></tr>
+        <tr><td class="op-lbl">Quantity Delivered</td><td>${esc(d.qty)}</td></tr>
+        <tr><td class="op-lbl">Quantity per MAR</td><td>${esc(d.qtyMar)}</td></tr>
+      </table>
+      <div class="op-sec-bar center">2. RECEIVING INSPECTION CHECKS (PMC USE)</div>
+      <table>
+        <tr class="op-th"><td style="text-align:left;width:55%">Check</td><td>Compliant</td><td>Non-Compliant</td><td>N/A</td></tr>
+        ${ck.map(it=>`<tr><td>${it}</td><td style="text-align:center">${(d.comp||{})[it]==='Compliant'?'✔':''}</td><td style="text-align:center">${(d.comp||{})[it]==='Non-Compliant'?'✔':''}</td><td style="text-align:center">${(d.comp||{})[it]==='N/A'?'✔':''}</td></tr>`).join('')}
+      </table>
+      <b>Remarks:</b><div class="op-box" style="min-height:95px">${esc(d.remarks)}</div>${opFtr(T,'Page 1 of 2')}</div>
+    <div class="of-page">${opHdr(T)}
+      <div class="op-sec-bar center">3. NON-CONFORMANCE</div>
+      <div style="padding:6px 4px;line-height:1.8">${opChk(d.ncrState==='None','None')}<br/>${opChk(d.ncrState==='NCR Raised','NCR Raised — NCR No.: '+(d.ncrNo||'__________')+' (attach separately)')}</div>
+      <b>Remarks / Comments:</b><div class="op-box">${esc(d.ncrRemarks)}</div>
+      <div class="op-sec-bar center">4. DISPOSITION</div>
+      <div style="padding:6px 4px;line-height:1.8">${disps.map(x=>`<div>${opChk(d.disposition===x,x)}</div>`).join('')}</div>
+      <b>Remarks / Comments:</b><div class="op-box">${esc(d.dispRemarks)}</div>
+      <div style="height:10px"></div>${opSig3RowsPdf()}${opFtr(T,'Page 2 of 2')}</div>`;
+  }
+  // MSR
+  const rs = ['Material unavailability','Vendor standard product range','Schedule constraint','Cost optimization','Other (specify below)'];
+  const rows = d.msrRows || [{},{},{},{}];
+  return `<div class="of-page">${opHdr(T)}${opProjTbl()}
+    <table><tr><td class="op-lbl">Request No.</td><td><b>${esc(d.no)}</b></td></tr></table>
+    <div class="op-sec-bar">1. ITEM DESCRIPTION</div>
+    <table>
+      <tr class="op-th"><td style="width:50%">As Specified (Approved Design/Spec)</td><td style="width:50%">Proposed Substitute</td></tr>
+      <tr><td>Item/Component: ${esc(d.specItem)}<br/>Material/Grade: ${esc(d.specMat)}<br/>Standard/Code: ${esc(d.specStd)}</td>
+          <td>Item/Component: ${esc(d.propItem)}<br/>Material/Grade: ${esc(d.propMat)}<br/>Standard/Code: ${esc(d.propStd)}</td></tr>
+    </table>
+    <div class="op-sec-bar">2. REASON FOR SUBSTITUTION / DEVIATION</div>
+    <div style="padding:5px 4px">${rs.map(x=>opChk((d.msrReasons||[]).includes(x),x)).join('')}<br/><b>Details:</b> ${esc(d.msrDetails)}</div>
+    <div class="op-sec-bar">3. TECHNICAL COMPARISON</div>
+    <table><tr class="op-th"><td>Property</td><td>Specified</td><td>Proposed</td><td>Compliant (Y/N)</td></tr>
+    ${rows.map(rw=>`<tr><td>${esc(rw.p||'&nbsp;')}</td><td>${esc(rw.s||'')}</td><td>${esc(rw.pr||'')}</td><td style="text-align:center">${esc(rw.c||'')}</td></tr>`).join('')}</table>
+    <div class="op-sec-bar">4. CONTRACTOR'S TECHNICAL JUSTIFICATION</div>
+    <div class="op-box" style="min-height:46px">${esc(d.msrJust)}</div>
+    <div class="op-sec-bar">5. IMPACT ASSESSMENT</div>
+    <table><tr class="op-th"><td>Design/Structural</td><td>Schedule</td><td>Cost</td><td>HSE</td></tr>
+    <tr><td>${esc(d.impDesign||'&nbsp;')}</td><td>${esc(d.impSched)}</td><td>${esc(d.impCost)}</td><td>${esc(d.impHse)}</td></tr></table>
+    <div class="op-sec-bar">6. PMC REVIEW & RECOMMENDATION</div>
+    <table><tr class="op-th"><td>Reviewed By</td><td>Discipline</td><td>Date</td></tr>
+    <tr><td>${esc(d.pmcRevBy||'&nbsp;')}</td><td>${esc(d.pmcDisc)}</td><td>${esc(d.pmcDate)}</td></tr></table>
+    <div style="padding:4px"><b>Comments:</b> ${esc(d.comments)}<br/>${['Approved','Approved with Comments','Rejected','Resubmit'].map(x=>opChk(d.reviewResult===x,x)).join('')}</div>
+    <div class="op-sec-bar">7. DISPOSITION & SIGN-OFF</div>
+    <table><tr class="op-th"><td>Contractor (DFECO)</td><td>PMC (FPE)</td><td>Owner (PNFE) — if required</td></tr>
+    <tr><td>Name: ${esc(d.msConN)}<br/>Signature: ${esc(d.msConS)}<br/>Date: ${esc(d.msConD)}</td>
+        <td>Name: ${esc(d.msPmcN)}<br/>Signature: ${esc(d.msPmcS)}<br/>Date: ${esc(d.msPmcD)}</td>
+        <td>Name: ${esc(d.msOwnN)}<br/>Signature: ${esc(d.msOwnS)}<br/>Date: ${esc(d.msOwnD)}</td></tr></table>${opFtr(T,'Page 1 of 1')}</div>`;
+}
+
+function previewOfficialPdf(){
+  const pagesEl = document.getElementById('of-pdf-pages');
+  const titleEl = document.getElementById('of-pdf-bar-title');
+  if (titleEl) titleEl.textContent = (_ofData.no || _ofCurCode) + ' — PDF';
+  if (pagesEl) pagesEl.innerHTML = buildOfficialPdfHtml();
+  const ov = document.getElementById('of-pdf-overlay');
+  if (ov) ov.classList.add('open');
+}
+function closeOfficialPdf(){
+  const ov = document.getElementById('of-pdf-overlay');
+  if (ov) ov.classList.remove('open');
+  document.body.classList.remove('of-printing');
+}
+function printOfficialPdf(){
+  document.body.classList.add('of-printing');
+  window.print();
+  setTimeout(()=>document.body.classList.remove('of-printing'), 400);
+}
+
+async function saveOfficialForm(){
+  if (!requireEditor()) return;
+  const d = _ofData;
+  const def = OF_DEFS.find(x => x.code === _ofCurCode) || OF_DEFS[0];
+  const title = d.docTitle || d.itemName || d.activity || d.subject || d.specItem || d.no || def.title;
+
+  // Save full form JSON locally so every detail & signature stays reopenable anytime
+  const saved = getOfficialSaved();
+  const existingIdx = saved.findIndex(x => x.code === _ofCurCode && x.no === d.no);
+  const entry = { code:_ofCurCode, no:d.no, title:title, date:d.date||ofToday(), data:JSON.parse(JSON.stringify(d)) };
+  if (existingIdx >= 0) saved[existingIdx] = entry;
+  else saved.unshift(entry);
+  localStorage.setItem('dcs_official_drafts', JSON.stringify(saved.slice(0, 50)));
+
+  // Save summary row into existing Google Sheet without altering any column or breaking older views
+  const payload = {
+    action: 'add',
+    submittalNo: d.no || ofDefaultNo(_ofCurCode),
+    name: title,
+    department: 'official forms',
+    discipline: String(d.discipline || d.pmcDisc || 'Civil').replace(/\.$/, ''),
+    description: def.code + ' – ' + def.en,
+    rev: String(d.revNo || '0'),
+    dateS: d.date || ofToday(),
+    dateR: '',
+    response: d.comments || d.remarks || d.dispRemarks || '',
+    status: String(d.reviewResult || d.marDecision || d.disposition || 'Reviwed').replace(/\.$/, '').split('—')[0].trim(),
+    link: ''
+  };
+  const btn = document.getElementById('of-btn-save');
+  if (btn){ btn.disabled = true; btn.textContent = curLang==='ar'?'جاري الحفظ...':'Saving...'; }
+  try {
+    const api = (localStorage.getItem('petronor_api_url') || API_URL || '').trim();
+    await fetch(api, { method:'POST', body: JSON.stringify(payload) });
+    toast(curLang==='ar' ? '✓ تم حفظ النموذج محلياً وفي السجل' : '✓ Form saved locally & to Sheet');
+    if (typeof syncSheet === 'function') syncSheet();
+  } catch(e) {
+    toast(curLang==='ar' ? '✓ حُفظ محلياً (تعذّر الوصول للشيت)' : '✓ Saved locally (Sheet unreachable)');
+  } finally {
+    if (btn){ btn.disabled = false; btn.textContent = curLang==='ar'?'💾 حفظ في الشيت':'💾 Save to Sheet'; }
+  }
 }
 </script>
 
