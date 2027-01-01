@@ -728,7 +728,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
         </button>
 
         <!-- Row 2 -->
-        <button class="card" type="button" onclick="openList('ALL',t('d_reg'))">
+        <button class="card" type="button" onclick="openRegHub()">
           <span class="bdg" id="b-all">0</span>
           <div class="ico bl"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="16" y2="11"/></svg></div>
           <b data-i18n="d_reg">Register</b><small data-i18n="ds_reg">All Docs</small>
@@ -866,6 +866,52 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
   </section>
 
   <!-- ============ REPORTS ============ -->
+  <section id="s-reg-hub" class="screen">
+    <header class="subh">
+      <button class="pill" onclick="go('home')" data-i18n="btn_back">← Back</button>
+      <h2 data-i18n="d_reg">Register</h2>
+    </header>
+    <div class="scroll">
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+        <button class="card feat" type="button" onclick="openList('ALL',t('d_reg'))">
+          <span class="bdg" id="b-reg-all">0</span>
+          <div class="ico bl">📚</div>
+          <b data-i18n="d_reg">Register</b>
+          <small data-i18n="ds_reg">All Docs</small>
+        </button>
+        <button class="card feat" type="button" onclick="openFilesHub()">
+          <span class="bdg" id="b-reg-files">0</span>
+          <div class="ico mx">🗂️</div>
+          <b data-i18n="rh_files">Uploaded Files</b>
+          <small data-i18n="rh_files_s">Manual &amp; Drive</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-files-hub" class="screen">
+    <header class="subh">
+      <button class="pill" onclick="go('reg-hub')" data-i18n="btn_back">← Back</button>
+      <h2 data-i18n="rh_files">Uploaded Files</h2>
+    </header>
+    <div class="scroll">
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+        <button class="card feat" type="button" onclick="openList('SRC_MANUAL',t('fs_manual'))">
+          <span class="bdg" id="b-fs-manual">0</span>
+          <div class="ico ok3d">📤</div>
+          <b data-i18n="fs_manual">Manual Uploads</b>
+          <small data-i18n="fs_manual_s">From App</small>
+        </button>
+        <button class="card feat" type="button" onclick="openList('SRC_AUTO',t('fs_auto'))">
+          <span class="bdg" id="b-fs-auto">0</span>
+          <div class="ico bl">☁️</div>
+          <b data-i18n="fs_auto">Drive Auto-Linked</b>
+          <small data-i18n="fs_auto_s">From Drive Folder</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <section id="s-reports" class="screen">
     <header class="subh">
       <button class="pill" onclick="go('home')" data-i18n="btn_back">← Back</button>
@@ -928,6 +974,12 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
           <b data-i18n="r_cust">Custom Filter</b>
           <small data-i18n="rs_cust">Status &amp; Date</small>
         </button>
+        <button class="card feat" type="button" onclick="openReportView('FILESOURCE')">
+          <span class="bdg" id="rb-files">0</span>
+          <div class="ico bl">🗂️</div>
+          <b data-i18n="r_fsrc">By File Source</b>
+          <small data-i18n="rs_fsrc">Manual &amp; Drive</small>
+        </button>
       </div>
     </div>
   </section>
@@ -958,6 +1010,15 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
             <label data-i18n="rf_disc">Discipline</label>
             <select id="rf-disc" onchange="renderReportView()">
               <option value="ALL">All Disciplines</option>
+            </select>
+          </div>
+          <div>
+            <label data-i18n="rf_source">File Source</label>
+            <select id="rf-source" onchange="renderReportView()">
+              <option value="ALL" data-i18n="fs_all">All File Sources</option>
+              <option value="MANUAL" data-i18n="fs_manual">Manual Uploads</option>
+              <option value="AUTO" data-i18n="fs_auto">Drive Auto-Linked</option>
+              <option value="NONE" data-i18n="fs_none">No File Attached</option>
             </select>
           </div>
           <div>
@@ -1777,6 +1838,7 @@ async function syncSheet(){
 }
 
 function updateUI(){
+  if(typeof updateFileSourceBadges==='function')updateFileSourceBadges();
   const tot=docs.length;
   const app=docs.filter(d=>String(d.status).toLowerCase()==='approved').length;
   const pen=tot-app;
@@ -1812,18 +1874,20 @@ function renderList(){
   const list=docs.filter(d=>{
     if(curFilter==='DRAW'&&!String(d.description).toLowerCase().includes('drawing'))return false;
     if(curFilter==='QCQA'&&d.department!=='inspection department')return false;
+    if(curFilter==='SRC_MANUAL'&&getFileSource(d)!=='MANUAL')return false;
+    if(curFilter==='SRC_AUTO'&&getFileSource(d)!=='AUTO')return false;
     if(String(curFilter).startsWith('FORM:')){
       const fc=curFilter.slice(5).toUpperCase();
       const hay=(String(d.submittalNo||'')+' '+String(d.description||'')).toUpperCase();
       if(!hay.includes(fc)) return false;
-    } else if(!['ALL','DRAW','QCQA'].includes(curFilter)&&d.discipline!==curFilter)return false;
+    } else if(!['ALL','DRAW','QCQA','SRC_MANUAL','SRC_AUTO'].includes(curFilter)&&d.discipline!==curFilter)return false;
     return !q||[d.submittalNo,d.name,d.discipline,d.status].some(x=>String(x||'').toLowerCase().includes(q));
   });
   const el=document.getElementById('list');
   if(!list.length){el.innerHTML=`<div class="panel" style="text-align:center">${t('empty_docs')}</div>`;return}
   el.innerHTML=list.map(d=>{
     const cls=stCls(d.status);const idx=docs.indexOf(d);
-    return `<div class="doc ${cls}" data-idx="${idx}"><div class="c"><span>${esc(d.submittalNo)}</span><span class="st ${cls}">${esc(d.status)}</span></div><div class="n">${esc(d.name)}</div><div class="m"><span>${esc(d.discipline)} • Rev ${esc(d.rev||'0')}</span><span style="color:var(--b2);font-weight:700">${t('edit_ico')}</span></div></div>`;
+    return `<div class="doc ${cls}" data-idx="${idx}"><div class="c"><span>${esc(d.submittalNo)}</span><span class="st ${cls}">${esc(d.status)}</span></div><div class="n">${esc(d.name)}</div><div class="m"><span>${esc(d.discipline)} • Rev ${esc(d.rev||'0')}${getFileSource(d)==='MANUAL'?' • 📤':(getFileSource(d)==='AUTO'?' • ☁️':'')}</span><span style="color:var(--b2);font-weight:700">${t('edit_ico')}</span></div></div>`;
   }).join('');
   el.querySelectorAll('.doc').forEach(card=>card.addEventListener('click',()=>openModal(docs[Number(card.getAttribute('data-idx'))])));
 }
@@ -1835,7 +1899,7 @@ function openDash(){
   go('dash');
 }
 
-function openReports(){
+function openReports(){if(typeof updateFileSourceBadges==='function')updateFileSourceBadges();
   const tot=docs.length,app=docs.filter(d=>String(d.status).toLowerCase()==='approved').length,pct=tot?Math.round(app/tot*100):0;
   document.getElementById('rep-summary').innerHTML=curLang==='ar'?`إجمالي الوثائق: <b>${tot}</b><br>المعتمدة: <b>${app}</b> (${pct}%)<br>قيد المتابعة: <b>${tot-app}</b>`:`Total Documents: <b>${tot}</b><br>Approved: <b>${app}</b> (${pct}%)<br>Pending: <b>${tot-app}</b>`;
   const c={};docs.forEach(d=>{const k=d.discipline||'OTHER';c[k]=(c[k]||0)+1});
@@ -2277,6 +2341,10 @@ const I18N = {
     r_rvs:'Revise', rs_rvs:'Resubmit', r_rej:'Rejected', rs_rej:'Unapproved',
     r_ovd:'Overdue', rs_ovd:'Pending Days', r_disc:'By Discipline', rs_disc:'Breakdown',
     r_cust:'Custom Filter', rs_cust:'Status & Date',
+    r_fsrc:'By File Source', rs_fsrc:'Manual & Drive', rf_source:'File Source',
+    rh_files:'Uploaded Files', rh_files_s:'Manual & Drive',
+    fs_all:'All File Sources', fs_manual:'Manual Uploads', fs_manual_s:'From App',
+    fs_auto:'Drive Auto-Linked', fs_auto_s:'From Drive Folder', fs_none:'No File Attached',
     rf_status:'Status', rf_disc:'Discipline', rf_from:'From Date', rf_to:'To Date',
     rc_status_dist:'Status Distribution', rc_disc_break:'By Discipline',
     btn_pdf_short:'PDF', btn_wa_short:'WhatsApp',
@@ -2455,6 +2523,10 @@ const I18N = {
     r_rvs:'إعادة تقديم', rs_rvs:'تعديل وإعادة', r_rej:'المرفوضة', rs_rej:'غير معتمدة',
     r_ovd:'المتأخرة', rs_ovd:'أيام الانتظار', r_disc:'حسب التخصص', rs_disc:'تفصيل كامل',
     r_cust:'تقرير مخصص', rs_cust:'حالة وتاريخ',
+    r_fsrc:'حسب مصدر الملف', rs_fsrc:'يدوي ومن Drive', rf_source:'مصدر الملف',
+    rh_files:'الملفات المرفوعة', rh_files_s:'يدوي ومن Drive',
+    fs_all:'كل المصادر', fs_manual:'المرفوعة يدوياً', fs_manual_s:'من التطبيق',
+    fs_auto:'المربوطة من Drive', fs_auto_s:'من مجلد Drive', fs_none:'بدون ملف مرفوع',
     rf_status:'الحالة', rf_disc:'التخصص', rf_from:'من تاريخ', rf_to:'إلى تاريخ',
     rc_status_dist:'توزيع الحالات', rc_disc_break:'حسب التخصص',
     btn_pdf_short:'PDF', btn_wa_short:'واتساب',
@@ -2726,13 +2798,14 @@ function openReportView(mode){
   document.getElementById('rf-status').value = ['APPROVED','REVIEWED','COMMENTS','REVISE','REJECTED'].includes(mode) ? mode : (mode==='OVERDUE'?'PENDING':'ALL');
   document.getElementById('rf-from').value = '';
   document.getElementById('rf-to').value = '';
-  const showFilters = (mode==='CUSTOM' || mode==='DISCIPLINE');
+  const rfSrc = document.getElementById('rf-source'); if(rfSrc) rfSrc.value = 'ALL';
+  const showFilters = (mode==='CUSTOM' || mode==='DISCIPLINE' || mode==='FILESOURCE');
   document.getElementById('rv-filter-panel').style.display = showFilters ? 'block' : 'none';
-  document.getElementById('rv-charts-panel').style.display = (mode==='GENERAL' || mode==='DISCIPLINE' || mode==='CUSTOM') ? 'block' : 'none';
+  document.getElementById('rv-charts-panel').style.display = (mode==='GENERAL' || mode==='DISCIPLINE' || mode==='CUSTOM' || mode==='FILESOURCE') ? 'block' : 'none';
   const titles = {
     GENERAL:t('r_gen'), APPROVED:t('r_app'), REVIEWED:t('r_rev'),
     COMMENTS:t('r_com'), REVISE:t('r_rvs'), REJECTED:t('r_rej'),
-    OVERDUE:t('r_ovd'), DISCIPLINE:t('r_disc'), CUSTOM:t('r_cust')
+    OVERDUE:t('r_ovd'), DISCIPLINE:t('r_disc'), CUSTOM:t('r_cust'), FILESOURCE:t('r_fsrc')
   };
   document.getElementById('rv-title').textContent = titles[mode] || t('h_reports');
   renderReportView();
@@ -2743,6 +2816,7 @@ function renderReportView(){
   const dsF = document.getElementById('rf-disc').value;
   const fFrom = document.getElementById('rf-from').value;
   const fTo = document.getElementById('rf-to').value;
+  const srcF = (document.getElementById('rf-source') ? document.getElementById('rf-source').value : 'ALL');
 
   curRepDocs = docs.filter(d => {
     const sk = docStatusKey(d.status);
@@ -2759,6 +2833,7 @@ function renderReportView(){
     const dDate = String(d.dateS||'').slice(0,10);
     if(fFrom && dDate && dDate < fFrom) return false;
     if(fTo && dDate && dDate > fTo) return false;
+    if(srcF && srcF !== 'ALL' && getFileSource(d) !== srcF) return false;
     return true;
   });
 
@@ -4820,7 +4895,7 @@ async function runAutoDriveSync(){
          + (j.multiMatch ? (' • ' + j.multiMatch + ' duplicate matches (newest picked)') : ''));
     if (st) st.textContent = msg;
     toast(msg);
-    if (typeof syncDocs === 'function') syncDocs();
+    if (typeof syncSheet === 'function') { await syncSheet(); } if (typeof updateFileSourceBadges === 'function') { updateFileSourceBadges(); }
   } catch(e){
     const errTxt = (curLang==='ar' ? '✕ فشل الربط: ' : '✕ Link failed: ') + (e.message || e);
     if (st) st.textContent = errTxt;
@@ -4850,7 +4925,7 @@ async function runUndoAutoDriveLinks(){
       : ('✓ Removed ' + j.removed + ' auto-links — manual files untouched');
     if (st) st.textContent = msg;
     toast(msg);
-    if (typeof syncDocs === 'function') syncDocs();
+    if (typeof syncSheet === 'function') { await syncSheet(); } if (typeof updateFileSourceBadges === 'function') { updateFileSourceBadges(); }
   } catch(e){
     const errTxt = (curLang==='ar' ? '✕ فشل الإلغاء: ' : '✕ Undo failed: ') + (e.message || e);
     if (st) st.textContent = errTxt;
@@ -4860,6 +4935,36 @@ async function runUndoAutoDriveLinks(){
   }
 }
 
+
+/* === v8.7: File Source Classification, Reg Hub & Files Hub === */
+function getFileSource(d){
+  const lnk = String((d && d.link) || '').trim();
+  if (!/^https?:\/\//i.test(lnk)) return 'NONE';
+  return lnk.indexOf('&auto=1') !== -1 ? 'AUTO' : 'MANUAL';
+}
+function updateFileSourceBadges(){
+  const list = Array.isArray(docs) ? docs : [];
+  let manual = 0, auto = 0;
+  for (let i = 0; i < list.length; i++){
+    const s = getFileSource(list[i]);
+    if (s === 'MANUAL') manual++;
+    else if (s === 'AUTO') auto++;
+  }
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('b-reg-all', list.length);
+  set('b-reg-files', manual + auto);
+  set('b-fs-manual', manual);
+  set('b-fs-auto', auto);
+  set('rb-files', manual + auto);
+}
+function openRegHub(){
+  updateFileSourceBadges();
+  go('reg-hub');
+}
+function openFilesHub(){
+  updateFileSourceBadges();
+  go('files-hub');
+}
 </script>
 
   <!-- ============ OFFICIAL PDF PREVIEW MODAL ============ -->
