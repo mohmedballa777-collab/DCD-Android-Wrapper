@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-  <meta name="theme-color" content="#0A3641" />
+  <meta name="theme-color" content="#1877F2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DCS" />
@@ -247,7 +247,7 @@
       background:radial-gradient(circle at 50% 35%,var(--p2) 0%,var(--p1) 45%,var(--p0) 100%);
       display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
       color:#fff;text-align:center;padding:24px;
-      transition:opacity .45s ease,visibility .45s ease;
+      transition:opacity .28s ease,visibility .28s ease;
     }
     #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
     .sp-logo{
@@ -1189,7 +1189,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v8.4</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v8.5</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
           <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button><button class="btn" type="button" onclick="go('dev')" data-i18n="c_dev">Developer</button></div>
         </div>
@@ -1605,7 +1605,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
 </div>
 
 <script>
-const APP_VERSION = '8.4';
+const APP_VERSION = '8.5';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -2278,7 +2278,7 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v8.4',
+    about_ver:'Document Control System — v8.5',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
     c_host: "Hostinger", cs_host: "Work Mail", h_host: "Hostinger",
