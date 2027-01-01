@@ -1059,6 +1059,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
         <button type="button" class="of-btn-save" id="of-btn-save" onclick="saveOfficialForm()" data-i18n="of_btn_save">☁️ Save &amp; Upload PDF</button>
         <button type="button" class="of-btn-clr" onclick="clearOfficialForm()" data-i18n="of_btn_clear">↺ Reset</button>
       </div>
+      <div id="of-save-status" style="display:none;margin:4px 0 18px;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:700;line-height:1.5;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A"></div>
     </div>
   </section>
 
@@ -1866,7 +1867,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
   
 
 <script>
-const APP_VERSION = '9.3';
+const APP_VERSION = '9.4';
 setTimeout(function(){ var sp=document.getElementById('splash'); if(sp){ sp.classList.add('hide'); sp.style.display='none'; } }, 2800);
 
 let _swReloading = false;
@@ -5890,14 +5891,37 @@ function buildOfficialPdfDocumentHtml(){
   </style></head><body>${body}</body></html>`;
 }
 
+function ofDeptForForm(code, disc){
+  const c = String(code || '').toUpperCase();
+  const d = String(disc || '').toLowerCase();
+  if (c === 'WIF' || c === 'FAT') return 'inspection department';
+  if (c === 'SAR' || c === 'SIF') return 'construction department';
+  if (c === 'MAR' || c === 'MSR') return 'engineering department';
+  if (c === 'DRF' || c === 'DSF') return 'engineering department';
+  if (d.includes('civil') || d.includes('mech') || d.includes('pip')) return 'construction department';
+  return 'engineering department';
+}
+
+function ofSetStatus(msg, isErr){
+  const el = document.getElementById('of-save-status');
+  if (!el) return;
+  el.style.display = 'block';
+  el.style.background = isErr ? '#FEF2F2' : '#ECFDF5';
+  el.style.borderColor = isErr ? '#FECACA' : '#A7F3D0';
+  el.style.color = isErr ? '#991B1B' : '#065F46';
+  el.textContent = msg;
+}
+
 async function saveOfficialForm(){
   if (!requireEditor()) return;
   const d = _ofData;
   const def = OF_DEFS.find(x => x.code === _ofCurCode) || OF_DEFS[0];
   const title = d.docTitle || d.itemName || d.activity || d.subject || d.specItem || d.no || def.title;
   const subNo = (d.no || ofDefaultNo(_ofCurCode)).trim();
+  const discClean = String(d.discipline || d.pmcDisc || 'Civil').replace(/\.$/, '').trim() || 'Civil';
+  const deptMapped = ofDeptForForm(def.code, discClean);
 
-  // 1. Save full form JSON locally so every detail & signature stays reopenable anytime
+  // Save full form JSON locally so every detail & signature stays reopenable anytime
   const saved = getOfficialSaved();
   const existingIdx = saved.findIndex(x => x.code === _ofCurCode && x.no === subNo);
   const entry = { code:_ofCurCode, no:subNo, title:title, date:d.date||ofToday(), data:JSON.parse(JSON.stringify(d)) };
@@ -5908,12 +5932,15 @@ async function saveOfficialForm(){
   const btn = document.getElementById('of-btn-save');
   const api = (localStorage.getItem('petronor_api_url') || API_URL || '').trim();
   const folder = (typeof getDsFolder === 'function' ? getDsFolder() : '') || (localStorage.getItem('dcs_drive_folder') || 'DCS - Al-Hudi Depot Project');
+
+  if (btn){ btn.disabled = true; btn.textContent = curLang==='ar'?'⏳ جاري توليد ورفع PDF...':'⏳ Uploading PDF...'; }
+  ofSetStatus(curLang==='ar'?'⏳ جاري رفع ملف PDF إلى Drive ثم تسجيل الوثيقة...':'⏳ Uploading PDF to Drive then saving to Sheet...', false);
+
+  // STEP 1 (ISOLATED): Try generating & uploading real PDF into Drive folder Official Forms/<CODE>
   let pdfUrl = '';
   let pdfPath = '';
-
+  let pdfErr = '';
   try {
-    // 2. Generate REAL PDF inside Google Drive organized by form type (Official Forms / <code>)
-    if (btn){ btn.disabled = true; btn.textContent = curLang==='ar'?'⏳ جاري توليد ورفع PDF...':'⏳ Creating & uploading PDF...'; }
     const safeTitle = String(title || '').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 60);
     const pdfPayload = {
       action: 'uploadOfficialPdf',
@@ -5922,21 +5949,35 @@ async function saveOfficialForm(){
       fileName: subNo + (safeTitle ? (' (' + safeTitle + ')') : '') + '.pdf',
       html: buildOfficialPdfDocumentHtml()
     };
-    const pr = await fetch(api, { method:'POST', body: JSON.stringify(pdfPayload) });
-    const pj = await pr.json();
+    const pr = await fetch(api, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(pdfPayload)
+    });
+    const rawText = await pr.text();
+    let pj = null;
+    try { pj = JSON.parse(rawText); } catch(eJ){ pdfErr = 'Invalid response from Apps Script (check New version deploy)'; }
     if (pj && pj.ok && pj.url){
       pdfUrl = pj.url;
       pdfPath = pj.path || (folder + ' / Official Forms / ' + def.code);
+    } else if (!pdfErr) {
+      pdfErr = (pj && pj.error) ? String(pj.error) : 'uploadOfficialPdf not active (deploy Code_v9_2.gs)';
     }
+  } catch (ePdf) {
+    pdfErr = String((ePdf && ePdf.message) || ePdf || 'Network/CORS error');
+  }
 
-    // 3. Register summary row in Google Sheet with the direct Drive PDF download link!
-    if (btn){ btn.textContent = curLang==='ar'?'⏳ جاري الحفظ في السجل...':'⏳ Saving to Sheet...'; }
+  // STEP 2 (ALWAYS RUNS): Save row into Google Sheet Document Register so it distributes everywhere!
+  let sheetOk = false;
+  let sheetErr = '';
+  try {
+    if (btn){ btn.textContent = curLang==='ar'?'⏳ جاري التسجيل في السجل...':'⏳ Saving to Sheet...'; }
     const payload = {
       action: 'add',
       submittalNo: subNo,
       name: title,
-      department: 'official forms',
-      discipline: String(d.discipline || d.pmcDisc || 'Civil').replace(/\.$/, ''),
+      department: deptMapped,
+      discipline: discClean,
       description: def.code + ' – ' + def.en,
       rev: String(d.revNo || '0'),
       dateS: d.date || ofToday(),
@@ -5945,22 +5986,38 @@ async function saveOfficialForm(){
       status: String(d.reviewResult || d.marDecision || d.disposition || 'Reviwed').replace(/\.$/, '').split('—')[0].trim(),
       link: pdfUrl
     };
-    await fetch(api, { method:'POST', body: JSON.stringify(payload) });
-
-    if (pdfUrl){
-      toast(curLang==='ar'
-        ? ('✓ تم رفع PDF إلى ' + pdfPath + ' وتسجيله في السجل')
-        : ('✓ PDF uploaded to ' + pdfPath + ' & saved to Sheet'));
-    } else {
-      toast(curLang==='ar'
-        ? '✓ تم الحفظ في السجل (حدّث Apps Script إلى Code_v9_2.gs لرفع PDF تلقائياً)'
-        : '✓ Saved to Sheet (update Apps Script to Code_v9_2.gs for auto PDF upload)');
-    }
+    const sr = await fetch(api, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    if (!sr.ok) throw new Error('HTTP ' + sr.status);
+    sheetOk = true;
     if (typeof syncSheet === 'function') syncSheet();
-  } catch(e) {
-    toast(curLang==='ar' ? '✓ حُفظ محلياً (تعذّر الوصول للشيت/Drive)' : '✓ Saved locally (Sheet/Drive unreachable)');
-  } finally {
-    if (btn){ btn.disabled = false; btn.textContent = curLang==='ar'?'☁️ حفظ ورفع PDF إلى Drive':'☁️ Save & Upload PDF'; }
+  } catch (eSh) {
+    sheetErr = String((eSh && eSh.message) || eSh || 'Network error');
+  }
+
+  if (btn){ btn.disabled = false; btn.textContent = curLang==='ar'?'☁️ حفظ ورفع PDF إلى Drive':'☁️ Save & Upload PDF'; }
+
+  if (sheetOk && pdfUrl){
+    const msg = curLang==='ar'
+      ? ('✓ تم رفع PDF إلى (' + pdfPath + ') وتسجيل الوثيقة في السجل والتخصصات والتقارير!')
+      : ('✓ PDF uploaded to (' + pdfPath + ') & saved to Register, Disciplines & Reports!');
+    ofSetStatus(msg, false);
+    toast(msg);
+  } else if (sheetOk && !pdfUrl){
+    const msg = curLang==='ar'
+      ? ('✓ تم تسجيل الوثيقة في السجل والأقسام والتقارير • ⚠️ تعذّر رفع PDF إلى Drive: ' + pdfErr)
+      : ('✓ Saved to Sheet & Reports • ⚠️ PDF upload failed: ' + pdfErr);
+    ofSetStatus(msg, true);
+    toast(curLang==='ar' ? '✓ حُفظ في السجل (تعذّر رفع PDF)' : '✓ Saved to Sheet (PDF failed)');
+  } else {
+    const msg = curLang==='ar'
+      ? ('✕ حُفظ محلياً فقط • خطأ الشيت: ' + (sheetErr || '-') + (pdfErr ? (' • خطأ PDF: ' + pdfErr) : ''))
+      : ('✕ Saved locally only • Sheet error: ' + (sheetErr || '-') + (pdfErr ? (' • PDF error: ' + pdfErr) : ''));
+    ofSetStatus(msg, true);
+    toast(msg);
   }
 }
 
