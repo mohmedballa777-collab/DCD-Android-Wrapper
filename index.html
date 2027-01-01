@@ -1866,7 +1866,9 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
   
 
 <script>
-const APP_VERSION = '9.2';
+const APP_VERSION = '9.3';
+setTimeout(function(){ var sp=document.getElementById('splash'); if(sp){ sp.classList.add('hide'); sp.style.display='none'; } }, 2800);
+
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -2116,8 +2118,10 @@ function openAlerts(){
 /* Stamp & Signature persistence */
 function loadImages(){
   [['dcs_stamp','stamp-preview',t('stamp_empty')],['dcs_sign','sign-preview',t('sign_empty')]].forEach(([k,id,msg])=>{
+    const el=document.getElementById(id);
+    if(!el) return;
     const v=localStorage.getItem(k);
-    document.getElementById(id).innerHTML=v?`<img src="${v}" alt="">`:`<span style="font-size:11px;color:var(--mut)">${msg}</span>`;
+    el.innerHTML=v?`<img src="${v}" alt="">`:`<span style="font-size:11px;color:var(--mut)">${msg}</span>`;
   });
 }
 function saveImg(e,key,id){
