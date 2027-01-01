@@ -1183,13 +1183,28 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
         </div>
       </div>
 
+            <div class="acc r2-editor-only" id="acc-drive-sync">
+        <button class="acc-hdr" type="button" onclick="toggleAcc('acc-drive-sync')">
+          <span class="acc-t">📂 <span data-i18n="acc_drive_sync">Auto-Link Drive Files</span></span>
+          <span class="acc-chev">▼</span>
+        </button>
+        <div class="acc-body">
+          <input id="ds-folder" type="text" value="DCS - Al-Hudi Depot Project" placeholder="DCS - Al-Hudi Depot Project" style="direction:ltr;width:100%" />
+          <div class="btn-row" style="margin-top:8px">
+            <button class="btn pri" type="button" id="btn-ds-sync" onclick="runAutoDriveSync()" data-i18n="btn_ds_sync">↻ Link Drive Files</button>
+            <button class="btn" type="button" id="btn-ds-undo" onclick="runUndoAutoDriveLinks()" style="color:#DC2626" data-i18n="btn_ds_undo">↩ Undo Auto-Links</button>
+          </div>
+          <div id="ds-status" style="font-size:11px;font-weight:700;color:var(--sub);margin-top:8px;line-height:1.5"></div>
+        </div>
+      </div>
+
       <div class="acc" id="acc-about">
         <button class="acc-hdr" type="button" onclick="toggleAcc('acc-about')">
           <span class="acc-t">ℹ️ <span data-i18n="acc_about">System &amp; Version Info</span></span>
           <span class="acc-chev">▼</span>
         </button>
         <div class="acc-body">
-          <p><b data-i18n="about_ver">Document Control System — v8.5</b></p>
+          <p><b data-i18n="about_ver">Document Control System — v8.6</b></p>
           <p data-i18n="about_owner">Part of Future System • By Eng. Mohamed Mustafa Balla</p>
           <div class="btn-row" style="margin-top:8px"><button class="btn pri" type="button" onclick="checkForAppUpdate(true)" data-i18n="btn_check_upd">↻ Check for Updates</button><button class="btn" type="button" onclick="go('dev')" data-i18n="c_dev">Developer</button></div>
         </div>
@@ -1605,7 +1620,7 @@ html,body{height:100%!important;width:100%!important;margin:0!important;padding:
 </div>
 
 <script>
-const APP_VERSION = '8.5';
+const APP_VERSION = '8.6';
 let _swReloading = false;
 async function checkForAppUpdate(manual){
   try {
@@ -2246,6 +2261,9 @@ const I18N = {
     btn_download: '⬇ Download',
     r2_zip_short: 'ZIP',
     acc_owner_mode: 'Owner Mode (This Device)',
+    acc_drive_sync: 'Auto-Link Drive Files',
+    btn_ds_sync: '↻ Link Drive Files',
+    btn_ds_undo: '↩ Undo Auto-Links',
     acc_r2: 'Google Drive Upload',
     ph_r2_url: 'https://your-worker.workers.dev',
     ph_r2_key: 'Editor Upload Key',
@@ -2278,7 +2296,7 @@ const I18N = {
     acc_sync:'Sync & Refresh', acc_cache:'Cache & Storage',
     cache_desc:'Use this if you want to reload all data fresh from Google Sheet.',
     acc_about:'System & Version Info',
-    about_ver:'Document Control System — v8.5',
+    about_ver:'Document Control System — v8.6',
     about_owner: "Part of Future System • By Eng. Mohamed Mustafa Balla",
     c_dir: "Directory", cs_dir: "Contacts", h_dir: "Project Directory",
     c_host: "Hostinger", cs_host: "Work Mail", h_host: "Hostinger",
@@ -2421,6 +2439,9 @@ const I18N = {
     btn_download: '⬇ تحميل',
     r2_zip_short: 'ضغط ZIP',
     acc_owner_mode: 'وضع المالك (هذا الجهاز)',
+    acc_drive_sync: 'ربط ملفات Drive التلقائي',
+    btn_ds_sync: '↻ ربط الملفات تلقائياً',
+    btn_ds_undo: '↩ إلغاء الربط التلقائي',
     acc_r2: 'رفع الملفات (Google Drive)',
     ph_r2_url: 'https://your-worker.workers.dev',
     ph_r2_key: 'مفتاح الرفع للمحرر',
@@ -4767,6 +4788,77 @@ window.downloadDocUrl = function(url, fallbackName){
   const w = window.open(raw, '_blank', 'noopener');
   if (!w) window.location.href = raw;
 };
+
+
+// ============================================================
+// v8.6 AUTO-LINK GOOGLE DRIVE FILES + SAFE UNDO
+// ============================================================
+function getDsFolder(){
+  const inp = document.getElementById('ds-folder');
+  const val = (inp && inp.value.trim()) || localStorage.getItem('dcs_gd_folder') || 'DCS - Al-Hudi Depot Project';
+  return val;
+}
+async function runAutoDriveSync(){
+  const btn = document.getElementById('btn-ds-sync');
+  const st = document.getElementById('ds-status');
+  const folder = getDsFolder();
+  localStorage.setItem('dcs_gd_folder', folder);
+  if (btn) btn.disabled = true;
+  if (st) st.textContent = curLang==='ar' ? '↻ جاري فحص مجلد Drive ومطابقة الملفات...' : '↻ Scanning Drive folder & matching files...';
+  try {
+    const api = (localStorage.getItem('petronor_api_url') || API_URL || '').trim();
+    const u = api + (api.includes('?')?'&':'?') + 'action=syncDriveLinks&folder=' + encodeURIComponent(folder) + '&t=' + Date.now();
+    const r = await fetch(u);
+    const j = await r.json();
+    if (!j || !j.ok) throw new Error((j && j.error) || 'Sync failed');
+    const msg = curLang==='ar'
+      ? ('✓ تم ربط ' + j.linked + ' ملف تلقائياً (من ' + j.totalFiles + ' ملف)'
+         + (j.skippedManual ? (' • تم الحفاظ على ' + j.skippedManual + ' ملف يدوي') : '')
+         + (j.multiMatch ? (' • ' + j.multiMatch + ' وثيقة بها أكثر من ملف (اختير الأحدث)') : ''))
+      : ('✓ Linked ' + j.linked + ' files (out of ' + j.totalFiles + ')'
+         + (j.skippedManual ? (' • kept ' + j.skippedManual + ' manual') : '')
+         + (j.multiMatch ? (' • ' + j.multiMatch + ' duplicate matches (newest picked)') : ''));
+    if (st) st.textContent = msg;
+    toast(msg);
+    if (typeof syncDocs === 'function') syncDocs();
+  } catch(e){
+    const errTxt = (curLang==='ar' ? '✕ فشل الربط: ' : '✕ Link failed: ') + (e.message || e);
+    if (st) st.textContent = errTxt;
+    toast(errTxt);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function runUndoAutoDriveLinks(){
+  const ok = confirm(curLang==='ar'
+    ? 'هل تريد إلغاء جميع الروابط المربوطة تلقائياً؟\n(لن تتأثر الملفات المرفوعة يدوياً من التطبيق ولا الملفات في Google Drive)'
+    : 'Remove all auto-linked URLs?\n(Manually uploaded files and Drive files remain untouched)');
+  if (!ok) return;
+  const btn = document.getElementById('btn-ds-undo');
+  const st = document.getElementById('ds-status');
+  if (btn) btn.disabled = true;
+  if (st) st.textContent = curLang==='ar' ? 'جاري إلغاء الروابط التلقائية...' : 'Removing auto-links...';
+  try {
+    const api = (localStorage.getItem('petronor_api_url') || API_URL || '').trim();
+    const u = api + (api.includes('?')?'&':'?') + 'action=undoAutoDriveLinks&t=' + Date.now();
+    const r = await fetch(u);
+    const j = await r.json();
+    if (!j || !j.ok) throw new Error((j && j.error) || 'Undo failed');
+    const msg = curLang==='ar'
+      ? ('✓ تم إلغاء ' + j.removed + ' رابط تلقائي — الملفات اليدوية سليمة 100%')
+      : ('✓ Removed ' + j.removed + ' auto-links — manual files untouched');
+    if (st) st.textContent = msg;
+    toast(msg);
+    if (typeof syncDocs === 'function') syncDocs();
+  } catch(e){
+    const errTxt = (curLang==='ar' ? '✕ فشل الإلغاء: ' : '✕ Undo failed: ') + (e.message || e);
+    if (st) st.textContent = errTxt;
+    toast(errTxt);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
 
 </script>
 
